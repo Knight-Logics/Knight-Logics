@@ -223,16 +223,31 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 
     // Keep only above-the-fold essentials immediate.
+    // perf 2026-12-02 (Claude): the hero runs first; the below-fold setups follow in short slices that yield to the
+    // browser (~30 ms each) instead of one long DOMContentLoaded task. Same order; one failing init no longer stops the rest.
     initLayeredParallax();
-    initLocalTrustParallax();
-    initProofCardVideos();
     initHeroEntranceAnimations();
-    initSubpageStarsHeroes();
-    initCityLandingFormSidebar();
-    initProofAboutEntrance();
-    initServicesEntrance();
-    initShowcaseCardReveal();
-    initMobileReadMore();
+    (function runInSlices(fns) {
+        let i = 0;
+        const step = () => {
+            const start = performance.now();
+            while (i < fns.length) {
+                try { fns[i++](); } catch (error) { console.warn('Init failed:', error); }
+                if (performance.now() - start > 30) break;
+            }
+            if (i < fns.length) setTimeout(step, 0);
+        };
+        step();
+    })([
+        initLocalTrustParallax,
+        initProofCardVideos,
+        initSubpageStarsHeroes,
+        initCityLandingFormSidebar,
+        initProofAboutEntrance,
+        initServicesEntrance,
+        initShowcaseCardReveal,
+        initMobileReadMore
+    ]);
 
     // Push non-critical effects after first paint / idle time.
     scheduleNonCriticalInit(initScrollEffects, 120);
@@ -1116,6 +1131,11 @@ function compactSubpageHeroContent() {
         if (hero.dataset.compacted === '1') return;
         // Keep product app heroes as native copy | panel two-column layouts.
         if (isProductAppTwoColHero(hero)) return;
+        // Keep door-form heroes intact so pricing stats and Call CTA stay above the form without CLS.
+        if (hero.querySelector('form.kl-door-form')) {
+            hero.dataset.compacted = '1';
+            return;
+        }
 
         const inner = findSubpageHeroInner(hero);
         if (!inner) return;
@@ -1524,22 +1544,35 @@ function initCursorTrail() {
     let mouseX = 0, mouseY = 0;
     let trailX = 0, trailY = 0;
     
+    // perf 2026-12-02 (Claude): the frame loop runs only while the trail is catching up to the mouse, instead of
+    // every frame forever (it was the main source of post-load main-thread work, even on phones with no mouse).
+    let trailRunning = false;
+
     document.addEventListener('mousemove', (e) => {
         mouseX = e.clientX;
         mouseY = e.clientY;
-    });
-    
+        if (!trailRunning) {
+            trailRunning = true;
+            requestAnimationFrame(animateTrail);
+        }
+    }, { passive: true });
+
     function animateTrail() {
         trailX += (mouseX - trailX) * 0.1;
         trailY += (mouseY - trailY) * 0.1;
-        
+
         trail.style.left = trailX - 10 + 'px';
         trail.style.top = trailY - 10 + 'px';
-        
+
+        if (Math.abs(mouseX - trailX) < 0.5 && Math.abs(mouseY - trailY) < 0.5) {
+            trailRunning = false;
+            return;
+        }
         requestAnimationFrame(animateTrail);
     }
-    
-    animateTrail();
+
+    trail.style.left = '-10px';
+    trail.style.top = '-10px';
 }
 
 // Magnetic Button Effect
@@ -4180,9 +4213,10 @@ function initCityLandingFormSidebar() {
         main.appendChild(articleContainer.firstChild);
     }
 
-    const sidebar = document.createElement('aside');
+    // Avoid nesting <aside> inside <aside> (axe landmark-unique violation across city pages):
+    // formShell already carries <aside class="city-hero-form-shell" aria-label="Contact Knight Logics">.
+    const sidebar = document.createElement('div');
     sidebar.className = 'city-article-sidebar';
-    sidebar.setAttribute('aria-label', formShell.getAttribute('aria-label') || 'Contact Knight Logics');
     sidebar.appendChild(formShell);
 
     articleContainer.classList.add('city-article-layout');

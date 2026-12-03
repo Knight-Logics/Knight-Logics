@@ -6,9 +6,35 @@
       <div class="kl-yt" data-yt-id="VIDEO_ID" data-yt-title="..."><button type="button">poster...</button></div>
       The YouTube player (and its cookies/JS) only loads after the visitor presses play. */
 (function () {
+    /* 3) perf 2026-12-02 (Claude): below-fold media that would otherwise download with the page.
+          <video data-poster="..."> gets its poster, and [data-kl-defer-bg] gets .kl-bg-ready (which re-enables its CSS
+          background), once it is within ~800px of the viewport. Without IntersectionObserver both apply at once. */
+    var deferred = document.querySelectorAll('video[data-poster], [data-kl-defer-bg]');
+    function reveal(el) {
+        if (el.hasAttribute('data-poster')) { el.setAttribute('poster', el.getAttribute('data-poster')); el.removeAttribute('data-poster'); }
+        if (el.hasAttribute('data-kl-defer-bg')) el.classList.add('kl-bg-ready');
+    }
+    if (deferred.length) {
+        if ('IntersectionObserver' in window) {
+            var near = new IntersectionObserver(function (entries) {
+                entries.forEach(function (e) { if (e.isIntersecting) { reveal(e.target); near.unobserve(e.target); } });
+            }, { rootMargin: '800px 0px' });
+            Array.prototype.forEach.call(deferred, function (el) {
+                // display:none elements never intersect; fine, they are not shown
+                near.observe(el);
+            });
+        } else {
+            Array.prototype.forEach.call(deferred, reveal);
+        }
+    }
+})();
+(function () {
     var vids = document.querySelectorAll('video[data-kl-lazyplay]');
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var saveData = navigator.connection && navigator.connection.saveData;
+    /* perf 2026-12-02: on pages with the wake script (html.kl-awake / kl:wake event) the previews start after the
+       visitor's first interaction or 6 s after load; elsewhere they start at once as before. */
+    function startLazyPlay() {
     if (vids.length && !reduce && !saveData && 'IntersectionObserver' in window) {
         var io = new IntersectionObserver(function (entries) {
             entries.forEach(function (e) {
@@ -27,6 +53,12 @@
             v.setAttribute('muted', '');
             io.observe(v);
         });
+    }
+    }
+    if (typeof window.klLoadTags === 'function' && !document.documentElement.classList.contains('kl-awake')) {
+        document.addEventListener('kl:wake', startLazyPlay, { once: true });
+    } else {
+        startLazyPlay();
     }
 
     if (!document.querySelector('.kl-yt[data-yt-id]')) return;

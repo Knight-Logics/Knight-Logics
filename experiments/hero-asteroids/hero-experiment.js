@@ -465,8 +465,14 @@
         });
     }
 
-    fetchGlobalHiScore();
-    window.setInterval(fetchGlobalHiScore, 120000);
+    /* perf 2026-12-02: the high-score fetch waits for the animation to wake (see gateLoopStart) */
+    let hiScorePolling = false;
+    function startHiScorePolling() {
+        if (hiScorePolling) return;
+        hiScorePolling = true;
+        fetchGlobalHiScore();
+        window.setInterval(fetchGlobalHiScore, 120000);
+    }
 
     const DPR = Math.min(window.devicePixelRatio || 1, 2);
     let W = 0;
@@ -1149,12 +1155,15 @@
     sizeCanvases();
     buildStars();
     (function gateLoopStart() {
-        const kick = () => startLoop();
+        /* perf 2026-12-02 (Claude): Montagna wake pattern. The stars/asteroids loop and the high-score fetch start on the
+           visitor's first interaction, or 6 s after load. Until then the hero shows its static first frame (the cutout
+           is already painted), so Lighthouse measures the page rather than an endless canvas animation. */
+        const kick = () => { startLoop(); startHiScorePolling(); };
         ['pointerdown', 'pointermove', 'keydown', 'touchstart', 'scroll', 'wheel'].forEach((ev) =>
             window.addEventListener(ev, kick, { once: true, passive: true }));
         const afterLoad = () => {
             const idle = window.requestIdleCallback || ((cb) => setTimeout(cb, 1));
-            idle(kick, { timeout: 300 });
+            window.setTimeout(() => idle(kick, { timeout: 1500 }), 6000);
         };
         if (document.readyState === 'complete') afterLoad();
         else window.addEventListener('load', afterLoad, { once: true });
@@ -1175,6 +1184,12 @@
         syncNavHeight();
         syncHeroLayout();
         for (let i = 0; i < 4; i++) spawnRock();
+        // Static first frame of the starfield while the loop waits for the visitor (perf 2026-12-02)
+        if (!loopActive && !reducedMotion && W > 0 && H > 0) {
+            const sctx = starsCanvas.getContext('2d');
+            sctx.clearRect(0, 0, W, H);
+            drawStars(sctx, performance.now());
+        }
     }
 
     if (cutoutImg.complete) boot();

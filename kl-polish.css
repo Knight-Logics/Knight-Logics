@@ -79,3 +79,85 @@
 
 /* a11y 2026-10-31: links inside footer text must not rely on color alone */
 .site-footer-labs a { text-decoration: underline; text-underline-offset: 2px; }
+
+/* 2026-12-02 conversion & CWV fixes (no title/meta/intro rewrites) */
+/* 1. Homepage .hero-lanes pill cards (previously unstyled inline text above CTAs) */
+.hero-lanes {
+ display: grid;
+ grid-template-columns: repeat(3, minmax(0, 1fr));
+ gap: 10px;
+ margin: 16px 0 18px;
+ max-width: 600px;
+}
+.hero-lane {
+ display: flex;
+ flex-direction: column;
+ gap: 2px;
+ padding: 10px 12px;
+ border-radius: 10px;
+ background: rgba(10, 22, 34, 0.72);
+ border: 1px solid rgba(100, 255, 218, 0.24);
+ text-decoration: none;
+ color: #e6f1ff;
+ transition: border-color .2s ease, background .2s ease, transform .2s ease;
+}
+.hero-lane:hover, .hero-lane:focus-visible {
+ border-color: #64ffda;
+ background: rgba(100, 255, 218, 0.1);
+ transform: translateY(-1px);
+}
+.hero-lane-kicker {
+ font-size: .7rem;
+ font-weight: 600;
+ letter-spacing: .06em;
+ text-transform: uppercase;
+ color: #64ffda;
+ line-height: 1.25;
+}
+.hero-lane strong {
+ font-size: .88rem;
+ font-weight: 700;
+ color: #ffffff;
+ line-height: 1.25;
+}
+@media (max-width: 768px) {
+ .hero-lanes {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  max-width: 360px;
+  margin: 10px auto 12px;
+  text-align: center;
+ }
+ .hero-lane { padding: 6px 6px; border-radius: 8px; }
+ .hero-lane-kicker { font-size: .58rem; letter-spacing: .03em; }
+ .hero-lane strong { font-size: .72rem; line-height: 1.2; }
+}
+
+/* 2. Door-form service heroes (.svc-hero--stars[data-compacted="1"]): keep lead, pricing stats, and Call CTA clean above the form with zero CLS */
+.svc-hero--stars[data-compacted="1"] .svc-hero-lead {
+ margin: 14px auto 18px;
+ max-width: 68ch;
+ color: rgba(214, 226, 244, 0.92);
+}
+.svc-hero--stars[data-compacted="1"] .kl-growth-stats {
+ margin: 0 auto 18px;
+ justify-content: center;
+}
+.svc-hero--stars[data-compacted="1"] .svc-cta-row {
+ margin: 0 auto 22px;
+ justify-content: center;
+}
+.svc-hero--stars[data-compacted="1"] .kl-door-form {
+ margin: 0 auto;
+ max-width: 580px;
+ text-align: left;
+}
+
+/* 3. City landing pages mobile/tablet: keep the 3-field lead form at the top of the article (~600px) instead of buried 15,000px down */
+@media (max-width: 1024px) {
+ .city-article-sidebar {
+  position: static;
+  order: -1;
+  margin-bottom: 24px;
+ }
+}

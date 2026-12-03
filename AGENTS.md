@@ -1,5 +1,7 @@
 # KnightLogics.com MainSite Agent Instructions
 
+> **Correction, 2026-12-02 (Neon/Claude):** production deploys from the **`pages-static`** branch, not `origin/main` (main stopped 2026-08-29). Workspace moved to `C:\KnightApps\KnightLogics-Growth-System`; `E:\` paths below are legacy. Before any site work read `C:\KnightApps\KnightLogics-Growth-System\SITE-COPIES.md`. Pushing `pages-static` deploys live and needs Nick's yes.
+
 Last updated: 2026-05-30
 
 These instructions apply to `E:\KnightLogics-Growth-System\MainSite`.

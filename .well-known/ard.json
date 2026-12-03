@@ -1,0 +1,40 @@
+{
+  "entries": [
+    {
+      "identifier": "urn:air:knightlogics.com:services:knight-logics",
+      "displayName": "Knight Logics business systems",
+      "type": "application/agent-skills+md",
+      "url": "https://knightlogics.com/agent-skills/knight-logics/SKILL.md",
+      "description": "Agent skill for answering questions about Knight Logics, a founder-led Tampa Bay studio that builds hand-coded websites, local SEO and Google Business Profile work, the Aria AI voice receptionist, ticketing and dispatch, and automation for service businesses.",
+      "representativeQueries": [
+        "Who builds websites and local SEO for contractors in Tampa Bay?",
+        "Does Knight Logics offer an AI receptionist for service businesses?",
+        "How much does a Knight Logics website or ticketing system cost?",
+        "How do I contact Knight Logics or book a consultation?",
+        "What case studies has Knight Logics published?"
+      ],
+      "capabilities": [
+        "describe_services",
+        "find_pricing_page",
+        "find_case_studies",
+        "contact_details"
+      ],
+      "tags": [
+        "web design",
+        "local SEO",
+        "Google Business Profile",
+        "AI voice receptionist",
+        "dispatch software",
+        "Tampa Bay"
+      ],
+      "version": "2026-12-02",
+      "updatedAt": "2026-12-02T00:00:00Z",
+      "metadata": {
+        "llmsTxt": "https://knightlogics.com/llms.txt",
+        "llmsFullTxt": "https://knightlogics.com/llms-full.txt",
+        "sitemap": "https://knightlogics.com/sitemap.xml",
+        "founder": "Nicholas Knight"
+      }
+    }
+  ]
+}

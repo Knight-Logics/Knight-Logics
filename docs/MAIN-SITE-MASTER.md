@@ -1,5 +1,7 @@
 # KnightLogics.com Main Site Master
 
+> **Correction, 2026-12-02 (Neon/Claude):** production deploys from the **`pages-static`** branch, not `origin/main` (main stopped 2026-08-29). Workspace moved to `C:\KnightApps\KnightLogics-Growth-System`; `E:\` paths below are legacy. Current copy map: `C:\KnightApps\KnightLogics-Growth-System\SITE-COPIES.md`. Pushing `pages-static` deploys live and needs Nick's yes.
+
 Last updated: 2026-07-10
 
 This is the single current operating document for `E:\KnightLogics-Growth-System\MainSite`.

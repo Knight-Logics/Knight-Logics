@@ -711,4 +711,14 @@
     <priority>0.60</priority>
   </url>
 
+  <url>
+    <loc>https://knightlogics.com/case-study-whistle-stop</loc>
+    <lastmod>2026-12-05</lastmod>
+    <priority>0.86</priority>
+  </url>
+  <url>
+    <loc>https://knightlogics.com/case-study-stephen-montagna</loc>
+    <lastmod>2026-12-05</lastmod>
+    <priority>0.86</priority>
+  </url>
 </urlset>

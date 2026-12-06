@@ -934,6 +934,7 @@ body.hero-experiment-parallax-active {
     }
 
     body.hero-experiment-parallax-active .kl-trust-bridge #about .container,
+    body.hero-experiment-parallax-active .kl-trust-bridge #explainer-video .container,
     body.hero-experiment-parallax-active .kl-trust-bridge .results-strip .container,
     body.hero-experiment-parallax-active .kl-trust-bridge #testimonials .container {
         position: relative;

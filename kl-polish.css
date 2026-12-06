@@ -164,4 +164,39 @@
   order: -1;
   margin-bottom: 24px;
  }
+ .nav-menu:not(.active),
+ .nav-menu:not(.active) .nav-dropdown-menu { visibility: hidden !important; pointer-events: none !important; }
+ .nav-menu.active { visibility: visible !important; pointer-events: auto !important; }
+ .nav-menu.active .nav-dropdown-item,
+ .nav-menu.active .mobile-menu-utility a { min-height: 44px !important; display: inline-flex; align-items: center; }
+}
+/* 4. 2026-12-05 Mobile CRO tap targets >=44x44px */
+@media (max-width: 768px) {
+ .navbar .nav-brand-ctas .nav-upwork-btn--brand,
+ .navbar .nav-brand-ctas .about-phone-link--brand,
+ .navbar .nav-upwork-btn--brand,
+ .navbar .about-phone-link--brand {
+  min-height: 44px !important;
+  min-width: 44px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+ }
+ .hero .hero-cta-buttons .cta-button,
+ .contact-page-hero-actions .cta-button,
+ .klx-cta {
+  min-height: 44px !important;
+  min-width: 44px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+ }
+}
+/* 5. 2026-12-05 Eliminate 500ms opacity:0 LCP/CRO delay on /contact and /book-consultation hero H1 */
+.contact-page-hero h1 {
+ opacity: 1 !important;
+ transform: none !important;
+ animation: none !important;
 }

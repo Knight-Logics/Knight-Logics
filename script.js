@@ -100,11 +100,13 @@ function klTrackLeadEvent(eventName, params) {
     try {
         klEnsureGtagQueue();
         ensureKlAnalytics(true);
-        window.gtag('event', eventName, Object.assign({
+        const payload = Object.assign({
             send_to: KL_GA4_MEASUREMENT_ID,
             page_path: window.location.pathname,
             transport_type: 'beacon'
-        }, params || {}));
+        }, params || {});
+        window.gtag('event', eventName, payload);
+        window.dataLayer.push(Object.assign({ event: eventName }, payload));
     } catch (e) {}
 }
 

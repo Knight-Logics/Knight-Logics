@@ -2209,6 +2209,35 @@ w.klLoadTags=load;})(window,document);
   order: -1;
   margin-bottom: 24px;
  }
+ .nav-menu:not(.active),
+ .nav-menu:not(.active) .nav-dropdown-menu { visibility: hidden !important; pointer-events: none !important; }
+ .nav-menu.active { visibility: visible !important; pointer-events: auto !important; }
+ .nav-menu.active .nav-dropdown-item,
+ .nav-menu.active .mobile-menu-utility a { min-height: 44px !important; display: inline-flex; align-items: center; }
+}
+/* 4. 2026-12-05 Mobile CRO tap targets >=44x44px */
+@media (max-width: 768px) {
+ .navbar .nav-brand-ctas .nav-upwork-btn--brand,
+ .navbar .nav-brand-ctas .about-phone-link--brand,
+ .navbar .nav-upwork-btn--brand,
+ .navbar .about-phone-link--brand {
+  min-height: 44px !important;
+  min-width: 44px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+ }
+ .hero .hero-cta-buttons .cta-button,
+ .contact-page-hero-actions .cta-button,
+ .klx-cta {
+  min-height: 44px !important;
+  min-width: 44px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+ }
 }
 
 </style>
@@ -3150,6 +3179,7 @@ body.hero-experiment-parallax-active {
     }
 
     body.hero-experiment-parallax-active .kl-trust-bridge #about .container,
+    body.hero-experiment-parallax-active .kl-trust-bridge #explainer-video .container,
     body.hero-experiment-parallax-active .kl-trust-bridge .results-strip .container,
     body.hero-experiment-parallax-active .kl-trust-bridge #testimonials .container {
         position: relative;
@@ -3193,6 +3223,8 @@ body.hero-experiment-parallax-active {
     <style data-inlined="kl-explainers.css">
 /* Narrated explainer videos (added 2026-10-26). One block per page, placed after the hero. */
 .kl-explainer{background:#08111f;border-top:1px solid rgba(100,255,218,.08);border-bottom:1px solid rgba(100,255,218,.08)}
+.kl-trust-bridge .kl-explainer{position:relative;z-index:2;background:transparent;border-top:0;border-bottom:0;padding:clamp(36px,5vw,64px) 0}
+.kl-trust-bridge .kl-explainer::before{display:none}
 .kl-explainer__head{max-width:860px;margin:0 auto 1.4rem;text-align:center}
 .kl-explainer__kicker{display:inline-flex;align-items:center;gap:.5rem;margin:0 0 .55rem;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:#64ffda;font-weight:700}
 .kl-explainer__kicker svg{width:16px;height:16px;flex:none}
@@ -3305,7 +3337,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                             <span class="title-line text-reveal hero-enter hero-enter--left hero-enter--d3">We build the systems that run your business.</span>
                         </h1>
                         <p class="hero-subtitle hero-enter hero-enter--up hero-enter--d-phase2">Custom websites, AI voice receptionists, multi-agent dispatch, and cloud platforms for established service companies and high-volume brands.</p>
-                        <p class="hero-trust hero-enter hero-enter--up hero-enter--d-phase2" style="margin:.6rem 0 0;font-size:.95rem;line-height:1.5;color:#a8b2d1;max-width:34rem;">Trusted by Safety Harbor’s 2,000+ review landmark <a href="https://www.whistlestopgrill.com/" target="_blank" rel="noopener" style="color:#64ffda;">Whistle Stop Grill &amp; Bar</a> and proven daily on <a href="/case-study-knight-group" style="color:#64ffda;">Knight Group</a>.</p>
+                        <p class="hero-trust hero-enter hero-enter--up hero-enter--d-phase2" style="margin:.6rem 0 0;font-size:.95rem;line-height:1.5;color:#a8b2d1;max-width:34rem;">5.0★ verified on Google · Trusted by Safety Harbor’s 2,000+ review landmark <a href="/case-study-whistle-stop" style="color:#64ffda;">Whistle Stop Grill &amp; Bar</a> and proven daily on <a href="/case-study-knight-group" style="color:#64ffda;">Knight Group</a>.</p>
                     </div>
 
                     <nav class="hero-lanes hero-enter hero-enter--up hero-enter--d-phase2b" aria-label="Start here">
@@ -3313,7 +3345,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                             <span class="hero-lane-kicker">AI operations</span>
                             <strong>Aria Voice &amp; AI Agents</strong>
                         </a>
-                        <a href="https://www.whistlestopgrill.com/" target="_blank" rel="noopener" class="hero-lane">
+                        <a href="/case-study-whistle-stop" class="hero-lane">
                             <span class="hero-lane-kicker">2,000+ Google reviews</span>
                             <strong>Whistle Stop Platform</strong>
                         </a>
@@ -3380,24 +3412,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             </div>
         </div>
     </section>
-    <section class="kl-growth-section kl-growth-section--compact kl-explainer" id="explainer-video" aria-labelledby="explainer-video-title">
-        <div class="container">
-            <div class="kl-explainer__head">
-                <p class="kl-explainer__kicker"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 8.5v7l6-3.5z" fill="currentColor"/></svg> Narrated explainer · 0:36</p>
-                <h2 id="explainer-video-title">Aria answers every call</h2>
-                <p>Aria picks up in your business name, answers questions from your script and FAQs, books the job or takes the details, and sends you a summary after every call.</p>
-            </div>
-            <figure class="kl-explainer__media">
-                <video class="kl-explainer__video" controls playsinline preload="none" data-poster="/videos/explainers/aria-receptionist-768.webp" width="1920" height="1080" aria-label="Aria answers every call: narrated explainer video">
-                    <source src="/videos/explainers/aria-receptionist.mp4" type="video/mp4">
-                    <track kind="captions" src="/videos/explainers/aria-receptionist.vtt" srclang="en" label="English">
-                </video>
-                <figcaption class="kl-explainer__note">Narrated simulation with demo data and fictional business names. Captions available in the player.</figcaption>
-            </figure>
-            <p class="kl-explainer__more"><a href="/video-ai-voice-receptionist">Chapters, full transcript and more explainer videos</a></p>
-        </div>
-    </section>
-
 
     <div class="kl-proof-stack">
     <div class="kl-trust-bridge">
@@ -3427,10 +3441,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                         <span>Local SEO &amp; conversion tracking</span>
                     </div>
                     <div class="kl-proof-showcase-mobile" aria-label="Recent Knight Logics growth builds">
-                        <a href="https://www.whistlestopgrill.com/" class="kl-proof-thumb kl-proof-enter kl-proof-enter--left kl-proof-enter--d1" target="_blank" rel="noopener">
+                        <a href="/case-study-whistle-stop" class="kl-proof-thumb kl-proof-enter kl-proof-enter--left kl-proof-enter--d1">
                             <img src="./images/showcase/whistle-stop-showcase-320.webp" srcset="./images/showcase/whistle-stop-showcase-320.webp 320w, ./images/showcase/whistle-stop-showcase-400.webp 400w" sizes="(max-width: 768px) 44vw, 160px" alt="Whistle Stop Grill &amp; Bar website" width="400" height="225" loading="lazy" decoding="async">
                         </a>
-                        <a href="https://stephenfmontagnabooks.com/" class="kl-proof-thumb kl-proof-enter kl-proof-enter--right kl-proof-enter--d2" target="_blank" rel="noopener">
+                        <a href="/case-study-stephen-montagna" class="kl-proof-thumb kl-proof-enter kl-proof-enter--right kl-proof-enter--d2">
                             <img src="./images/showcase/stephen-montagna-showcase-320.webp" srcset="./images/showcase/stephen-montagna-showcase-320.webp 320w, ./images/showcase/stephen-montagna-showcase-400.webp 400w" sizes="(max-width: 768px) 44vw, 160px" alt="Stephen Francis Montagna official author website" width="400" height="225" loading="lazy" decoding="async">
                         </a>
                         <a href="/case-study-knight-group" class="kl-proof-thumb kl-proof-enter kl-proof-enter--down kl-proof-enter--d3">
@@ -3466,7 +3480,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 </div>
 
                 <div class="kl-proof-showcase kl-proof-showcase--desktop kl-proof-showcase--uniform" aria-label="Recent Knight Logics website walkthrough demonstrations">
-                    <a href="https://www.whistlestopgrill.com/" class="kl-proof-card kl-proof-card--video kl-proof-enter kl-proof-enter--left kl-proof-enter--d1" target="_blank" rel="noopener" style="--kl-proof-video-poster: url('./images/showcase/whistle-stop-showcase-800.webp');">
+                    <a href="/case-study-whistle-stop" class="kl-proof-card kl-proof-card--video kl-proof-enter kl-proof-enter--left kl-proof-enter--d1" style="--kl-proof-video-poster: url('./images/showcase/whistle-stop-showcase-800.webp');">
                         <video class="kl-proof-card-video" muted loop playsinline preload="none" data-poster="./images/showcase/whistle-stop-showcase-800.webp" aria-hidden="true" tabindex="-1">
                             <source src="./images/proof/whistle-stop-walkthrough.mp4" type="video/mp4">
                         </video>
@@ -3479,11 +3493,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                             <strong class="kl-proof-card-hover-title">Whistle Stop Grill &amp; Bar</strong>
                             <span class="kl-proof-card-hover-box">
                                 <span class="kl-proof-card-hover-detail">Live on whistlestopgrill.com — Safety Harbor’s landmark restaurant since 1995 (4.4★ across 2,036+ Google reviews). Rebuilt on Cloudflare Workers + KV with instant staff publishing, live music calendar, interactive menus, and installable PWAs.</span>
-                                <span class="kl-proof-card-hover-cta">View live site</span>
+                                <span class="kl-proof-card-hover-cta">View case study</span>
                             </span>
                         </span>
                     </a>
-                    <a href="https://stephenfmontagnabooks.com/" class="kl-proof-card kl-proof-card--video kl-proof-enter kl-proof-enter--right kl-proof-enter--d2" target="_blank" rel="noopener" style="--kl-proof-video-poster: url('./images/showcase/stephen-montagna-showcase-800.webp');">
+                    <a href="/case-study-stephen-montagna" class="kl-proof-card kl-proof-card--video kl-proof-enter kl-proof-enter--right kl-proof-enter--d2" style="--kl-proof-video-poster: url('./images/showcase/stephen-montagna-showcase-800.webp');">
                         <video class="kl-proof-card-video" muted loop playsinline preload="none" data-poster="./images/showcase/stephen-montagna-showcase-800.webp" aria-hidden="true" tabindex="-1">
                             <source src="./images/proof/stephen-montagna-walkthrough.mp4" type="video/mp4">
                         </video>
@@ -3496,7 +3510,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                             <strong class="kl-proof-card-hover-title">Stephen Francis Montagna</strong>
                             <span class="kl-proof-card-hover-box">
                                 <span class="kl-proof-card-hover-detail">Live on stephenfmontagnabooks.com — a hand-coded official author website with a 21-book catalog, trilogy guides, and cover-to-page browsing for military thrillers and the Wind Trilogy.</span>
-                                <span class="kl-proof-card-hover-cta">View live site</span>
+                                <span class="kl-proof-card-hover-cta">View case study</span>
                             </span>
                         </span>
                     </a>
@@ -3536,6 +3550,24 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                     </a>
                 </div>
             </div>
+        </div>
+    </section>
+
+    <section class="kl-growth-section kl-growth-section--compact kl-explainer" id="explainer-video" aria-labelledby="explainer-video-title">
+        <div class="container">
+            <div class="kl-explainer__head">
+                <p class="kl-explainer__kicker"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 8.5v7l6-3.5z" fill="currentColor"/></svg> Narrated explainer · 0:36</p>
+                <h2 id="explainer-video-title">Aria answers every call</h2>
+                <p>Aria picks up in your business name, answers questions from your script and FAQs, books the job or takes the details, and sends you a summary after every call.</p>
+            </div>
+            <figure class="kl-explainer__media">
+                <video class="kl-explainer__video" controls playsinline preload="none" data-poster="/videos/explainers/aria-receptionist-768.webp" width="1920" height="1080" aria-label="Aria answers every call: narrated explainer video">
+                    <source src="/videos/explainers/aria-receptionist.mp4" type="video/mp4">
+                    <track kind="captions" src="/videos/explainers/aria-receptionist.vtt" srclang="en" label="English">
+                </video>
+                <figcaption class="kl-explainer__note">Narrated simulation with demo data and fictional business names. Captions available in the player.</figcaption>
+            </figure>
+            <p class="kl-explainer__more"><a href="/video-ai-voice-receptionist">Chapters, full transcript and more explainer videos</a></p>
         </div>
     </section>
 
@@ -3913,14 +3945,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                     <h3>Live Sites &amp; Case Studies</h3>
                     <p>Real businesses and product brands — open the live site, read the case study, and see what each build includes.</p>
                     <nav class="services-showcase-links" aria-label="More website case studies">
-                        <a href="https://www.whistlestopgrill.com/" class="solution-link" target="_blank" rel="noopener">See Whistle Stop Grill &amp; Bar</a>
-                        <a href="https://stephenfmontagnabooks.com/" class="solution-link" target="_blank" rel="noopener">See Stephen Francis Montagna</a>
+                        <a href="/case-study-whistle-stop" class="solution-link">See Whistle Stop Grill &amp; Bar</a>
+                        <a href="/case-study-stephen-montagna" class="solution-link">See Stephen Francis Montagna</a>
                         <a href="/case-study-faith-works" class="solution-link">See Faith Works</a>
                         <a href="/automation" class="solution-link">See Automation Systems</a>
                     </nav>
                 </div>
                 <div class="services-showcase-grid services-showcase-grid--mosaic kl-services-stagger">
-                    <a href="https://www.whistlestopgrill.com/" class="services-showcase-card services-showcase-card--slide services-showcase-card--logo kl-services-enter kl-services-enter--left kl-services-enter--d1" target="_blank" rel="noopener">
+                    <a href="/case-study-whistle-stop" class="services-showcase-card services-showcase-card--slide services-showcase-card--logo kl-services-enter kl-services-enter--left kl-services-enter--d1">
                         <img class="services-showcase-card__bg" src="./images/showcase/client-logos/whistle-stop-logo.webp" alt="" width="512" height="512" loading="lazy" decoding="async" fetchpriority="low">
                         <span class="services-showcase-card__overlay" aria-hidden="true"></span>
                         <span class="services-showcase-card__panel services-showcase-card__panel--front">
@@ -3931,10 +3963,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                         <span class="services-showcase-card__panel services-showcase-card__panel--hover">
                             <strong class="services-showcase-card__title">Whistle Stop Grill &amp; Bar</strong>
                             <span class="services-showcase-card__detail">Live on whistlestopgrill.com — Safety Harbor landmark since 1995 (4.4★ across 2,036+ Google reviews) with Cloudflare Workers + KV staff publishing, live music calendar, interactive menus, and PWAs.</span>
-                            <span class="services-showcase-card__cta">View live site</span>
+                            <span class="services-showcase-card__cta">View case study</span>
                         </span>
                     </a>
-                    <a href="https://stephenfmontagnabooks.com/" class="services-showcase-card services-showcase-card--slide services-showcase-card--logo kl-services-enter kl-services-enter--left kl-services-enter--d1" target="_blank" rel="noopener">
+                    <a href="/case-study-stephen-montagna" class="services-showcase-card services-showcase-card--slide services-showcase-card--logo kl-services-enter kl-services-enter--left kl-services-enter--d1">
                         <img class="services-showcase-card__bg" src="./images/showcase/client-logos/stephen-montagna-logo.webp" alt="" width="512" height="512" loading="lazy" decoding="async" fetchpriority="low">
                         <span class="services-showcase-card__overlay" aria-hidden="true"></span>
                         <span class="services-showcase-card__panel services-showcase-card__panel--front">
@@ -3945,7 +3977,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                         <span class="services-showcase-card__panel services-showcase-card__panel--hover">
                             <strong class="services-showcase-card__title">Stephen Francis Montagna</strong>
                             <span class="services-showcase-card__detail">Live on stephenfmontagnabooks.com — a hand-coded official author website with a 21-book catalog, trilogy guides, and cover-to-page browsing for military thrillers and the Wind Trilogy.</span>
-                            <span class="services-showcase-card__cta">View live site</span>
+                            <span class="services-showcase-card__cta">View case study</span>
                         </span>
                     </a>
                     <a href="/case-study-screen-team" class="services-showcase-card services-showcase-card--slide services-showcase-card--logo kl-services-enter kl-services-enter--right kl-services-enter--d2">
@@ -4004,45 +4036,31 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                             <span class="services-showcase-card__cta">View case study</span>
                         </span>
                     </a>
-                    <a href="/case-study-sals-painting" class="services-showcase-card services-showcase-card--slide services-showcase-card--logo kl-services-enter kl-services-enter--right kl-services-enter--d6">
-                        <img class="services-showcase-card__bg" src="./images/showcase/client-logos/sals-painting-logo.webp" alt="" width="512" height="512" loading="lazy" decoding="async" fetchpriority="low">
+                    <a href="/case-study-breaking-ground" class="services-showcase-card services-showcase-card--slide kl-services-enter kl-services-enter--right kl-services-enter--d6">
+                        <img class="services-showcase-card__bg" src="./images/showcase/breaking-ground-og-card.webp" alt="" width="1200" height="750" loading="lazy" decoding="async" fetchpriority="low">
                         <span class="services-showcase-card__overlay" aria-hidden="true"></span>
                         <span class="services-showcase-card__panel services-showcase-card__panel--front">
                             <svg class="services-showcase-card__icon" viewBox="0 0 28 28" width="28" height="28" aria-hidden="true"><rect width="28" height="28" rx="4" fill="rgba(8, 28, 24, 0.92)"></rect><path d="M8 14l4 4 8-9" fill="none" stroke="#64ffda" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-                            <span class="services-showcase-card__kicker">Live Client Build</span>
-                            <strong class="services-showcase-card__headline">Painter site ready for organic search?</strong>
+                            <span class="services-showcase-card__kicker">Live Demolition Client · LH 95</span>
+                            <strong class="services-showcase-card__headline">79-page Central Florida demolition growth site?</strong>
                         </span>
                         <span class="services-showcase-card__panel services-showcase-card__panel--hover">
-                            <strong class="services-showcase-card__title">Sal's Painting</strong>
-                            <span class="services-showcase-card__detail">Multi-page painter site on salspaintingrenovation.com with GA4, Search Console, schema, and estimate-first conversion — built as a live portfolio client project.</span>
+                            <strong class="services-showcase-card__title">Breaking Ground</strong>
+                            <span class="services-showcase-card__detail">Live on breakinggroundlsad.com — 79 indexable demolition &amp; land-clearing pages with Lighthouse 95/91, WAVE 0 errors, and Rich Results validated.</span>
                             <span class="services-showcase-card__cta">View case study</span>
                         </span>
                     </a>
-                    <a href="/case-study-moms-resin-tables" class="services-showcase-card services-showcase-card--slide services-showcase-card--logo kl-services-enter kl-services-enter--down kl-services-enter--d7">
-                        <img class="services-showcase-card__bg" src="./images/showcase/client-logos/moms-resin-logo.webp" alt="" width="512" height="512" loading="lazy" decoding="async" fetchpriority="low">
+                    <a href="/case-study-evidencedesk-ai" class="services-showcase-card services-showcase-card--slide kl-services-enter kl-services-enter--up kl-services-enter--d8">
+                        <img class="services-showcase-card__bg" src="./images/showcase/evidencedesk-og-card.webp" alt="" width="1200" height="630" loading="lazy" decoding="async" fetchpriority="low">
                         <span class="services-showcase-card__overlay" aria-hidden="true"></span>
                         <span class="services-showcase-card__panel services-showcase-card__panel--front">
                             <svg class="services-showcase-card__icon" viewBox="0 0 28 28" width="28" height="28" aria-hidden="true"><rect width="28" height="28" rx="4" fill="rgba(8, 28, 24, 0.92)"></rect><path d="M8 14l4 4 8-9" fill="none" stroke="#64ffda" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-                            <span class="services-showcase-card__kicker">E-Commerce Case Study</span>
-                            <strong class="services-showcase-card__headline">Custom resin storefront ready to sell online?</strong>
+                            <span class="services-showcase-card__kicker">Live AI / B2B SaaS</span>
+                            <strong class="services-showcase-card__headline">Automated Stripe dispute evidence platform?</strong>
                         </span>
                         <span class="services-showcase-card__panel services-showcase-card__panel--hover">
-                            <strong class="services-showcase-card__title">Mom's Resin Tables</strong>
-                            <span class="services-showcase-card__detail">Handcrafted product brand site with a product catalog, custom-build quote flow, policy structure, and nationwide-shipping-ready e-commerce presentation.</span>
-                            <span class="services-showcase-card__cta">View case study</span>
-                        </span>
-                    </a>
-                    <a href="/case-study-farrell-electric" class="services-showcase-card services-showcase-card--slide services-showcase-card--logo kl-services-enter kl-services-enter--up kl-services-enter--d8">
-                        <img class="services-showcase-card__bg" src="./images/showcase/client-logos/farrell-electric-logo.webp" alt="" width="512" height="512" loading="lazy" decoding="async" fetchpriority="low">
-                        <span class="services-showcase-card__overlay" aria-hidden="true"></span>
-                        <span class="services-showcase-card__panel services-showcase-card__panel--front">
-                            <svg class="services-showcase-card__icon" viewBox="0 0 28 28" width="28" height="28" aria-hidden="true"><rect width="28" height="28" rx="4" fill="rgba(8, 28, 24, 0.92)"></rect><path d="M8 14l4 4 8-9" fill="none" stroke="#64ffda" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-                            <span class="services-showcase-card__kicker">Portfolio Sample</span>
-                            <strong class="services-showcase-card__headline">Lean electrician demo for call-first leads?</strong>
-                        </span>
-                        <span class="services-showcase-card__panel services-showcase-card__panel--hover">
-                            <strong class="services-showcase-card__title">Farrell Electric</strong>
-                            <span class="services-showcase-card__detail">Demo Preview on GitHub Pages — compact electrician demo with click-to-call conversion, built as a portfolio sample before a paid launch.</span>
+                            <strong class="services-showcase-card__title">EvidenceDesk AI</strong>
+                            <span class="services-showcase-card__detail">Live on evidencedeskai.com — B2B SaaS capturing off-Stripe proof of delivery and usage to strengthen Stripe chargeback responses.</span>
                             <span class="services-showcase-card__cta">View case study</span>
                         </span>
                     </a>
@@ -4055,20 +4073,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                     <p>Shipped desktop apps and experiments — proof we build software, not the client growth offer.</p>
                 </div>
                 <div class="services-showcase-grid services-showcase-grid--mosaic services-showcase-grid--software kl-services-stagger">
-                    <a href="/case-study-roof-monsters" class="services-showcase-card services-showcase-card--slide services-showcase-card--logo kl-services-enter kl-services-enter--left kl-services-enter--d5">
-                        <img class="services-showcase-card__bg" src="./images/showcase/client-logos/roof-monsters-logo.webp" alt="" width="512" height="512" loading="lazy" decoding="async" fetchpriority="low">
-                        <span class="services-showcase-card__overlay" aria-hidden="true"></span>
-                        <span class="services-showcase-card__panel services-showcase-card__panel--front">
-                            <svg class="services-showcase-card__icon" viewBox="0 0 28 28" width="28" height="28" aria-hidden="true"><rect width="28" height="28" rx="4" fill="rgba(8, 28, 24, 0.92)"></rect><path d="M8 14l4 4 8-9" fill="none" stroke="#64ffda" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-                            <span class="services-showcase-card__kicker">Live Roofing Client</span>
-                            <strong class="services-showcase-card__headline">79+ page roofing growth site for Tampa Bay?</strong>
-                        </span>
-                        <span class="services-showcase-card__panel services-showcase-card__panel--hover">
-                            <strong class="services-showcase-card__title">Roof Monsters</strong>
-                            <span class="services-showcase-card__detail">Live on roofmonsters.co — estimate-first lead capture, local SEO depth, 97 Lighthouse performance, and audit-backed technical health for a storm-season roofing brand.</span>
-                            <span class="services-showcase-card__cta">View case study</span>
-                        </span>
-                    </a>
                     <a href="/display-control-plus" class="services-showcase-card services-showcase-card--slide kl-services-enter kl-services-enter--left kl-services-enter--d1">
                         <video class="services-showcase-card__bg" muted loop playsinline preload="none" data-poster="/videos/apps/display-control-plus-loop.webp" data-kl-lazyplay aria-hidden="true" tabindex="-1" width="840" height="600"><source src="/videos/apps/display-control-plus-loop.mp4" type="video/mp4"></video>
                         <span class="services-showcase-card__overlay" aria-hidden="true"></span>
@@ -4151,11 +4155,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 <button type="button" data-f="all" aria-pressed="true">All</button><button type="button" data-f="store" aria-pressed="false">Stores</button><button type="button" data-f="client" aria-pressed="false">Client sites</button><button type="button" data-f="product" aria-pressed="false">Software &amp; apps</button><button type="button" data-f="pilot" aria-pressed="false">Pilots</button><button type="button" data-f="lab" aria-pressed="false">Labs</button>
             </div>
             <div class="klp-grid">
-                <a class="klp-card" data-cat="client" href="https://www.whistlestopgrill.com/" target="_blank" rel="noopener"><span class="klp-card__media"><img src="./images/projects/whistle-stop.webp" alt="Whistle Stop Grill &amp; Bar homepage preview" width="480" height="300" loading="lazy" decoding="async"></span><span class="klp-card__body"><span class="klp-card__top"><span>Hospitality flagship</span><span class="klp-badge klp-badge--live">2,000+ Reviews</span></span><h3>Whistle Stop Grill &amp; Bar</h3><p>Safety Harbor landmark since 1995 (4.4★ across 2,036+ Google reviews). Cloudflare Workers + KV staff portal, menus &amp; live music.</p><span class="klp-card__url">whistlestopgrill.com</span></span></a>
+                <a class="klp-card" data-cat="client" href="/case-study-whistle-stop"><span class="klp-card__media"><img src="./images/projects/whistle-stop.webp" alt="Whistle Stop Grill &amp; Bar homepage preview" width="480" height="300" loading="lazy" decoding="async"></span><span class="klp-card__body"><span class="klp-card__top"><span>Hospitality flagship</span><span class="klp-badge klp-badge--live">2,000+ Reviews</span></span><h3>Whistle Stop Grill &amp; Bar</h3><p>Safety Harbor landmark since 1995 (4.4★ across 2,036+ Google reviews). Cloudflare Workers + KV staff portal, menus &amp; live music.</p><span class="klp-card__url">whistlestopgrill.com · case study</span></span></a>
                 <a class="klp-card" data-cat="store" href="https://knightjewelry.store" target="_blank" rel="noopener"><span class="klp-card__media"><img src="./images/projects/knight-jewelry.webp" alt="Knight Jewelry homepage preview" width="480" height="300" loading="lazy" decoding="async"></span><span class="klp-card__body"><span class="klp-card__top"><span>Store</span><span class="klp-badge klp-badge--live">Live</span></span><h3>Knight Jewelry</h3><p>Engagement rings, wedding bands and gold chains in real gold, silver and platinum.</p><span class="klp-card__url">knightjewelry.store</span></span></a>
                 <a class="klp-card" data-cat="store" href="https://mancaves.store" target="_blank" rel="noopener"><span class="klp-card__media"><img src="./images/projects/mancaves-store.webp" alt="ManCaves.Store homepage preview" width="480" height="300" loading="lazy" decoding="async"></span><span class="klp-card__body"><span class="klp-card__top"><span>Store</span><span class="klp-badge klp-badge--live">Live</span></span><h3>ManCaves.Store</h3><p>Man cave gear: garage organizers, gaming accessories, barware, workwear and lighting.</p><span class="klp-card__url">mancaves.store</span></span></a>
                 <a class="klp-card" data-cat="store" href="/case-study-moms-resin-tables"><span class="klp-card__media"><img src="./images/projects/moms-resin-tables.webp" alt="Mom's Resin Tables homepage preview" width="480" height="300" loading="lazy" decoding="async"></span><span class="klp-card__body"><span class="klp-card__top"><span>Store</span><span class="klp-badge klp-badge--live">Live</span></span><h3>Mom's Resin Tables</h3><p>Handmade epoxy resin and live-edge table tops, one-of-one pieces.</p><span class="klp-card__url">momsresintables.com · case study</span></span></a>
-                <a class="klp-card" data-cat="client" href="https://stephenfmontagnabooks.com/" target="_blank" rel="noopener"><span class="klp-card__media"><img src="./images/projects/stephen-montagna.webp" alt="Stephen Francis Montagna homepage preview" width="480" height="300" loading="lazy" decoding="async"></span><span class="klp-card__body"><span class="klp-card__top"><span>Client site</span><span class="klp-badge klp-badge--live">Live</span></span><h3>Stephen Francis Montagna</h3><p>Official author website with a 21-book catalog, trilogy guides, and cover-to-page browsing.</p><span class="klp-card__url">stephenfmontagnabooks.com</span></span></a>
+                <a class="klp-card" data-cat="client" href="/case-study-stephen-montagna"><span class="klp-card__media"><img src="./images/projects/stephen-montagna.webp" alt="Stephen Francis Montagna homepage preview" width="480" height="300" loading="lazy" decoding="async"></span><span class="klp-card__body"><span class="klp-card__top"><span>Client site</span><span class="klp-badge klp-badge--live">Live</span></span><h3>Stephen Francis Montagna</h3><p>Official author website with a 21-book catalog, trilogy guides, and cover-to-page browsing.</p><span class="klp-card__url">stephenfmontagnabooks.com · case study</span></span></a>
                 <a class="klp-card" data-cat="client" href="/case-study-knight-group"><span class="klp-card__media"><img src="./images/projects/knight-group.webp" alt="Knight Group homepage preview" width="480" height="300" loading="lazy" decoding="async"></span><span class="klp-card__body"><span class="klp-card__top"><span>Client site</span><span class="klp-badge klp-badge--client">Client</span></span><h3>Knight Group</h3><p>Pinellas handyman company. Website, local SEO and the AI dispatch system we run daily.</p><span class="klp-card__url">knightgroup.com · case study</span></span></a>
                 <a class="klp-card" data-cat="client" href="/case-study-screen-team"><span class="klp-card__media"><img src="./images/projects/screen-team.webp" alt="Screen Team homepage preview" width="480" height="300" loading="lazy" decoding="async"></span><span class="klp-card__body"><span class="klp-card__top"><span>Client site</span><span class="klp-badge klp-badge--client">Client</span></span><h3>Screen Team</h3><p>Pool cage rescreen and lanai screen repair across Tampa Bay.</p><span class="klp-card__url">screenteamllc.com · case study</span></span></a>
                 <a class="klp-card" data-cat="client" href="/case-study-faith-works"><span class="klp-card__media"><img src="./images/projects/faith-works.webp" alt="Faith Works homepage preview" width="480" height="300" loading="lazy" decoding="async"></span><span class="klp-card__body"><span class="klp-card__top"><span>Client site</span><span class="klp-badge klp-badge--client">Client</span></span><h3>Faith Works</h3><p>Land clearing, forestry mulching and stump removal in Polk County.</p><span class="klp-card__url">faithworksclearing.com · case study</span></span></a>
@@ -4603,7 +4607,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </script>
     <script src="attribution.js" defer></script>
     <!-- HERO ASTEROIDS EXPERIMENT — remove to revert -->
-    <script src="./experiments/hero-asteroids/hero-experiment.js?v=20261202perf6" defer></script>
+    <script src="./experiments/hero-asteroids/hero-experiment.js?v=20261205perf7" defer></script>
     <script>
     (function () {
         function stabilizeHero() {
@@ -4622,7 +4626,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         window.setTimeout(stabilizeHero, 2200);
     })();
     </script>
-    <script src="script.js?v=20261202perf4" defer></script>
+    <script src="script.js?v=20261205perf5" defer></script>
     <script>
         // Google Ads conversion tracking  hero consultation form
         (function() {

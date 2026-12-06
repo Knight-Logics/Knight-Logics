@@ -871,6 +871,22 @@
           "changefreq": "monthly",
           "lastmod": "2026-10-26"
         }
+      },
+      {
+        "file": "case-study-whistle-stop.html",
+        "route": "/case-study-whistle-stop",
+        "sitemap": {
+          "priority": "0.86",
+          "lastmod": "2026-12-05"
+        }
+      },
+      {
+        "file": "case-study-stephen-montagna.html",
+        "route": "/case-study-stephen-montagna",
+        "sitemap": {
+          "priority": "0.86",
+          "lastmod": "2026-12-05"
+        }
       }
     ],
     "public-noindex utility": [

@@ -8,7 +8,7 @@
 
     const GREEN = '#64ffda';
     const GREEN_RGB = '100, 255, 218';
-    const CUTOUT_VER = '20260726perf1';
+    const CUTOUT_VER = '20261205cutout1';
     const CUTOUT_BASE = './experiments/hero-asteroids';
     const CUTOUT_SRC = `${CUTOUT_BASE}/hero-cutout-320.webp?v=${CUTOUT_VER}`;
 

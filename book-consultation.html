@@ -160,7 +160,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&display=swap">
     <link rel="stylesheet" href="style.css?v=20260823sales3">
     <link rel="stylesheet" href="/kl-polish.css?v=20261025a">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"></noscript>
     <title>Request a Consultation | Knight Logics</title>
     <script type="text/javascript">
         (function(c,l,a,r,i,t,y){
@@ -192,8 +193,77 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <p>Tell me where you&rsquo;re stuck and when works for you, and I&rsquo;ll confirm a time the same day. You&rsquo;ll talk to me, Nick, not a call center. I build these systems and run them at <a href="/case-study-knight-group">Knight Group Handyman Services</a>, the Pinellas handyman company I co-own. Prefer the phone? Call (813) 773-5553.</p>
             <div class="contact-page-hero-actions">
                 <a href="tel:+18137735553" class="cta-button primary">Call (813) 773-5553</a>
+                <a href="sms:+18137735553" class="cta-button secondary">Text (813) 773-5553</a>
                 <a href="#bookingConsultationForm" class="cta-button secondary">Send a short note</a>
-                <a href="/case-studies" class="cta-button secondary">See our work</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="booking-page-main" id="booking-request-section" style="padding-top:2rem;padding-bottom:2rem;">
+        <div class="container">
+            <div class="booking-page-grid">
+                <div class="contact-form-container booking-form-container fade-in">
+                    <div class="contact-form-header">
+                        <h2>Request a call</h2>
+                        <p>Name or company, a real phone or email, and what you need. This is a request — we confirm a time by reply the same business day, not a live calendar slot.</p>
+                    </div>
+
+                    <form class="consultation-form" id="bookingConsultationForm" action="https://formspree.io/f/xnnggyzp" method="POST">
+                        <input type="hidden" name="_subject" value="New Consultation Booking Request">
+                        <input type="hidden" name="leadSource" value="Book consultation page">
+
+                        <div class="form-group">
+                            <label for="bookingNameOrg">Name / organization</label>
+                            <input type="text" id="bookingNameOrg" name="nameOrg" autocomplete="organization" placeholder="Your name or company" required minlength="2" maxlength="160">
+                        </div>
+                        <div class="form-group">
+                            <label for="bookingContact">Phone or email</label>
+                            <input type="text" id="bookingContact" name="contact" inputmode="email" autocomplete="email" placeholder="(813) 555-0123 or you@company.com" required maxlength="160">
+                        </div>
+                        <div class="form-group">
+                            <label for="bookingDescription">What do you need?</label>
+                            <textarea id="bookingDescription" name="description" rows="5" required minlength="8" maxlength="2500" placeholder="New business, Google Maps, or a site that is not getting calls."></textarea>
+                        </div>
+
+                        <button type="submit" class="form-submit-btn">
+                            <span>Send My Request</span>
+                            <span class="btn-loading" style="display: none;">Sending&hellip;</span>
+                        </button>
+                    </form>
+
+                    <p class="booking-form-note">This request flow helps collect the right context before the meeting. Knight Logics confirms availability and sends the final invite after reviewing the request.</p>
+                </div>
+
+                <aside class="booking-page-sidebar fade-in">
+                    <div class="booking-info-card">
+                        <h3>What to expect</h3>
+                        <ul class="booking-info-list">
+                            <li>You send the business context and preferred time.</li>
+                            <li>Knight Logics reviews fit, urgency, and scope.</li>
+                            <li>You get a reply with the confirmed slot or best next option.</li>
+                            <li>The call stays focused on practical next steps, not sales fluff.</li>
+                        </ul>
+                    </div>
+
+                    <div class="booking-info-card">
+                        <h3>Best for businesses that need</h3>
+                        <ul class="booking-info-list">
+                            <li>A real website strategy instead of another template guess</li>
+                            <li>Better local rankings and GBP performance</li>
+                            <li>A cleaner plan for launching, rebuilding, or fixing a site</li>
+                            <li>Automation or internal-tool ideas scoped before building</li>
+                        </ul>
+                    </div>
+
+                    <div class="booking-info-card booking-info-card--accent">
+                        <h3>Need a faster answer?</h3>
+                        <p>If the issue is urgent, call or text directly. If it needs more context, use the request form so the reply is already scoped around the right consultation type.</p>
+                        <div class="contact-page-hero-actions">
+                            <a href="tel:+18137735553" class="cta-button primary">Call (813) 773-5553</a>
+                            <a href="sms:+18137735553" class="cta-button secondary">Text (813) 773-5553</a>
+                        </div>
+                    </div>
+                </aside>
             </div>
         </div>
     </section>
@@ -321,70 +391,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                     <h2>Teams drowning in manual work</h2>
                     <p>The Automation Discovery Call fits operators buried in repetitive admin, disconnected spreadsheets, or manual ticket-to-invoice work who need a realistic automation scope before any code gets written.</p>
                 </article>
-            </div>
-            <div class="booking-page-grid">
-                <aside class="booking-page-sidebar fade-in">
-                    <div class="booking-info-card">
-                        <h3>What to expect</h3>
-                        <ul class="booking-info-list">
-                            <li>You send the business context and preferred time.</li>
-                            <li>Knight Logics reviews fit, urgency, and scope.</li>
-                            <li>You get a reply with the confirmed slot or best next option.</li>
-                            <li>The call stays focused on practical next steps, not sales fluff.</li>
-                        </ul>
-                    </div>
-
-                    <div class="booking-info-card">
-                        <h3>Best for businesses that need</h3>
-                        <ul class="booking-info-list">
-                            <li>A real website strategy instead of another template guess</li>
-                            <li>Better local rankings and GBP performance</li>
-                            <li>A cleaner plan for launching, rebuilding, or fixing a site</li>
-                            <li>Automation or internal-tool ideas scoped before building</li>
-                        </ul>
-                    </div>
-
-                    <div class="booking-info-card booking-info-card--accent">
-                        <h3>Need a faster answer?</h3>
-                        <p>If the issue is urgent, call or text directly. If it needs more context, use the request form so the reply is already scoped around the right consultation type.</p>
-                        <div class="contact-page-hero-actions">
-                            <a href="tel:+18137735553" class="cta-button primary">Call or Text</a>
-                            <a href="/contact" class="cta-button secondary">Use Contact Page Instead</a>
-                        </div>
-                    </div>
-                </aside>
-
-                <div class="contact-form-container booking-form-container fade-in">
-                    <div class="contact-form-header">
-                        <h2>Request a call</h2>
-                        <p>Name or company, a real phone or email, and what you need. This is a request — we confirm a time by reply the same business day, not a live calendar slot.</p>
-                    </div>
-
-                    <form class="consultation-form" id="bookingConsultationForm" action="https://formspree.io/f/xnnggyzp" method="POST">
-                        <input type="hidden" name="_subject" value="New Consultation Booking Request">
-                        <input type="hidden" name="leadSource" value="Book consultation page">
-
-                        <div class="form-group">
-                            <label for="bookingNameOrg">Name / organization</label>
-                            <input type="text" id="bookingNameOrg" name="nameOrg" autocomplete="organization" placeholder="Your name or company" required minlength="2" maxlength="160">
-                        </div>
-                        <div class="form-group">
-                            <label for="bookingContact">Phone or email</label>
-                            <input type="text" id="bookingContact" name="contact" inputmode="email" autocomplete="email" placeholder="(813) 555-0123 or you@company.com" required maxlength="160">
-                        </div>
-                        <div class="form-group">
-                            <label for="bookingDescription">What do you need?</label>
-                            <textarea id="bookingDescription" name="description" rows="5" required minlength="8" maxlength="2500" placeholder="New business, Google Maps, or a site that is not getting calls."></textarea>
-                        </div>
-
-                        <button type="submit" class="form-submit-btn">
-                            <span>Send My Request</span>
-                            <span class="btn-loading" style="display: none;">Sending&hellip;</span>
-                        </button>
-                    </form>
-
-                    <p class="booking-form-note">This request flow helps collect the right context before the meeting. Knight Logics confirms availability and sends the final invite after reviewing the request.</p>
-                </div>
             </div>
         </div>
     </section>

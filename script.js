@@ -11,6 +11,126 @@ const DEBUG_LANDING = false;
 // KL Lead push notifications — fires to ntfy.sh desktop/browser on every successful form submission
 // Subscribe at: https://ntfy.sh/kl-leads-9r4x  (or ntfy desktop app → add topic kl-leads-9r4x)
 var KL_NTFY_TOPIC = 'kl-leads-9r4x';
+const KL_GA4_MEASUREMENT_ID = 'G-VX36QR7HJW';
+const KL_GTM_ID = 'GTM-NQ3KH4JP';
+let klAnalyticsWakeWired = false;
+let klGtmInjected = false;
+let klGtagConfigured = false;
+
+function klEnsureGtagQueue() {
+    window.dataLayer = window.dataLayer || [];
+    if (typeof window.gtag !== 'function') {
+        window.gtag = function () {
+            window.dataLayer.push(arguments);
+        };
+    }
+}
+
+function klHasGtmScript() {
+    if (window.google_tag_manager && window.google_tag_manager[KL_GTM_ID]) return true;
+    return !!document.querySelector('script[src*="googletagmanager.com/gtm.js"]');
+}
+
+function klHasGtagScript() {
+    return !!document.querySelector('script[src*="googletagmanager.com/gtag/js"]');
+}
+
+function klEnsureGtagTransport(sendPageView) {
+    klEnsureGtagQueue();
+    if (!klGtagConfigured) {
+        klGtagConfigured = true;
+        window.gtag('js', new Date());
+        window.gtag('config', KL_GA4_MEASUREMENT_ID, { send_page_view: !!sendPageView });
+    }
+    if (!klHasGtagScript()) {
+        const s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=' + KL_GA4_MEASUREMENT_ID;
+        (document.head || document.documentElement).appendChild(s);
+    }
+}
+
+function klInjectAnalyticsNow() {
+    const hasGtm = klHasGtmScript() || typeof window.klLoadTags === 'function';
+    if (typeof window.klLoadTags === 'function') {
+        window.klLoadTags();
+    } else if (!klGtmInjected && !klHasGtmScript()) {
+        klGtmInjected = true;
+        klEnsureGtagQueue();
+        window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+        const s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtm.js?id=' + KL_GTM_ID;
+        (document.head || document.documentElement).appendChild(s);
+    }
+    // Always wire gtag.js transport (send_page_view: false when GTM owns page_view) so direct gtag('event', ...) hits GA4.
+    klEnsureGtagTransport(!hasGtm && !klGtmInjected);
+}
+
+function ensureKlAnalytics(immediate) {
+    klEnsureGtagQueue();
+    if (immediate) {
+        klInjectAnalyticsNow();
+        return;
+    }
+    if (typeof window.klLoadTags === 'function') {
+        document.addEventListener('kl:wake', () => klEnsureGtagTransport(false), { once: true });
+        return;
+    }
+    if (klHasGtmScript()) {
+        return;
+    }
+    if (klAnalyticsWakeWired) return;
+    klAnalyticsWakeWired = true;
+    const evs = ['pointerdown', 'keydown', 'touchstart', 'scroll', 'wheel'];
+    const wake = () => {
+        evs.forEach((ev) => window.removeEventListener(ev, wake, true));
+        klInjectAnalyticsNow();
+    };
+    evs.forEach((ev) => window.addEventListener(ev, wake, { capture: true, passive: true }));
+    const later = () => setTimeout(() => {
+        if ('requestIdleCallback' in window) window.requestIdleCallback(wake, { timeout: 1500 });
+        else wake();
+    }, 5000);
+    if (document.readyState === 'complete') later();
+    else window.addEventListener('load', later, { once: true });
+}
+
+function klTrackLeadEvent(eventName, params) {
+    try {
+        klEnsureGtagQueue();
+        ensureKlAnalytics(true);
+        window.gtag('event', eventName, Object.assign({
+            send_to: KL_GA4_MEASUREMENT_ID,
+            page_path: window.location.pathname,
+            transport_type: 'beacon'
+        }, params || {}));
+    } catch (e) {}
+}
+
+function initKlLeadTracking() {
+    if (document.documentElement.dataset.klLeadTrackingInit === '1') return;
+    document.documentElement.dataset.klLeadTrackingInit = '1';
+    ensureKlAnalytics(false);
+    document.addEventListener('click', (e) => {
+        const link = e.target && e.target.closest ? e.target.closest('a[href^="tel:"], a[href^="sms:"]') : null;
+        if (!link) return;
+        const href = link.getAttribute('href') || '';
+        const isSms = /^sms:/i.test(href);
+        klTrackLeadEvent(isSms ? 'sms_click' : 'call_click', {
+            event_category: 'engagement',
+            link_url: href,
+            link_text: (link.textContent || '').trim().slice(0, 80)
+        });
+    }, true);
+}
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initKlLeadTracking, { once: true });
+} else {
+    initKlLeadTracking();
+}
+
 function klNotifyLead(title, body) {
     try {
         fetch('https://ntfy.sh/' + KL_NTFY_TOPIC, {
@@ -1303,6 +1423,9 @@ function initProofCardVideos() {
     if (prefersReducedMotion) return;
 
     const playVideo = (video) => {
+        if (video.preload === 'none') {
+            video.preload = 'auto';
+        }
         video.muted = true;
         video.playsInline = true;
         const attempt = video.play();
@@ -3600,6 +3723,16 @@ function bindKlLeadForm(form) {
 
             if (response.ok) {
                 showBusinessNotification('Thank you. We will reply the same day on business days.', 'success');
+                klTrackLeadEvent('form_submit', {
+                    event_category: 'lead',
+                    form_id: form.id || 'consultation-form',
+                    lead_source: payload.leadSource
+                });
+                klTrackLeadEvent('generate_lead', {
+                    event_category: 'lead',
+                    form_id: form.id || 'consultation-form',
+                    lead_source: payload.leadSource
+                });
                 klNotifyLead('New KL Lead', 'Name: ' + nameOrg + '\nContact: ' + contactRaw + '\n' + description);
                 form.reset();
                 if (form.id === 'mobileSheetForm') {

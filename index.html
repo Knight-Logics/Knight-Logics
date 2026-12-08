@@ -20,7 +20,7 @@ w.klLoadTags=load;})(window,document);
 <!-- End Google Tag Manager -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="keywords" content="Tampa Bay business growth systems, get more customers on Google, Google Business Profile Tampa, starting a new business website, local SEO Tampa, web design Safety Harbor">
+    <meta name="keywords" content="Tampa Bay business growth systems, get more customers on Google, Google Business Profile Tampa, AI automation Tampa Bay, restaurant website design, local SEO Tampa, web design Safety Harbor">
     <meta name="ahrefs-site-verification" content="164950ba064336681cc8d71736f9428046c8454a1f658de119efd6c38808144f">
     <meta name="description" content="Knight Logics builds the systems that run a service business: Aria answers every call, the Ticket Manager tracks every job, and invoices go out on time. Flat-rate pricing.">
     <meta name="author" content="Nicholas Knight">
@@ -402,7 +402,7 @@ w.klLoadTags=load;})(window,document);
 
     <!-- Preconnect to 3rd-party origins to save DNS+TCP+TLS time -->
     <link rel="preload" href="./fonts/playfair-display-700-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" as="image" href="./experiments/hero-asteroids/hero-cutout-320.webp?v=20260726perf1" imagesrcset="./experiments/hero-asteroids/hero-cutout-320.webp?v=20260726perf1 320w, ./experiments/hero-asteroids/hero-cutout-480.webp?v=20260726perf1 480w, ./experiments/hero-asteroids/hero-cutout-800.webp?v=20260726perf1 800w, ./experiments/hero-asteroids/hero-cutout.webp?v=20260726perf1 1135w" imagesizes="(max-width: 768px) min(42vw, 220px), (max-width: 1200px) 400px, 600px" fetchpriority="high">
+    <link rel="preload" as="image" href="./experiments/hero-asteroids/hero-cutout-320.webp?v=20261205cutout1" imagesrcset="./experiments/hero-asteroids/hero-cutout-320.webp?v=20261205cutout1 320w, ./experiments/hero-asteroids/hero-cutout-480.webp?v=20261205cutout1 480w, ./experiments/hero-asteroids/hero-cutout-800.webp?v=20261205cutout1 800w, ./experiments/hero-asteroids/hero-cutout.webp?v=20261205cutout1 1135w" imagesizes="(max-width: 768px) min(42vw, 220px), (max-width: 1200px) 400px, 600px" fetchpriority="high">
 
     <!-- LCP hero images use high-quality responsive WebP variants generated from the 5200px master -->
     <!-- perf 2026-10-15: removed unused hero-bg image preloads (hidden while hero experiment is active) -->
@@ -2103,10 +2103,15 @@ w.klLoadTags=load;})(window,document);
 .klp-filter{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin:0 0 1.5rem}
 .klp-filter button{font:inherit;font-size:.82rem;padding:.4rem .9rem;border-radius:999px;border:1px solid var(--klp-line);background:transparent;color:#fff;cursor:pointer}
 .klp-filter button[aria-pressed="true"]{background:var(--klp-accent);color:#0a0a0a;border-color:var(--klp-accent)}
-.klp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
-.klp-card{display:flex;flex-direction:column;gap:.35rem;padding:16px 16px 14px;border-radius:14px;text-decoration:none;color:#fff;
+.klp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.klp-card{display:flex;flex-direction:column;padding:0;overflow:hidden;border-radius:14px;text-decoration:none;color:#fff;
  background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));border:1px solid var(--klp-line);
- transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;min-height:132px}
+ transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+.klp-card__media{position:relative;aspect-ratio:16/10;overflow:hidden;background:linear-gradient(135deg,#081522,#0f2238);border-bottom:1px solid rgba(100,255,218,.14)}
+.klp-card__media::after{content:"";position:absolute;inset:auto 0 0 0;height:28%;background:linear-gradient(180deg,transparent,rgba(8,14,24,.45));pointer-events:none}
+.klp-card__media img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block;transition:transform .35s ease}
+.klp-card:hover .klp-card__media img,.klp-card:focus-visible .klp-card__media img{transform:scale(1.04)}
+.klp-card__body{display:flex;flex-direction:column;gap:.35rem;padding:14px 16px 14px;flex:1}
 .klp-card:hover,.klp-card:focus-visible{transform:translateY(-3px);border-color:rgba(100,255,218,.5);box-shadow:0 12px 34px -18px rgba(100,255,218,.45)}
 .klp-card h3{font-size:1rem;margin:0;line-height:1.25}
 .klp-card p{font-size:.84rem;margin:0;color:rgba(255,255,255,.72);line-height:1.45;flex:1}
@@ -2118,9 +2123,8 @@ w.klLoadTags=load;})(window,document);
 .klp-badge--client{background:rgba(255,255,255,.1);color:#fff}
 .klp-badge--soon{background:rgba(255,184,107,.16);color:var(--klp-warm)}
 .klp-card[hidden]{display:none}
-@media (max-width:520px){.klp-grid{grid-template-columns:1fr 1fr;gap:10px}.klp-card{padding:12px;min-height:118px}.klp-card p{font-size:.78rem}}
-@media (max-width:360px){.klp-grid{grid-template-columns:1fr}}
-@media (prefers-reduced-motion:reduce){.klp-card,.kl-growth-feature,.sp-card,.home-pricing-lane-card{transition:none}.klp-card:hover{transform:none}}
+@media (max-width:520px){.klp-grid{grid-template-columns:1fr;gap:12px}.klp-card__body{padding:12px 14px}.klp-card p{font-size:.82rem}}
+@media (prefers-reduced-motion:reduce){.klp-card,.klp-card__media img,.kl-growth-feature,.sp-card,.home-pricing-lane-card{transition:none}.klp-card:hover,.klp-card:hover .klp-card__media img{transform:none}}
 
 /* a11y 2026-10-31: links inside footer text must not rely on color alone */
 .site-footer-labs a { text-decoration: underline; text-underline-offset: 2px; }
@@ -2204,6 +2208,35 @@ w.klLoadTags=load;})(window,document);
   position: static;
   order: -1;
   margin-bottom: 24px;
+ }
+ .nav-menu:not(.active),
+ .nav-menu:not(.active) .nav-dropdown-menu { visibility: hidden !important; pointer-events: none !important; }
+ .nav-menu.active { visibility: visible !important; pointer-events: auto !important; }
+ .nav-menu.active .nav-dropdown-item,
+ .nav-menu.active .mobile-menu-utility a { min-height: 44px !important; display: inline-flex; align-items: center; }
+}
+/* 4. 2026-12-05 Mobile CRO tap targets >=44x44px */
+@media (max-width: 768px) {
+ .navbar .nav-brand-ctas .nav-upwork-btn--brand,
+ .navbar .nav-brand-ctas .about-phone-link--brand,
+ .navbar .nav-upwork-btn--brand,
+ .navbar .about-phone-link--brand {
+  min-height: 44px !important;
+  min-width: 44px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+ }
+ .hero .hero-cta-buttons .cta-button,
+ .contact-page-hero-actions .cta-button,
+ .klx-cta {
+  min-height: 44px !important;
+  min-width: 44px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
  }
 }
 
@@ -3146,6 +3179,7 @@ body.hero-experiment-parallax-active {
     }
 
     body.hero-experiment-parallax-active .kl-trust-bridge #about .container,
+    body.hero-experiment-parallax-active .kl-trust-bridge #explainer-video .container,
     body.hero-experiment-parallax-active .kl-trust-bridge .results-strip .container,
     body.hero-experiment-parallax-active .kl-trust-bridge #testimonials .container {
         position: relative;
@@ -3189,6 +3223,8 @@ body.hero-experiment-parallax-active {
     <style data-inlined="kl-explainers.css">
 /* Narrated explainer videos (added 2026-10-26). One block per page, placed after the hero. */
 .kl-explainer{background:#08111f;border-top:1px solid rgba(100,255,218,.08);border-bottom:1px solid rgba(100,255,218,.08)}
+.kl-trust-bridge .kl-explainer{position:relative;z-index:2;background:transparent;border-top:0;border-bottom:0;padding:clamp(36px,5vw,64px) 0}
+.kl-trust-bridge .kl-explainer::before{display:none}
 .kl-explainer__head{max-width:860px;margin:0 auto 1.4rem;text-align:center}
 .kl-explainer__kicker{display:inline-flex;align-items:center;gap:.5rem;margin:0 0 .55rem;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:#64ffda;font-weight:700}
 .kl-explainer__kicker svg{width:16px;height:16px;flex:none}
@@ -3288,34 +3324,34 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 <canvas class="hero-experiment-canvas hero-experiment-canvas--asteroids" id="klHeroAsteroids" aria-hidden="true"></canvas>
             </div>
             <div class="hero-experiment-foreground" aria-hidden="true">
-                <img class="hero-experiment-cutout" id="klHeroCutout" src="./experiments/hero-asteroids/hero-cutout-320.webp?v=20260726perf1" srcset="./experiments/hero-asteroids/hero-cutout-320.webp?v=20260726perf1 320w, ./experiments/hero-asteroids/hero-cutout-480.webp?v=20260726perf1 480w, ./experiments/hero-asteroids/hero-cutout-800.webp?v=20260726perf1 800w, ./experiments/hero-asteroids/hero-cutout.webp?v=20260726perf1 1135w" sizes="(max-width: 768px) min(42vw, 220px), (max-width: 1200px) 400px, 600px" alt="Knight Logics — Cutout" width="1135" height="1041" decoding="async" fetchpriority="high">
+                <img class="hero-experiment-cutout" id="klHeroCutout" src="./experiments/hero-asteroids/hero-cutout-320.webp?v=20261205cutout1" srcset="./experiments/hero-asteroids/hero-cutout-320.webp?v=20261205cutout1 320w, ./experiments/hero-asteroids/hero-cutout-480.webp?v=20261205cutout1 480w, ./experiments/hero-asteroids/hero-cutout-800.webp?v=20261205cutout1 800w, ./experiments/hero-asteroids/hero-cutout.webp?v=20261205cutout1 1135w" sizes="(max-width: 768px) min(42vw, 220px), (max-width: 1200px) 400px, 600px" alt="Knight Logics — Cutout" width="1135" height="1136" decoding="async" fetchpriority="high">
             </div>
         </div>
         <div class="hero-content-wrapper">
             <div class="hero-layout">
                 <div class="hero-content">
                     <div class="hero-text">
-                        <span class="hero-byline hero-enter hero-enter--left hero-enter--d1">Tampa Bay · Systems for service businesses</span>
+                        <span class="hero-byline hero-enter hero-enter--left hero-enter--d1">Tampa Bay · AI &amp; Growth Systems for Established Businesses</span>
                         <h1 class="hero-title">
                             <span class="title-line text-reveal company-name hero-enter hero-enter--left hero-enter--d2">Knight Logics</span>
                             <span class="title-line text-reveal hero-enter hero-enter--left hero-enter--d3">We build the systems that run your business.</span>
                         </h1>
-                        <p class="hero-subtitle hero-enter hero-enter--up hero-enter--d-phase2">Aria answers every call. The Ticket Manager tracks every job from first call to paid invoice. It’s the same dispatch system we run at Knight Group, at flat-rate prices.</p>
-                        <p class="hero-trust hero-enter hero-enter--up hero-enter--d-phase2" style="margin:.6rem 0 0;font-size:.95rem;line-height:1.5;color:#a8b2d1;max-width:34rem;">Proven first on <a href="/case-study-knight-group" style="color:#64ffda;">Knight Group Handyman Services</a>, the Pinellas handyman company I co-own.</p>
+                        <p class="hero-subtitle hero-enter hero-enter--up hero-enter--d-phase2">Custom websites, AI voice receptionists, multi-agent dispatch, and cloud platforms for established service companies and high-volume brands.</p>
+                        <p class="hero-trust hero-enter hero-enter--up hero-enter--d-phase2" style="margin:.6rem 0 0;font-size:.95rem;line-height:1.5;color:#a8b2d1;max-width:34rem;">5.0★ verified on Google · Trusted by Safety Harbor’s 2,000+ review landmark <a href="/case-study-whistle-stop" style="color:#64ffda;">Whistle Stop Grill &amp; Bar</a> and proven daily on <a href="/case-study-knight-group" style="color:#64ffda;">Knight Group</a>.</p>
                     </div>
 
                     <nav class="hero-lanes hero-enter hero-enter--up hero-enter--d-phase2b" aria-label="Start here">
-                        <a href="/pricing" class="hero-lane">
-                            <span class="hero-lane-kicker">Never miss a call</span>
-                            <strong>Aria Voice Receptionist</strong>
+                        <a href="/service-ai-automation" class="hero-lane">
+                            <span class="hero-lane-kicker">AI operations</span>
+                            <strong>Aria Voice &amp; AI Agents</strong>
                         </a>
-                        <a href="/case-study-vendoroo-ticket-invoice-system" class="hero-lane">
-                            <span class="hero-lane-kicker">Track every job</span>
-                            <strong>Ticket Manager</strong>
+                        <a href="/case-study-whistle-stop" class="hero-lane">
+                            <span class="hero-lane-kicker">2,000+ Google reviews</span>
+                            <strong>Whistle Stop Platform</strong>
                         </a>
                         <a href="/case-study-knight-group" class="hero-lane">
-                            <span class="hero-lane-kicker">Proof it works</span>
-                            <strong>Knight Group dispatch</strong>
+                            <span class="hero-lane-kicker">Live dispatch proof</span>
+                            <strong>Knight Group &amp; Ops</strong>
                         </a>
                     </nav>
 
@@ -3376,6 +3412,147 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             </div>
         </div>
     </section>
+
+    <div class="kl-proof-stack">
+    <div class="kl-trust-bridge">
+        <div class="kl-local-trust-parallax" data-kl-defer-bg aria-hidden="true"></div>
+        <div class="kl-local-trust-parallax-overlay" aria-hidden="true"></div>
+
+    <!-- About / Proof Section -->
+    <section id="about" class="about kl-proof-about">
+        <div class="container">
+            <div class="kl-proof-shell">
+                <div class="kl-proof-copy">
+                    <span class="about-kicker kl-proof-enter kl-proof-enter--left kl-proof-enter--d1">About Knight Logics</span>
+                    <div class="kl-proof-headline-band">
+                        <h2 class="about-headline kl-proof-enter kl-proof-enter--left kl-proof-enter--d2">AI systems &amp; websites engineered to <em>scale</em> established businesses.</h2>
+                        <a href="/" class="kl-proof-brand-mark" aria-label="Knight Logics home">
+                            <span class="kl-proof-brand-logo-scene" aria-hidden="true">
+                                <img src="./images/KnightLogicsLogo2-320.webp" srcset="./images/KnightLogicsLogo2-320.webp 320w, ./images/KnightLogicsLogo2-512.webp 512w" sizes="(max-width: 768px) 160px, 256px" alt="Knight Logics — Knightlogicslogo2" class="nav-logo kl-proof-brand-logo" width="128" height="128" decoding="async" loading="lazy">
+                            </span>
+                        </a>
+                    </div>
+                    <p class="about-lead">Established operators outgrow off-the-shelf templates and agencies that only deliver a brochure. Knight Logics engineers the full stack — high-converting websites, AI voice and text reception, multi-agent dispatch, automated estimating, and real-time cloud dashboards.</p>
+                    <p class="about-secondary">Led by <a href="/nicholas-knight"><strong>Nicholas Knight</strong></a> in Safety Harbor, Knight Logics brings production AI engineering, hand-coded web architecture, local SEO, Cloudflare edge apps, and custom workflow automation to established service companies, restaurants, and ambitious brands across Tampa Bay and nationwide.</p>
+                    <div class="kl-proof-pill-grid" aria-label="Knight Logics build standards">
+                        <span>Production AI &amp; multi-agent ops</span>
+                        <span>Hand-coded sites you own</span>
+                        <span>High-volume hospitality &amp; trades</span>
+                        <span>Local SEO &amp; conversion tracking</span>
+                    </div>
+                    <div class="kl-proof-showcase-mobile" aria-label="Recent Knight Logics growth builds">
+                        <a href="/case-study-whistle-stop" class="kl-proof-thumb kl-proof-enter kl-proof-enter--left kl-proof-enter--d1">
+                            <img src="./images/showcase/whistle-stop-showcase-320.webp" srcset="./images/showcase/whistle-stop-showcase-320.webp 320w, ./images/showcase/whistle-stop-showcase-400.webp 400w" sizes="(max-width: 768px) 44vw, 160px" alt="Whistle Stop Grill &amp; Bar website" width="400" height="225" loading="lazy" decoding="async">
+                        </a>
+                        <a href="/case-study-stephen-montagna" class="kl-proof-thumb kl-proof-enter kl-proof-enter--right kl-proof-enter--d2">
+                            <img src="./images/showcase/stephen-montagna-showcase-320.webp" srcset="./images/showcase/stephen-montagna-showcase-320.webp 320w, ./images/showcase/stephen-montagna-showcase-400.webp 400w" sizes="(max-width: 768px) 44vw, 160px" alt="Stephen Francis Montagna official author website" width="400" height="225" loading="lazy" decoding="async">
+                        </a>
+                        <a href="/case-study-knight-group" class="kl-proof-thumb kl-proof-enter kl-proof-enter--down kl-proof-enter--d3">
+                            <img
+                                src="./images/showcase/knight-group-showcase-320.webp"
+                                srcset="./images/showcase/knight-group-showcase-320.webp 320w, ./images/showcase/knight-group-showcase-400.webp 400w"
+                                sizes="(max-width: 768px) 44vw, 160px"
+                                alt="Knight Group growth system"
+                                width="400"
+                                height="248"
+                                loading="lazy"
+                                decoding="async">
+                        </a>
+                        <a href="/case-study-screen-team" class="kl-proof-thumb kl-proof-enter kl-proof-enter--up kl-proof-enter--d4">
+                            <img
+                                src="./images/screen-team-showcase-320.webp"
+                                srcset="./images/screen-team-showcase-320.webp 320w, ./images/screen-team-showcase-400.webp 400w"
+                                sizes="(max-width: 768px) 44vw, 160px"
+                                alt="The Screen Team LLC growth system"
+                                width="400"
+                                height="225"
+                                loading="lazy"
+                                decoding="async">
+                        </a>
+                    </div>
+                    <div class="about-ctas">
+                        <a href="/website-growth-audit" class="cta-button primary">Request a Free Audit</a>
+                        <a href="#testimonials" class="cta-button secondary">See Local Trust</a>
+                    </div>
+                    <p class="kl-proof-mobile-handoff">
+                        <a href="#proof" class="solution-link">Growth case studies with full breakdowns ↓</a>
+                    </p>
+                </div>
+
+                <div class="kl-proof-showcase kl-proof-showcase--desktop kl-proof-showcase--uniform" aria-label="Recent Knight Logics website walkthrough demonstrations">
+                    <a href="/case-study-whistle-stop" class="kl-proof-card kl-proof-card--video kl-proof-enter kl-proof-enter--left kl-proof-enter--d1" style="--kl-proof-video-poster: url('./images/showcase/whistle-stop-showcase-800.webp');">
+                        <video class="kl-proof-card-video" muted loop playsinline preload="none" data-poster="./images/showcase/whistle-stop-showcase-800.webp" aria-hidden="true" tabindex="-1">
+                            <source src="./images/proof/whistle-stop-walkthrough.mp4" type="video/mp4">
+                        </video>
+                        <span class="kl-proof-card-media-overlay" aria-hidden="true"></span>
+                        <span class="kl-proof-card-panel kl-proof-card-panel--front">
+                            <span class="kl-proof-card-label">Hospitality Flagship · 2,000+ Reviews</span>
+                            <strong>Whistle Stop Grill &amp; Bar</strong>
+                        </span>
+                        <span class="kl-proof-card-panel kl-proof-card-panel--hover">
+                            <strong class="kl-proof-card-hover-title">Whistle Stop Grill &amp; Bar</strong>
+                            <span class="kl-proof-card-hover-box">
+                                <span class="kl-proof-card-hover-detail">Live on whistlestopgrill.com — Safety Harbor’s landmark restaurant since 1995 (4.4★ across 2,036+ Google reviews). Rebuilt on Cloudflare Workers + KV with instant staff publishing, live music calendar, interactive menus, and installable PWAs.</span>
+                                <span class="kl-proof-card-hover-cta">View case study</span>
+                            </span>
+                        </span>
+                    </a>
+                    <a href="/case-study-stephen-montagna" class="kl-proof-card kl-proof-card--video kl-proof-enter kl-proof-enter--right kl-proof-enter--d2" style="--kl-proof-video-poster: url('./images/showcase/stephen-montagna-showcase-800.webp');">
+                        <video class="kl-proof-card-video" muted loop playsinline preload="none" data-poster="./images/showcase/stephen-montagna-showcase-800.webp" aria-hidden="true" tabindex="-1">
+                            <source src="./images/proof/stephen-montagna-walkthrough.mp4" type="video/mp4">
+                        </video>
+                        <span class="kl-proof-card-media-overlay" aria-hidden="true"></span>
+                        <span class="kl-proof-card-panel kl-proof-card-panel--front">
+                            <span class="kl-proof-card-label">Featured Author Website</span>
+                            <strong>Stephen Francis Montagna</strong>
+                        </span>
+                        <span class="kl-proof-card-panel kl-proof-card-panel--hover">
+                            <strong class="kl-proof-card-hover-title">Stephen Francis Montagna</strong>
+                            <span class="kl-proof-card-hover-box">
+                                <span class="kl-proof-card-hover-detail">Live on stephenfmontagnabooks.com — a hand-coded official author website with a 21-book catalog, trilogy guides, and cover-to-page browsing for military thrillers and the Wind Trilogy.</span>
+                                <span class="kl-proof-card-hover-cta">View case study</span>
+                            </span>
+                        </span>
+                    </a>
+                    <a href="/case-study-knight-group" class="kl-proof-card kl-proof-card--video kl-proof-enter kl-proof-enter--down kl-proof-enter--d3" style="--kl-proof-video-poster: url('./images/showcase/knight-group-showcase.webp');">
+                        <video class="kl-proof-card-video" muted loop playsinline preload="none" data-poster="./images/showcase/knight-group-showcase.webp" aria-hidden="true" tabindex="-1">
+                            <source src="./images/proof/knight-group-update-web.mp4" type="video/mp4">
+                        </video>
+                        <span class="kl-proof-card-media-overlay" aria-hidden="true"></span>
+                        <span class="kl-proof-card-panel kl-proof-card-panel--front">
+                            <span class="kl-proof-card-label">AI Dispatch &amp; Service Ops</span>
+                            <strong>Knight Group</strong>
+                        </span>
+                        <span class="kl-proof-card-panel kl-proof-card-panel--hover">
+                            <strong class="kl-proof-card-hover-title">Knight Group</strong>
+                            <span class="kl-proof-card-hover-box">
+                                <span class="kl-proof-card-hover-detail">Full operating stack — handyman brand, AI voice &amp; text dispatch, booking flow, local SEO, CRM follow-up, and automated field ticketing behind the public website.</span>
+                                <span class="kl-proof-card-hover-cta">View case study</span>
+                            </span>
+                        </span>
+                    </a>
+                    <a href="/case-study-screen-team" class="kl-proof-card kl-proof-card--video kl-proof-enter kl-proof-enter--up kl-proof-enter--d4" style="--kl-proof-video-poster: url('./images/screen-team-showcase-800.webp');">
+                        <video class="kl-proof-card-video" muted loop playsinline preload="none" data-poster="./images/screen-team-showcase-800.webp" aria-hidden="true" tabindex="-1">
+                            <source src="./images/proof/st-update-web.mp4" type="video/mp4">
+                        </video>
+                        <span class="kl-proof-card-media-overlay" aria-hidden="true"></span>
+                        <span class="kl-proof-card-panel kl-proof-card-panel--front">
+                            <span class="kl-proof-card-label">Tampa Bay Trade Growth</span>
+                            <strong>The Screen Team LLC</strong>
+                        </span>
+                        <span class="kl-proof-card-panel kl-proof-card-panel--hover">
+                            <strong class="kl-proof-card-hover-title">The Screen Team LLC</strong>
+                            <span class="kl-proof-card-hover-box">
+                                <span class="kl-proof-card-hover-detail">Complete growth system — high-converting website, Tampa Bay service-area SEO, CRM, email automation, social systems, and Google Business Profile management.</span>
+                                <span class="kl-proof-card-hover-cta">View case study</span>
+                            </span>
+                        </span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <section class="kl-growth-section kl-growth-section--compact kl-explainer" id="explainer-video" aria-labelledby="explainer-video-title">
         <div class="container">
             <div class="kl-explainer__head">
@@ -3391,152 +3568,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 <figcaption class="kl-explainer__note">Narrated simulation with demo data and fictional business names. Captions available in the player.</figcaption>
             </figure>
             <p class="kl-explainer__more"><a href="/video-ai-voice-receptionist">Chapters, full transcript and more explainer videos</a></p>
-        </div>
-    </section>
-
-
-    <div class="kl-proof-stack">
-    <div class="kl-trust-bridge">
-        <div class="kl-local-trust-parallax" data-kl-defer-bg aria-hidden="true"></div>
-        <div class="kl-local-trust-parallax-overlay" aria-hidden="true"></div>
-
-    <!-- About / Proof Section -->
-    <section id="about" class="about kl-proof-about">
-        <div class="container">
-            <div class="kl-proof-shell">
-                <div class="kl-proof-copy">
-                    <span class="about-kicker kl-proof-enter kl-proof-enter--left kl-proof-enter--d1">About Knight Logics</span>
-                    <div class="kl-proof-headline-band">
-                        <h2 class="about-headline kl-proof-enter kl-proof-enter--left kl-proof-enter--d2">Business development &amp; websites engineered to <em>outrank</em> &amp; outsell.</h2>
-                        <a href="/" class="kl-proof-brand-mark" aria-label="Knight Logics home">
-                            <span class="kl-proof-brand-logo-scene" aria-hidden="true">
-                                <img src="./images/KnightLogicsLogo2-320.webp" srcset="./images/KnightLogicsLogo2-320.webp 320w, ./images/KnightLogicsLogo2-512.webp 512w" sizes="(max-width: 768px) 160px, 256px" alt="Knight Logics — Knightlogicslogo2" class="nav-logo kl-proof-brand-logo" width="128" height="128" decoding="async" loading="lazy">
-                            </span>
-                        </a>
-                    </div>
-                    <p class="about-lead">Most local businesses stall before the first call: unclear offers, weak Google signals, slow sites, and no systems behind the front door. Knight Logics develops the business and engineers the website so both actually convert.</p>
-                    <p class="about-secondary">Run by <a href="/nicholas-knight"><strong>Nicholas Knight</strong></a> in Safety Harbor, Knight Logics blends business development, hand-coded web design, local SEO, Google Business Profile support, analytics, and practical automation. The goal is simple: make your business easier to find, trust, and contact.</p>
-                    <div class="kl-proof-pill-grid" aria-label="Knight Logics build standards">
-                        <span>Ground-up business builds</span>
-                        <span>Hand-coded sites you own</span>
-                        <span>Lead paths + follow-up systems</span>
-                        <span>Local SEO from day one</span>
-                    </div>
-                    <div class="kl-proof-showcase-mobile" aria-label="Recent Knight Logics growth builds">
-                        <a href="https://stephenfmontagnabooks.com/" class="kl-proof-thumb kl-proof-enter kl-proof-enter--left kl-proof-enter--d1" target="_blank" rel="noopener">
-                            <img src="./images/showcase/stephen-montagna-showcase-320.webp" srcset="./images/showcase/stephen-montagna-showcase-320.webp 320w, ./images/showcase/stephen-montagna-showcase-400.webp 400w" sizes="(max-width: 768px) 44vw, 160px" alt="Stephen Francis Montagna official author website" width="400" height="225" loading="lazy" decoding="async">
-                        </a>
-                        <a href="/case-study-screen-team" class="kl-proof-thumb kl-proof-enter kl-proof-enter--right kl-proof-enter--d2">
-                            <img
-                                src="./images/screen-team-showcase-320.webp"
-                                srcset="./images/screen-team-showcase-320.webp 320w, ./images/screen-team-showcase-400.webp 400w"
-                                sizes="(max-width: 768px) 44vw, 160px"
-                                alt="The Screen Team LLC growth system"
-                                width="400"
-                                height="225"
-                                loading="lazy"
-                                decoding="async">
-                        </a>
-                        <a href="/case-study-knight-group" class="kl-proof-thumb kl-proof-enter kl-proof-enter--down kl-proof-enter--d3">
-                            <img
-                                src="./images/showcase/knight-group-showcase-320.webp"
-                                srcset="./images/showcase/knight-group-showcase-320.webp 320w, ./images/showcase/knight-group-showcase-400.webp 400w"
-                                sizes="(max-width: 768px) 44vw, 160px"
-                                alt="Knight Group growth system"
-                                width="400"
-                                height="248"
-                                loading="lazy"
-                                decoding="async">
-                        </a>
-                        <a href="/case-study-faith-works" class="kl-proof-thumb kl-proof-enter kl-proof-enter--up kl-proof-enter--d4">
-                            <img
-                                src="./images/showcase/faith-works-og-card-320.webp"
-                                srcset="./images/showcase/faith-works-og-card-320.webp 320w, ./images/showcase/faith-works-og-card-600.webp 600w"
-                                sizes="(max-width: 768px) 44vw, 171px"
-                                alt="Faith Works Outdoor Services growth system"
-                                width="600"
-                                height="316"
-                                loading="lazy"
-                                decoding="async">
-                        </a>
-                        <a href="/case-study-roof-monsters" class="kl-proof-thumb kl-proof-enter kl-proof-enter--up kl-proof-enter--d4">
-                            <img src="./images/showcase/roof-monsters-showcase-320.webp" srcset="./images/showcase/roof-monsters-showcase-320.webp 320w, ./images/showcase/roof-monsters-showcase-400.webp 400w" sizes="(max-width: 768px) 44vw, 160px" alt="Roof Monsters growth system" width="400" height="225" loading="lazy" decoding="async">
-                        </a>
-                    </div>
-                    <div class="about-ctas">
-                        <a href="/website-growth-audit" class="cta-button primary">Request a Free Audit</a>
-                        <a href="#testimonials" class="cta-button secondary">See Local Trust</a>
-                    </div>
-                    <p class="kl-proof-mobile-handoff">
-                        <a href="#proof" class="solution-link">Growth case studies with full breakdowns ↓</a>
-                    </p>
-                </div>
-
-                <div class="kl-proof-showcase kl-proof-showcase--desktop kl-proof-showcase--uniform" aria-label="Recent Knight Logics business development and website work">
-                    <a href="https://stephenfmontagnabooks.com/" class="kl-proof-card kl-proof-enter kl-proof-enter--left kl-proof-enter--d1" target="_blank" rel="noopener" style="background-image: url('./images/showcase/stephen-montagna-showcase-800.webp'); background-size: cover; background-position: center;">
-                        <span class="kl-proof-card-media-overlay" aria-hidden="true"></span>
-                        <span class="kl-proof-card-panel kl-proof-card-panel--front">
-                            <span class="kl-proof-card-label">Featured Author Website</span>
-                            <strong>Stephen Francis Montagna</strong>
-                        </span>
-                        <span class="kl-proof-card-panel kl-proof-card-panel--hover">
-                            <strong class="kl-proof-card-hover-title">Stephen Francis Montagna</strong>
-                            <span class="kl-proof-card-hover-box">
-                                <span class="kl-proof-card-hover-detail">Live on stephenfmontagnabooks.com — a hand-coded official author website with a 21-book catalog, trilogy guides, and cover-to-page browsing for military thrillers and the Wind Trilogy.</span>
-                                <span class="kl-proof-card-hover-cta">View live site</span>
-                            </span>
-                        </span>
-                    </a>
-                    <a href="/case-study-screen-team" class="kl-proof-card kl-proof-card--video kl-proof-enter kl-proof-enter--right kl-proof-enter--d2" style="--kl-proof-video-poster: url('./images/screen-team-showcase-800.webp');">
-                        <video class="kl-proof-card-video" muted loop playsinline preload="none" data-poster="./images/screen-team-showcase-800.webp" aria-hidden="true" tabindex="-1">
-                            <source src="./images/proof/st-update-web.mp4" type="video/mp4">
-                        </video>
-                        <span class="kl-proof-card-media-overlay" aria-hidden="true"></span>
-                        <span class="kl-proof-card-panel kl-proof-card-panel--front">
-                            <span class="kl-proof-card-label">Ground-Up Build</span>
-                            <strong>The Screen Team LLC</strong>
-                        </span>
-                        <span class="kl-proof-card-panel kl-proof-card-panel--hover">
-                            <strong class="kl-proof-card-hover-title">The Screen Team LLC</strong>
-                            <span class="kl-proof-card-hover-box">
-                                <span class="kl-proof-card-hover-detail">Built from the ground up — brand, website, CRM, email automation, social systems, and local directory groundwork for a new pool enclosure business.</span>
-                                <span class="kl-proof-card-hover-cta">View case study</span>
-                            </span>
-                        </span>
-                    </a>
-                    <a href="/case-study-knight-group" class="kl-proof-card kl-proof-card--video kl-proof-enter kl-proof-enter--down kl-proof-enter--d3" style="--kl-proof-video-poster: url('./images/showcase/knight-group-showcase.webp');">
-                        <video class="kl-proof-card-video" muted loop playsinline preload="none" data-poster="./images/showcase/knight-group-showcase.webp" aria-hidden="true" tabindex="-1">
-                            <source src="./images/proof/knight-group-update-web.mp4" type="video/mp4">
-                        </video>
-                        <span class="kl-proof-card-media-overlay" aria-hidden="true"></span>
-                        <span class="kl-proof-card-panel kl-proof-card-panel--front">
-                            <span class="kl-proof-card-label">Ground-Up Build</span>
-                            <strong>Knight Group</strong>
-                        </span>
-                        <span class="kl-proof-card-panel kl-proof-card-panel--hover">
-                            <strong class="kl-proof-card-hover-title">Knight Group</strong>
-                            <span class="kl-proof-card-hover-box">
-                                <span class="kl-proof-card-hover-detail">Built from the ground up — handyman brand, booking flow, local SEO, CRM follow-up, and the operating systems behind the public website.</span>
-                                <span class="kl-proof-card-hover-cta">View case study</span>
-                            </span>
-                        </span>
-                    </a>
-                    <a href="/case-study-faith-works" class="kl-proof-card kl-proof-enter kl-proof-enter--up kl-proof-enter--d4" style="background-image: url('./images/showcase/faith-works-og-card.webp'); background-size: cover; background-position: center;">
-                        <span class="kl-proof-card-media-overlay" aria-hidden="true"></span>
-                        <span class="kl-proof-card-panel kl-proof-card-panel--front">
-                            <span class="kl-proof-card-label">Ground-Up Build</span>
-                            <strong>Faith Works</strong>
-                        </span>
-                        <span class="kl-proof-card-panel kl-proof-card-panel--hover">
-                            <strong class="kl-proof-card-hover-title">Faith Works Outdoor Services</strong>
-                            <span class="kl-proof-card-hover-box">
-                                <span class="kl-proof-card-hover-detail">Built from the ground up — 80+ page land clearing and forestry mulching SEO network with schema, GBP alignment, and Central Florida service-area depth.</span>
-                                <span class="kl-proof-card-hover-cta">View case study</span>
-                            </span>
-                        </span>
-                    </a>
-                </div>
-            </div>
         </div>
     </section>
 
@@ -3753,34 +3784,34 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div class="container">
             <div class="section-header kl-services-enter kl-services-enter--up kl-services-enter--d1">
                 <h2>Services</h2>
-                <p>Business development and growth systems that combine websites, local visibility, CRM outreach, automation, referral tracking, and custom tools — not just a front door, but the systems that run the business.</p>
+                <p>Production AI systems, high-converting websites, local search dominance, and custom operational software — engineered for established service companies, hospitality brands, and high-volume operators.</p>
             </div>
 
             <div class="services-positioning-panel">
                 <div class="services-positioning-copy kl-services-enter kl-services-enter--left kl-services-enter--d1">
-                    <span class="services-panel-kicker">Business Development &amp; Growth Systems</span>
-                    <h3>Find, trust, contact — then track, follow up, and prove what works</h3>
-                    <p>Knight Logics develops businesses from the ground up and rebuilds ones that are stuck — local SEO and Google Business alignment, lead capture, CRM outreach, ticket and invoice workflows, referral attribution, and dashboards that show what is actually driving work.</p>
+                    <span class="services-panel-kicker">AI Engineering &amp; Growth Systems</span>
+                    <h3>Replace agency patchwork with systems that capture, qualify, and fulfill</h3>
+                    <p>Knight Logics partners with established businesses ready to modernize and scale — combining Cloudflare edge web platforms, AI voice &amp; text agents, multi-agent dispatch, local SEO and Google Business dominance, CRM pipelines, and live operational dashboards.</p>
                     <div class="services-panel-points">
                         <div>
                             <strong>What we deliver</strong>
-                            <span>Business development, websites, local visibility, CRM outreach, workflow automation, referral systems, and internal tools tied to real operations.</span>
+                            <span>Custom web platforms, AI voice/SMS reception, multi-agent ops, local SEO, Cloudflare Workers &amp; KV portals, ticketing/invoicing, and internal software tied directly to revenue.</span>
                         </div>
                         <div>
                             <strong>How we work</strong>
-                            <span>Direct collaboration, lean scope, clear milestones, and systems that ship without bloated platforms or monthly lock-in.</span>
+                            <span>Direct senior engineering, clear architecture, measurable conversion lifts, and systems you own outright without bloated agency retainers.</span>
                         </div>
                     </div>
                 </div>
                 <div class="services-target-card kl-services-enter kl-services-enter--right kl-services-enter--d2">
                     <h4>Typical Engagements</h4>
                     <ul class="services-target-list">
-                        <li>Ground-up business development for new local companies</li>
-                        <li>Full growth systems for service businesses ready to scale</li>
-                        <li>Website + local SEO + Google Business rebuilds</li>
-                        <li>CRM outreach and lead-generation workflows</li>
-                        <li>Ticketing, invoicing, referral networks, and field ops</li>
-                        <li>Custom automation and internal tools after launch</li>
+                        <li>High-volume restaurants &amp; hospitality platforms (Cloudflare edge, POS/menu sync, live events)</li>
+                        <li>AI voice receptionists, SMS triage &amp; multi-agent dispatch for established service operators</li>
+                        <li>Full website + local SEO + Google Business Profile dominance rebuilds</li>
+                        <li>CRM outreach, lead-scoring &amp; automated follow-up engines</li>
+                        <li>Ticketing, photo estimating, invoicing &amp; field operations software</li>
+                        <li>Custom internal dashboards, APIs &amp; desktop tools built for daily scale</li>
                     </ul>
                     <a href="/book-consultation" class="services-panel-link">Request a Consultation</a>
                 </div>
@@ -3804,10 +3835,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                         <svg class="fi"><use href="#fi-code"/></svg>
                     </div>
                     <div class="kl-service-card-body">
-                        <span class="kl-service-card-kicker">Just getting started</span>
-                        <h3>Starting a New Business</h3>
-                        <p>Ground-up business development — brand, website, Google Business Profile, analytics, and lead capture when you do not know where to begin.</p>
-                        <a href="/pricing#website-build" class="kl-service-card-link">Start Your Launch Path <svg class="fi" aria-hidden="true"><use href="#fi-arrow-right"/></svg></a>
+                        <span class="kl-service-card-kicker">Hospitality &amp; multi-location</span>
+                        <h3>Restaurants &amp; High-Volume Brands</h3>
+                        <p>Cloudflare edge websites, live POS &amp; menu sync, staff publishing portals, event calendars, and local SEO built for landmark venues with thousands of reviews.</p>
+                        <a href="/restaurant-bar-growth-systems" class="kl-service-card-link">Explore Hospitality Systems <svg class="fi" aria-hidden="true"><use href="#fi-arrow-right"/></svg></a>
                     </div>
                 </article>
 
@@ -3852,10 +3883,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                         <svg class="fi"><use href="#fi-robot"/></svg>
                     </div>
                     <div class="kl-service-card-body">
-                        <span class="kl-service-card-kicker">Operations</span>
+                        <span class="kl-service-card-kicker">AI Engineering</span>
                         <h3>AI Automation &amp; Internal Tools</h3>
-                        <p>API integrations, workflow automation, email routing, social runners, and custom tools for real business processes.</p>
-                        <a href="/service-ai-automation" class="kl-service-card-link">Explore Automation <svg class="fi" aria-hidden="true"><use href="#fi-arrow-right"/></svg></a>
+                        <p>AI voice receptionists, multi-agent orchestration, vision estimating, automated dispatch, API integrations, and custom internal platforms running in real production.</p>
+                        <a href="/service-ai-automation" class="kl-service-card-link">Explore AI Systems <svg class="fi" aria-hidden="true"><use href="#fi-arrow-right"/></svg></a>
                     </div>
                 </article>
 
@@ -3914,13 +3945,28 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                     <h3>Live Sites &amp; Case Studies</h3>
                     <p>Real businesses and product brands — open the live site, read the case study, and see what each build includes.</p>
                     <nav class="services-showcase-links" aria-label="More website case studies">
-                        <a href="https://stephenfmontagnabooks.com/" class="solution-link" target="_blank" rel="noopener">See Stephen Francis Montagna</a>
+                        <a href="/case-study-whistle-stop" class="solution-link">See Whistle Stop Grill &amp; Bar</a>
+                        <a href="/case-study-stephen-montagna" class="solution-link">See Stephen Francis Montagna</a>
                         <a href="/case-study-faith-works" class="solution-link">See Faith Works</a>
                         <a href="/automation" class="solution-link">See Automation Systems</a>
                     </nav>
                 </div>
                 <div class="services-showcase-grid services-showcase-grid--mosaic kl-services-stagger">
-                    <a href="https://stephenfmontagnabooks.com/" class="services-showcase-card services-showcase-card--slide services-showcase-card--logo kl-services-enter kl-services-enter--left kl-services-enter--d1" target="_blank" rel="noopener">
+                    <a href="/case-study-whistle-stop" class="services-showcase-card services-showcase-card--slide services-showcase-card--logo kl-services-enter kl-services-enter--left kl-services-enter--d1">
+                        <img class="services-showcase-card__bg" src="./images/showcase/client-logos/whistle-stop-logo.webp" alt="Knight Logics — Whistle Stop Logo" width="512" height="512" loading="lazy" decoding="async" fetchpriority="low">
+                        <span class="services-showcase-card__overlay" aria-hidden="true"></span>
+                        <span class="services-showcase-card__panel services-showcase-card__panel--front">
+                            <svg class="services-showcase-card__icon" viewBox="0 0 28 28" width="28" height="28" aria-hidden="true"><rect width="28" height="28" rx="4" fill="rgba(8, 28, 24, 0.92)"></rect><path d="M8 14l4 4 8-9" fill="none" stroke="#64ffda" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                            <span class="services-showcase-card__kicker">Flagship Hospitality Client · 2,000+ Reviews</span>
+                            <strong class="services-showcase-card__headline">Safety Harbor landmark rebuilt on Cloudflare edge?</strong>
+                        </span>
+                        <span class="services-showcase-card__panel services-showcase-card__panel--hover">
+                            <strong class="services-showcase-card__title">Whistle Stop Grill &amp; Bar</strong>
+                            <span class="services-showcase-card__detail">Live on whistlestopgrill.com — Safety Harbor landmark since 1995 (4.4★ across 2,036+ Google reviews) with Cloudflare Workers + KV staff publishing, live music calendar, interactive menus, and PWAs.</span>
+                            <span class="services-showcase-card__cta">View case study</span>
+                        </span>
+                    </a>
+                    <a href="/case-study-stephen-montagna" class="services-showcase-card services-showcase-card--slide services-showcase-card--logo kl-services-enter kl-services-enter--left kl-services-enter--d1">
                         <img class="services-showcase-card__bg" src="./images/showcase/client-logos/stephen-montagna-logo.webp" alt="Knight Logics — Stephen Montagna Logo" width="512" height="512" loading="lazy" decoding="async" fetchpriority="low">
                         <span class="services-showcase-card__overlay" aria-hidden="true"></span>
                         <span class="services-showcase-card__panel services-showcase-card__panel--front">
@@ -3931,7 +3977,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                         <span class="services-showcase-card__panel services-showcase-card__panel--hover">
                             <strong class="services-showcase-card__title">Stephen Francis Montagna</strong>
                             <span class="services-showcase-card__detail">Live on stephenfmontagnabooks.com — a hand-coded official author website with a 21-book catalog, trilogy guides, and cover-to-page browsing for military thrillers and the Wind Trilogy.</span>
-                            <span class="services-showcase-card__cta">View live site</span>
+                            <span class="services-showcase-card__cta">View case study</span>
                         </span>
                     </a>
                     <a href="/case-study-screen-team" class="services-showcase-card services-showcase-card--slide services-showcase-card--logo kl-services-enter kl-services-enter--right kl-services-enter--d2">
@@ -3990,45 +4036,31 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                             <span class="services-showcase-card__cta">View case study</span>
                         </span>
                     </a>
-                    <a href="/case-study-sals-painting" class="services-showcase-card services-showcase-card--slide services-showcase-card--logo kl-services-enter kl-services-enter--right kl-services-enter--d6">
-                        <img class="services-showcase-card__bg" src="./images/showcase/client-logos/sals-painting-logo.webp" alt="Knight Logics — Sals Painting Logo" width="512" height="512" loading="lazy" decoding="async" fetchpriority="low">
+                    <a href="/case-study-breaking-ground" class="services-showcase-card services-showcase-card--slide kl-services-enter kl-services-enter--right kl-services-enter--d6">
+                        <img class="services-showcase-card__bg" src="./images/showcase/breaking-ground-og-card.webp" alt="Knight Logics — Breaking Ground" width="1200" height="750" loading="lazy" decoding="async" fetchpriority="low">
                         <span class="services-showcase-card__overlay" aria-hidden="true"></span>
                         <span class="services-showcase-card__panel services-showcase-card__panel--front">
                             <svg class="services-showcase-card__icon" viewBox="0 0 28 28" width="28" height="28" aria-hidden="true"><rect width="28" height="28" rx="4" fill="rgba(8, 28, 24, 0.92)"></rect><path d="M8 14l4 4 8-9" fill="none" stroke="#64ffda" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-                            <span class="services-showcase-card__kicker">Live Client Build</span>
-                            <strong class="services-showcase-card__headline">Painter site ready for organic search?</strong>
+                            <span class="services-showcase-card__kicker">Live Demolition Client · LH 95</span>
+                            <strong class="services-showcase-card__headline">79-page Central Florida demolition growth site?</strong>
                         </span>
                         <span class="services-showcase-card__panel services-showcase-card__panel--hover">
-                            <strong class="services-showcase-card__title">Sal's Painting</strong>
-                            <span class="services-showcase-card__detail">Multi-page painter site on salspaintingrenovation.com with GA4, Search Console, schema, and estimate-first conversion — built as a live portfolio client project.</span>
+                            <strong class="services-showcase-card__title">Breaking Ground</strong>
+                            <span class="services-showcase-card__detail">Live on breakinggroundlsad.com — 79 indexable demolition &amp; land-clearing pages with Lighthouse 95/91, WAVE 0 errors, and Rich Results validated.</span>
                             <span class="services-showcase-card__cta">View case study</span>
                         </span>
                     </a>
-                    <a href="/case-study-moms-resin-tables" class="services-showcase-card services-showcase-card--slide services-showcase-card--logo kl-services-enter kl-services-enter--down kl-services-enter--d7">
-                        <img class="services-showcase-card__bg" src="./images/showcase/client-logos/moms-resin-logo.webp" alt="Knight Logics — Moms Resin Logo" width="512" height="512" loading="lazy" decoding="async" fetchpriority="low">
+                    <a href="/case-study-evidencedesk-ai" class="services-showcase-card services-showcase-card--slide kl-services-enter kl-services-enter--up kl-services-enter--d8">
+                        <img class="services-showcase-card__bg" src="./images/showcase/evidencedesk-og-card.webp" alt="Knight Logics — Evidencedesk" width="1200" height="630" loading="lazy" decoding="async" fetchpriority="low">
                         <span class="services-showcase-card__overlay" aria-hidden="true"></span>
                         <span class="services-showcase-card__panel services-showcase-card__panel--front">
                             <svg class="services-showcase-card__icon" viewBox="0 0 28 28" width="28" height="28" aria-hidden="true"><rect width="28" height="28" rx="4" fill="rgba(8, 28, 24, 0.92)"></rect><path d="M8 14l4 4 8-9" fill="none" stroke="#64ffda" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-                            <span class="services-showcase-card__kicker">E-Commerce Case Study</span>
-                            <strong class="services-showcase-card__headline">Custom resin storefront ready to sell online?</strong>
+                            <span class="services-showcase-card__kicker">Live AI / B2B SaaS</span>
+                            <strong class="services-showcase-card__headline">Automated Stripe dispute evidence platform?</strong>
                         </span>
                         <span class="services-showcase-card__panel services-showcase-card__panel--hover">
-                            <strong class="services-showcase-card__title">Mom's Resin Tables</strong>
-                            <span class="services-showcase-card__detail">Handcrafted product brand site with a product catalog, custom-build quote flow, policy structure, and nationwide-shipping-ready e-commerce presentation.</span>
-                            <span class="services-showcase-card__cta">View case study</span>
-                        </span>
-                    </a>
-                    <a href="/case-study-farrell-electric" class="services-showcase-card services-showcase-card--slide services-showcase-card--logo kl-services-enter kl-services-enter--up kl-services-enter--d8">
-                        <img class="services-showcase-card__bg" src="./images/showcase/client-logos/farrell-electric-logo.webp" alt="Knight Logics — Farrell Electric Logo" width="512" height="512" loading="lazy" decoding="async" fetchpriority="low">
-                        <span class="services-showcase-card__overlay" aria-hidden="true"></span>
-                        <span class="services-showcase-card__panel services-showcase-card__panel--front">
-                            <svg class="services-showcase-card__icon" viewBox="0 0 28 28" width="28" height="28" aria-hidden="true"><rect width="28" height="28" rx="4" fill="rgba(8, 28, 24, 0.92)"></rect><path d="M8 14l4 4 8-9" fill="none" stroke="#64ffda" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-                            <span class="services-showcase-card__kicker">Portfolio Sample</span>
-                            <strong class="services-showcase-card__headline">Lean electrician demo for call-first leads?</strong>
-                        </span>
-                        <span class="services-showcase-card__panel services-showcase-card__panel--hover">
-                            <strong class="services-showcase-card__title">Farrell Electric</strong>
-                            <span class="services-showcase-card__detail">Demo Preview on GitHub Pages — compact electrician demo with click-to-call conversion, built as a portfolio sample before a paid launch.</span>
+                            <strong class="services-showcase-card__title">EvidenceDesk AI</strong>
+                            <span class="services-showcase-card__detail">Live on evidencedeskai.com — B2B SaaS capturing off-Stripe proof of delivery and usage to strengthen Stripe chargeback responses.</span>
                             <span class="services-showcase-card__cta">View case study</span>
                         </span>
                     </a>
@@ -4041,20 +4073,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                     <p>Shipped desktop apps and experiments — proof we build software, not the client growth offer.</p>
                 </div>
                 <div class="services-showcase-grid services-showcase-grid--mosaic services-showcase-grid--software kl-services-stagger">
-                    <a href="/case-study-roof-monsters" class="services-showcase-card services-showcase-card--slide services-showcase-card--logo kl-services-enter kl-services-enter--left kl-services-enter--d5">
-                        <img class="services-showcase-card__bg" src="./images/showcase/client-logos/roof-monsters-logo.webp" alt="Knight Logics — Roof Monsters Logo" width="512" height="512" loading="lazy" decoding="async" fetchpriority="low">
-                        <span class="services-showcase-card__overlay" aria-hidden="true"></span>
-                        <span class="services-showcase-card__panel services-showcase-card__panel--front">
-                            <svg class="services-showcase-card__icon" viewBox="0 0 28 28" width="28" height="28" aria-hidden="true"><rect width="28" height="28" rx="4" fill="rgba(8, 28, 24, 0.92)"></rect><path d="M8 14l4 4 8-9" fill="none" stroke="#64ffda" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-                            <span class="services-showcase-card__kicker">Live Roofing Client</span>
-                            <strong class="services-showcase-card__headline">79+ page roofing growth site for Tampa Bay?</strong>
-                        </span>
-                        <span class="services-showcase-card__panel services-showcase-card__panel--hover">
-                            <strong class="services-showcase-card__title">Roof Monsters</strong>
-                            <span class="services-showcase-card__detail">Live on roofmonsters.co — estimate-first lead capture, local SEO depth, 97 Lighthouse performance, and audit-backed technical health for a storm-season roofing brand.</span>
-                            <span class="services-showcase-card__cta">View case study</span>
-                        </span>
-                    </a>
                     <a href="/display-control-plus" class="services-showcase-card services-showcase-card--slide kl-services-enter kl-services-enter--left kl-services-enter--d1">
                         <video class="services-showcase-card__bg" muted loop playsinline preload="none" data-poster="/videos/apps/display-control-plus-loop.webp" data-kl-lazyplay aria-hidden="true" tabindex="-1" width="840" height="600"><source src="/videos/apps/display-control-plus-loop.mp4" type="video/mp4"></video>
                         <span class="services-showcase-card__overlay" aria-hidden="true"></span>
@@ -4129,53 +4147,54 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <section id="projects" class="klp-projects" aria-labelledby="klp-projects-title">
         <div class="container">
             <div class="klp-projects__intro">
-                <span class="klp-kicker">Our projects</span>
+                <span class="klp-kicker">Live portfolio &amp; AI lab</span>
                 <h2 id="klp-projects-title">Everything we run, build and test</h2>
-                <p>Stores, client sites, software and pilots. Every card leads to something real. Pilots are early and still being tested.</p>
+                <p>High-volume client platforms, e-commerce stores, production AI agents, desktop software, and active R&amp;D labs. Every card previews a live build.</p>
             </div>
             <div class="klp-filter" role="group" aria-label="Filter projects">
                 <button type="button" data-f="all" aria-pressed="true">All</button><button type="button" data-f="store" aria-pressed="false">Stores</button><button type="button" data-f="client" aria-pressed="false">Client sites</button><button type="button" data-f="product" aria-pressed="false">Software &amp; apps</button><button type="button" data-f="pilot" aria-pressed="false">Pilots</button><button type="button" data-f="lab" aria-pressed="false">Labs</button>
             </div>
             <div class="klp-grid">
-                <a class="klp-card" data-cat="store" href="https://knightjewelry.store" target="_blank" rel="noopener"><span class="klp-card__top"><span>Store</span><span class="klp-badge klp-badge--live">Live</span></span><h3>Knight Jewelry</h3><p>Engagement rings, wedding bands and gold chains in real gold, silver and platinum.</p><span class="klp-card__url">knightjewelry.store</span></a>
-                <a class="klp-card" data-cat="store" href="https://mancaves.store" target="_blank" rel="noopener"><span class="klp-card__top"><span>Store</span><span class="klp-badge klp-badge--live">Live</span></span><h3>ManCaves.Store</h3><p>Man cave gear: garage organizers, gaming accessories, barware, workwear and lighting.</p><span class="klp-card__url">mancaves.store</span></a>
-                <a class="klp-card" data-cat="store" href="/case-study-moms-resin-tables"><span class="klp-card__top"><span>Store</span><span class="klp-badge klp-badge--live">Live</span></span><h3>Mom's Resin Tables</h3><p>Handmade epoxy resin and live-edge table tops, one-of-one pieces.</p><span class="klp-card__url">momsresintables.com · case study</span></a>
-                <a class="klp-card" data-cat="client" href="https://stephenfmontagnabooks.com/" target="_blank" rel="noopener"><span class="klp-card__top"><span>Client site</span><span class="klp-badge klp-badge--live">Live</span></span><h3>Stephen Francis Montagna</h3><p>Official author website with a 21-book catalog, trilogy guides, and cover-to-page browsing.</p><span class="klp-card__url">stephenfmontagnabooks.com</span></a>
-                <a class="klp-card" data-cat="client" href="/case-study-knight-group"><span class="klp-card__top"><span>Client site</span><span class="klp-badge klp-badge--client">Client</span></span><h3>Knight Group</h3><p>Pinellas handyman company. Website, local SEO and the dispatch system we build first.</p><span class="klp-card__url">knightgroup.com · case study</span></a>
-                <a class="klp-card" data-cat="client" href="/case-study-screen-team"><span class="klp-card__top"><span>Client site</span><span class="klp-badge klp-badge--client">Client</span></span><h3>Screen Team</h3><p>Pool cage rescreen and lanai screen repair across Tampa Bay.</p><span class="klp-card__url">screenteamllc.com · case study</span></a>
-                <a class="klp-card" data-cat="client" href="/case-study-faith-works"><span class="klp-card__top"><span>Client site</span><span class="klp-badge klp-badge--client">Client</span></span><h3>Faith Works</h3><p>Land clearing, forestry mulching and stump removal in Polk County.</p><span class="klp-card__url">faithworksclearing.com · case study</span></a>
-                <a class="klp-card" data-cat="client" href="/case-study-jns"><span class="klp-card__top"><span>Client site</span><span class="klp-badge klp-badge--client">Client</span></span><h3>JNS Builds</h3><p>Licensed Palm Harbor general contractor: kitchen, bath and repair work.</p><span class="klp-card__url">jnsbuilds.com · case study</span></a>
-                <a class="klp-card" data-cat="client" href="/case-study-sals-painting"><span class="klp-card__top"><span>Client site</span><span class="klp-badge klp-badge--client">Client</span></span><h3>Sal's Painting</h3><p>Licensed New Jersey house painter: interior, exterior, drywall and trim.</p><span class="klp-card__url">salspaintingrenovation.com · case study</span></a>
-                <a class="klp-card" data-cat="client" href="/case-study-breaking-ground"><span class="klp-card__top"><span>Client site</span><span class="klp-badge klp-badge--client">Client</span></span><h3>Breaking Ground</h3><p>Mobile home demolition, land clearing and stump excavation near Lakeland.</p><span class="klp-card__url">breakinggroundlsad.com · case study</span></a>
-                <a class="klp-card" data-cat="client" href="/case-study-roof-monsters"><span class="klp-card__top"><span>Client site</span><span class="klp-badge klp-badge--client">Client</span></span><h3>Roof Monsters</h3><p>Family-owned Tampa Bay roof repair and replacement since 1988.</p><span class="klp-card__url">roofmonsters.co · case study</span></a>
-                <a class="klp-card" data-cat="product" href="/case-study-evidencedesk-ai"><span class="klp-card__top"><span>SaaS</span><span class="klp-badge klp-badge--live">Live</span></span><h3>EvidenceDesk</h3><p>Captures off-Stripe proof of delivery and usage to strengthen Stripe dispute responses.</p><span class="klp-card__url">evidencedeskai.com · case study</span></a>
-                <a class="klp-card" data-cat="product" href="https://tryevidencedeskai.com" target="_blank" rel="noopener"><span class="klp-card__top"><span>SaaS</span><span class="klp-badge klp-badge--pilot">Pilot</span></span><h3>ContractFit</h3><p>Federal cybersecurity contract alerts matched to a small business’s capabilities.</p><span class="klp-card__url">tryevidencedeskai.com</span></a>
-                <a class="klp-card" data-cat="product" href="https://tryknightlogics.com" target="_blank" rel="noopener"><span class="klp-card__top"><span>API</span><span class="klp-badge klp-badge--pilot">Pilot</span></span><h3>Try Knight Logics APIs</h3><p>Public website contact extractor for CRM enrichment, plus experimental agent APIs.</p><span class="klp-card__url">tryknightlogics.com</span></a>
-                <a class="klp-card" data-cat="product" href="/case-study-knight-command"><span class="klp-card__top"><span>Internal system</span><span class="klp-badge klp-badge--live">Live</span></span><h3>Knight Command</h3><p>The operations console behind our automations and agents.</p><span class="klp-card__url">knightlogics.com/case-study-knight-command</span></a>
-                <a class="klp-card" data-cat="product" href="/case-study-vendoroo-ticket-invoice-system"><span class="klp-card__top"><span>System</span><span class="klp-badge klp-badge--live">Live</span></span><h3>Vendoroo Ticket &amp; Invoice</h3><p>Ticket intake through field photos, PDF report and invoice.</p><span class="klp-card__url">knightlogics.com/case-study-vendoroo-ticket-invoice-system</span></a>
-                <a class="klp-card" data-cat="product" href="/case-study-social-poster"><span class="klp-card__top"><span>System</span><span class="klp-badge klp-badge--live">Live</span></span><h3>Social Poster</h3><p>Turns finished job photos into scheduled social and Google posts.</p><span class="klp-card__url">knightlogics.com/case-study-social-poster</span></a>
-                <a class="klp-card" data-cat="product" href="/pixelforge-ai"><span class="klp-card__top"><span>Desktop app</span><span class="klp-badge klp-badge--live">Live</span></span><h3>PixelForge AI</h3><p>Free Windows video upscaler.</p><span class="klp-card__url">knightlogics.com/pixelforge-ai</span></a>
-                <a class="klp-card" data-cat="product" href="/videoforge"><span class="klp-card__top"><span>Desktop app</span><span class="klp-badge klp-badge--live">Live</span></span><h3>VideoForge Studio</h3><p>Windows app for ranked video compilations.</p><span class="klp-card__url">knightlogics.com/videoforge</span></a>
-                <a class="klp-card" data-cat="product" href="/auto-vid-compiler"><span class="klp-card__top"><span>Desktop app</span><span class="klp-badge klp-badge--live">Live</span></span><h3>Auto Vid Compiler</h3><p>Highlight reel maker for Windows.</p><span class="klp-card__url">knightlogics.com/auto-vid-compiler</span></a>
-                <a class="klp-card" data-cat="product" href="/display-control-plus"><span class="klp-card__top"><span>Desktop app</span><span class="klp-badge klp-badge--live">Live</span></span><h3>Display Control+</h3><p>Display protection utility for Windows.</p><span class="klp-card__url">knightlogics.com/display-control-plus</span></a>
-                <a class="klp-card" data-cat="pilot" href="https://knightagent.com" target="_blank" rel="noopener"><span class="klp-card__top"><span>Pilot</span><span class="klp-badge klp-badge--pilot">Pilot</span></span><h3>KnightAgent</h3><p>Receptionist and dispatcher for home-service companies: answers, qualifies and writes the ticket.</p><span class="klp-card__url">knightagent.com</span></a>
-                <a class="klp-card" data-cat="pilot" href="https://thescriber.com" target="_blank" rel="noopener"><span class="klp-card__top"><span>Pilot</span><span class="klp-badge klp-badge--pilot">Pilot</span></span><h3>The Scriber</h3><p>Turns a technician’s notes into scope, materials, invoice line and follow-up.</p><span class="klp-card__url">thescriber.com</span></a>
-                <a class="klp-card" data-cat="pilot" href="https://knightvisual.com" target="_blank" rel="noopener"><span class="klp-card__top"><span>Pilot</span><span class="klp-badge klp-badge--pilot">Pilot</span></span><h3>Knight Visual</h3><p>Job photos into Instagram, Facebook and Google Business Profile posts.</p><span class="klp-card__url">knightvisual.com</span></a>
-                <a class="klp-card" data-cat="pilot" href="https://knightvigil.com" target="_blank" rel="noopener"><span class="klp-card__top"><span>Pilot</span><span class="klp-badge klp-badge--pilot">Pilot</span></span><h3>Knight Vigil</h3><p>Watches a business’s public site: uptime, aging certificates, title changes.</p><span class="klp-card__url">knightvigil.com</span></a>
-                <a class="klp-card" data-cat="pilot" href="https://scanwars.com" target="_blank" rel="noopener"><span class="klp-card__top"><span>Pilot</span><span class="klp-badge klp-badge--pilot">Pilot</span></span><h3>Scan Wars</h3><p>Compare two public websites on speed, HTTPS, headings, schema and copy.</p><span class="klp-card__url">scanwars.com</span></a>
-                <a class="klp-card" data-cat="pilot" href="https://xarrest.com" target="_blank" rel="noopener"><span class="klp-card__top"><span>Pilot</span><span class="klp-badge klp-badge--pilot">Pilot</span></span><h3>XArrest</h3><p>Checks a link before you open it: redirects, certificates, lookalike spellings.</p><span class="klp-card__url">xarrest.com</span></a>
-                <a class="klp-card" data-cat="lab" href="https://sooperint.com" target="_blank" rel="noopener"><span class="klp-card__top"><span>Brief</span><span class="klp-badge klp-badge--live">Live</span></span><h3>Sooper Int</h3><p>Plain-English briefs on what super-intelligent systems can do for a small business.</p><span class="klp-card__url">sooperint.com</span></a>
-                <a class="klp-card" data-cat="lab" href="https://knightlogics.si" target="_blank" rel="noopener"><span class="klp-card__top"><span>.si lab</span><span class="klp-badge klp-badge--pilot">Pilot</span></span><h3>Knight Logics SI</h3><p>The AI systems that run behind small companies.</p><span class="klp-card__url">knightlogics.si</span></a>
-                <a class="klp-card" data-cat="lab" href="https://knightgroup.si" target="_blank" rel="noopener"><span class="klp-card__top"><span>.si lab</span><span class="klp-badge klp-badge--pilot">Pilot</span></span><h3>Knight Group SI</h3><p>Hand-done craft, backed by smarter office systems.</p><span class="klp-card__url">knightgroup.si</span></a>
-                <a class="klp-card" data-cat="lab" href="https://knightly.si" target="_blank" rel="noopener"><span class="klp-card__top"><span>.si lab</span><span class="klp-badge klp-badge--pilot">Pilot</span></span><h3>Knightly</h3><p>Scheduled AI work: reports and follow-ups that run overnight.</p><span class="klp-card__url">knightly.si</span></a>
-                <a class="klp-card" data-cat="lab" href="https://tuners.si" target="_blank" rel="noopener"><span class="klp-card__top"><span>.si lab</span><span class="klp-badge klp-badge--pilot">Pilot</span></span><h3>Tuners</h3><p>Fine-tuning and prompt tuning until output fits your work.</p><span class="klp-card__url">tuners.si</span></a>
-                <a class="klp-card" data-cat="lab" href="https://indexers.si" target="_blank" rel="noopener"><span class="klp-card__top"><span>.si lab</span><span class="klp-badge klp-badge--pilot">Pilot</span></span><h3>Indexers</h3><p>Search over your own files, every answer with its source.</p><span class="klp-card__url">indexers.si</span></a>
-                <a class="klp-card" data-cat="lab" href="https://taggers.si" target="_blank" rel="noopener"><span class="klp-card__top"><span>.si lab</span><span class="klp-badge klp-badge--pilot">Pilot</span></span><h3>Taggers</h3><p>Automatic labeling of tickets, photos and documents.</p><span class="klp-card__url">taggers.si</span></a>
-                <a class="klp-card" data-cat="lab" href="https://fetchers.si" target="_blank" rel="noopener"><span class="klp-card__top"><span>.si lab</span><span class="klp-badge klp-badge--pilot">Pilot</span></span><h3>Fetchers</h3><p>Retrieval agents that collect public web data on a schedule.</p><span class="klp-card__url">fetchers.si</span></a>
-                <a class="klp-card" data-cat="lab" href="https://modelers.si" target="_blank" rel="noopener"><span class="klp-card__top"><span>.si lab</span><span class="klp-badge klp-badge--pilot">Pilot</span></span><h3>Modelers</h3><p>Custom model work, from prototype to measured model.</p><span class="klp-card__url">modelers.si</span></a>
-                <a class="klp-card" data-cat="lab" href="https://qualifiers.si" target="_blank" rel="noopener"><span class="klp-card__top"><span>.si lab</span><span class="klp-badge klp-badge--pilot">Pilot</span></span><h3>Qualifiers</h3><p>Lead qualification against rules you set.</p><span class="klp-card__url">qualifiers.si</span></a>
-                <a class="klp-card" data-cat="lab" href="https://distillers.si" target="_blank" rel="noopener"><span class="klp-card__top"><span>.si lab</span><span class="klp-badge klp-badge--pilot">Pilot</span></span><h3>Distillers</h3><p>Long reports and transcripts condensed into cited briefs.</p><span class="klp-card__url">distillers.si</span></a>
-                <a class="klp-card" data-cat="lab" href="https://proofreaders.si" target="_blank" rel="noopener"><span class="klp-card__top"><span>.si lab</span><span class="klp-badge klp-badge--pilot">Pilot</span></span><h3>Proofreaders</h3><p>AI proofreading with a person making the final call.</p><span class="klp-card__url">proofreaders.si</span></a>
+                <a class="klp-card" data-cat="client" href="/case-study-whistle-stop"><span class="klp-card__media"><img src="./images/projects/whistle-stop.webp" alt="Whistle Stop Grill &amp; Bar homepage preview" width="480" height="300" loading="lazy" decoding="async"></span><span class="klp-card__body"><span class="klp-card__top"><span>Hospitality flagship</span><span class="klp-badge klp-badge--live">2,000+ Reviews</span></span><h3>Whistle Stop Grill &amp; Bar</h3><p>Safety Harbor landmark since 1995 (4.4★ across 2,036+ Google reviews). Cloudflare Workers + KV staff portal, menus &amp; live music.</p><span class="klp-card__url">whistlestopgrill.com · case study</span></span></a>
+                <a class="klp-card" data-cat="store" href="https://knightjewelry.store" target="_blank" rel="noopener"><span class="klp-card__media"><img src="./images/projects/knight-jewelry.webp" alt="Knight Jewelry homepage preview" width="480" height="300" loading="lazy" decoding="async"></span><span class="klp-card__body"><span class="klp-card__top"><span>Store</span><span class="klp-badge klp-badge--live">Live</span></span><h3>Knight Jewelry</h3><p>Engagement rings, wedding bands and gold chains in real gold, silver and platinum.</p><span class="klp-card__url">knightjewelry.store</span></span></a>
+                <a class="klp-card" data-cat="store" href="https://mancaves.store" target="_blank" rel="noopener"><span class="klp-card__media"><img src="./images/projects/mancaves-store.webp" alt="ManCaves.Store homepage preview" width="480" height="300" loading="lazy" decoding="async"></span><span class="klp-card__body"><span class="klp-card__top"><span>Store</span><span class="klp-badge klp-badge--live">Live</span></span><h3>ManCaves.Store</h3><p>Man cave gear: garage organizers, gaming accessories, barware, workwear and lighting.</p><span class="klp-card__url">mancaves.store</span></span></a>
+                <a class="klp-card" data-cat="store" href="/case-study-moms-resin-tables"><span class="klp-card__media"><img src="./images/projects/moms-resin-tables.webp" alt="Mom's Resin Tables homepage preview" width="480" height="300" loading="lazy" decoding="async"></span><span class="klp-card__body"><span class="klp-card__top"><span>Store</span><span class="klp-badge klp-badge--live">Live</span></span><h3>Mom's Resin Tables</h3><p>Handmade epoxy resin and live-edge table tops, one-of-one pieces.</p><span class="klp-card__url">momsresintables.com · case study</span></span></a>
+                <a class="klp-card" data-cat="client" href="/case-study-stephen-montagna"><span class="klp-card__media"><img src="./images/projects/stephen-montagna.webp" alt="Stephen Francis Montagna homepage preview" width="480" height="300" loading="lazy" decoding="async"></span><span class="klp-card__body"><span class="klp-card__top"><span>Client site</span><span class="klp-badge klp-badge--live">Live</span></span><h3>Stephen Francis Montagna</h3><p>Official author website with a 21-book catalog, trilogy guides, and cover-to-page browsing.</p><span class="klp-card__url">stephenfmontagnabooks.com · case study</span></span></a>
+                <a class="klp-card" data-cat="client" href="/case-study-knight-group"><span class="klp-card__media"><img src="./images/projects/knight-group.webp" alt="Knight Group homepage preview" width="480" height="300" loading="lazy" decoding="async"></span><span class="klp-card__body"><span class="klp-card__top"><span>Client site</span><span class="klp-badge klp-badge--client">Client</span></span><h3>Knight Group</h3><p>Pinellas handyman company. Website, local SEO and the AI dispatch system we run daily.</p><span class="klp-card__url">knightgroup.com · case study</span></span></a>
+                <a class="klp-card" data-cat="client" href="/case-study-screen-team"><span class="klp-card__media"><img src="./images/projects/screen-team.webp" alt="Screen Team homepage preview" width="480" height="300" loading="lazy" decoding="async"></span><span class="klp-card__body"><span class="klp-card__top"><span>Client site</span><span class="klp-badge klp-badge--client">Client</span></span><h3>Screen Team</h3><p>Pool cage rescreen and lanai screen repair across Tampa Bay.</p><span class="klp-card__url">screenteamllc.com · case study</span></span></a>
+                <a class="klp-card" data-cat="client" href="/case-study-faith-works"><span class="klp-card__media"><img src="./images/projects/faith-works.webp" alt="Faith Works homepage preview" width="480" height="300" loading="lazy" decoding="async"></span><span class="klp-card__body"><span class="klp-card__top"><span>Client site</span><span class="klp-badge klp-badge--client">Client</span></span><h3>Faith Works</h3><p>Land clearing, forestry mulching and stump removal in Polk County.</p><span class="klp-card__url">faithworksclearing.com · case study</span></span></a>
+                <a class="klp-card" data-cat="client" href="/case-study-jns"><span class="klp-card__media"><img src="./images/projects/jns-builds.webp" alt="JNS Builds homepage preview" width="480" height="300" loading="lazy" decoding="async"></span><span class="klp-card__body"><span class="klp-card__top"><span>Client site</span><span class="klp-badge klp-badge--client">Client</span></span><h3>JNS Builds</h3><p>Licensed Palm Harbor general contractor: kitchen, bath and repair work.</p><span class="klp-card__url">jnsbuilds.com · case study</span></span></a>
+                <a class="klp-card" data-cat="client" href="/case-study-sals-painting"><span class="klp-card__media"><img src="./images/projects/sals-painting.webp" alt="Sal's Painting homepage preview" width="480" height="300" loading="lazy" decoding="async"></span><span class="klp-card__body"><span class="klp-card__top"><span>Client site</span><span class="klp-badge klp-badge--client">Client</span></span><h3>Sal's Painting</h3><p>Licensed New Jersey house painter: interior, exterior, drywall and trim.</p><span class="klp-card__url">salspaintingrenovation.com · case study</span></span></a>
+                <a class="klp-card" data-cat="client" href="/case-study-breaking-ground"><span class="klp-card__media"><img src="./images/projects/breaking-ground.webp" alt="Breaking Ground homepage preview" width="480" height="300" loading="lazy" decoding="async"></span><span class="klp-card__body"><span class="klp-card__top"><span>Client site</span><span class="klp-badge klp-badge--client">Client</span></span><h3>Breaking Ground</h3><p>Mobile home demolition, land clearing and stump excavation near Lakeland.</p><span class="klp-card__url">breakinggroundlsad.com · case study</span></span></a>
+                <a class="klp-card" data-cat="client" href="/case-study-roof-monsters"><span class="klp-card__media"><img src="./images/projects/roof-monsters.webp" alt="Roof Monsters homepage preview" width="480" height="300" loading="lazy" decoding="async"></span><span class="klp-card__body"><span class="klp-card__top"><span>Client site</span><span class="klp-badge klp-badge--client">Client</span></span><h3>Roof Monsters</h3><p>Family-owned Tampa Bay roof repair and replacement since 1988.</p><span class="klp-card__url">roofmonsters.co · case study</span></span></a>
+                <a class="klp-card" data-cat="product" href="/case-study-evidencedesk-ai"><span class="klp-card__media"><img src="./images/projects/evidencedesk.webp" alt="EvidenceDesk homepage preview" width="480" height="300" loading="lazy" decoding="async"></span><span class="klp-card__body"><span class="klp-card__top"><span>SaaS</span><span class="klp-badge klp-badge--live">Live</span></span><h3>EvidenceDesk</h3><p>Captures off-Stripe proof of delivery and usage to strengthen Stripe dispute responses.</p><span class="klp-card__url">evidencedeskai.com · case study</span></span></a>
+                <a class="klp-card" data-cat="product" href="https://tryevidencedeskai.com" target="_blank" rel="noopener"><span class="klp-card__media"><img src="./images/projects/contractfit.webp" alt="ContractFit homepage preview" width="480" height="300" loading="lazy" decoding="async"></span><span class="klp-card__body"><span class="klp-card__top"><span>SaaS</span><span class="klp-badge klp-badge--pilot">Pilot</span></span><h3>ContractFit</h3><p>Federal cybersecurity contract alerts matched to a company’s capabilities.</p><span class="klp-card__url">tryevidencedeskai.com</span></span></a>
+                <a class="klp-card" data-cat="product" href="https://tryknightlogics.com" target="_blank" rel="noopener"><span class="klp-card__media"><img src="./images/projects/try-knight-logics.webp" alt="Try Knight Logics APIs homepage preview" width="480" height="300" loading="lazy" decoding="async"></span><span class="klp-card__body"><span class="klp-card__top"><span>API</span><span class="klp-badge klp-badge--pilot">Pilot</span></span><h3>Try Knight Logics APIs</h3><p>Public website contact extractor for CRM enrichment, plus experimental agent APIs.</p><span class="klp-card__url">tryknightlogics.com</span></span></a>
+                <a class="klp-card" data-cat="product" href="/case-study-knight-command"><span class="klp-card__media"><img src="./images/projects/knight-command.webp" alt="Knight Command interface preview" width="480" height="300" loading="lazy" decoding="async"></span><span class="klp-card__body"><span class="klp-card__top"><span>Internal system</span><span class="klp-badge klp-badge--live">Live</span></span><h3>Knight Command</h3><p>The operations console behind our automations and agents.</p><span class="klp-card__url">knightlogics.com/case-study-knight-command</span></span></a>
+                <a class="klp-card" data-cat="product" href="/case-study-vendoroo-ticket-invoice-system"><span class="klp-card__media"><img src="./images/projects/vendoroo-dispatch.webp" alt="Vendoroo Ticket &amp; Invoice preview" width="480" height="300" loading="lazy" decoding="async"></span><span class="klp-card__body"><span class="klp-card__top"><span>System</span><span class="klp-badge klp-badge--live">Live</span></span><h3>Vendoroo Ticket &amp; Invoice</h3><p>Ticket intake through field photos, PDF report and invoice.</p><span class="klp-card__url">knightlogics.com/case-study-vendoroo-ticket-invoice-system</span></span></a>
+                <a class="klp-card" data-cat="product" href="/case-study-social-poster"><span class="klp-card__media"><img src="./images/projects/social-poster.webp" alt="Social Poster preview" width="480" height="300" loading="lazy" decoding="async"></span><span class="klp-card__body"><span class="klp-card__top"><span>System</span><span class="klp-badge klp-badge--live">Live</span></span><h3>Social Poster</h3><p>Turns finished job photos into scheduled social and Google posts.</p><span class="klp-card__url">knightlogics.com/case-study-social-poster</span></span></a>
+                <a class="klp-card" data-cat="product" href="/pixelforge-ai"><span class="klp-card__media"><img src="./images/projects/pixelforge-ai.webp" alt="PixelForge AI preview" width="480" height="300" loading="lazy" decoding="async"></span><span class="klp-card__body"><span class="klp-card__top"><span>Desktop app</span><span class="klp-badge klp-badge--live">Live</span></span><h3>PixelForge AI</h3><p>Free Windows video upscaler.</p><span class="klp-card__url">knightlogics.com/pixelforge-ai</span></span></a>
+                <a class="klp-card" data-cat="product" href="/videoforge"><span class="klp-card__media"><img src="./images/projects/videoforge.webp" alt="VideoForge Studio preview" width="480" height="300" loading="lazy" decoding="async"></span><span class="klp-card__body"><span class="klp-card__top"><span>Desktop app</span><span class="klp-badge klp-badge--live">Live</span></span><h3>VideoForge Studio</h3><p>Windows app for ranked video compilations.</p><span class="klp-card__url">knightlogics.com/videoforge</span></span></a>
+                <a class="klp-card" data-cat="product" href="/auto-vid-compiler"><span class="klp-card__media"><img src="./images/projects/auto-vid-compiler.webp" alt="Auto Vid Compiler preview" width="480" height="300" loading="lazy" decoding="async"></span><span class="klp-card__body"><span class="klp-card__top"><span>Desktop app</span><span class="klp-badge klp-badge--live">Live</span></span><h3>Auto Vid Compiler</h3><p>Highlight reel maker for Windows.</p><span class="klp-card__url">knightlogics.com/auto-vid-compiler</span></span></a>
+                <a class="klp-card" data-cat="product" href="/display-control-plus"><span class="klp-card__media"><img src="./images/projects/display-control-plus.webp" alt="Display Control+ preview" width="480" height="300" loading="lazy" decoding="async"></span><span class="klp-card__body"><span class="klp-card__top"><span>Desktop app</span><span class="klp-badge klp-badge--live">Live</span></span><h3>Display Control+</h3><p>Display protection utility for Windows.</p><span class="klp-card__url">knightlogics.com/display-control-plus</span></span></a>
+                <a class="klp-card" data-cat="pilot" href="https://knightagent.com" target="_blank" rel="noopener"><span class="klp-card__media"><img src="./images/projects/knightagent.webp" alt="KnightAgent homepage preview" width="480" height="300" loading="lazy" decoding="async"></span><span class="klp-card__body"><span class="klp-card__top"><span>Pilot</span><span class="klp-badge klp-badge--pilot">Pilot</span></span><h3>KnightAgent</h3><p>Receptionist and dispatcher for home-service companies: answers, qualifies and writes the ticket.</p><span class="klp-card__url">knightagent.com</span></span></a>
+                <a class="klp-card" data-cat="pilot" href="https://thescriber.com" target="_blank" rel="noopener"><span class="klp-card__media"><img src="./images/projects/thescriber.webp" alt="The Scriber homepage preview" width="480" height="300" loading="lazy" decoding="async"></span><span class="klp-card__body"><span class="klp-card__top"><span>Pilot</span><span class="klp-badge klp-badge--pilot">Pilot</span></span><h3>The Scriber</h3><p>Turns a technician’s notes into scope, materials, invoice line and follow-up.</p><span class="klp-card__url">thescriber.com</span></span></a>
+                <a class="klp-card" data-cat="pilot" href="https://knightvisual.com" target="_blank" rel="noopener"><span class="klp-card__media"><img src="./images/projects/knightvisual.webp" alt="Knight Visual homepage preview" width="480" height="300" loading="lazy" decoding="async"></span><span class="klp-card__body"><span class="klp-card__top"><span>Pilot</span><span class="klp-badge klp-badge--pilot">Pilot</span></span><h3>Knight Visual</h3><p>Job photos into Instagram, Facebook and Google Business Profile posts.</p><span class="klp-card__url">knightvisual.com</span></span></a>
+                <a class="klp-card" data-cat="pilot" href="https://knightvigil.com" target="_blank" rel="noopener"><span class="klp-card__media"><img src="./images/projects/knightvigil.webp" alt="Knight Vigil homepage preview" width="480" height="300" loading="lazy" decoding="async"></span><span class="klp-card__body"><span class="klp-card__top"><span>Pilot</span><span class="klp-badge klp-badge--pilot">Pilot</span></span><h3>Knight Vigil</h3><p>Watches a business’s public site: uptime, aging certificates, title changes.</p><span class="klp-card__url">knightvigil.com</span></span></a>
+                <a class="klp-card" data-cat="pilot" href="https://scanwars.com" target="_blank" rel="noopener"><span class="klp-card__media"><img src="./images/projects/scanwars.webp" alt="Scan Wars homepage preview" width="480" height="300" loading="lazy" decoding="async"></span><span class="klp-card__body"><span class="klp-card__top"><span>Pilot</span><span class="klp-badge klp-badge--pilot">Pilot</span></span><h3>Scan Wars</h3><p>Compare two public websites on speed, HTTPS, headings, schema and copy.</p><span class="klp-card__url">scanwars.com</span></span></a>
+                <a class="klp-card" data-cat="pilot" href="https://xarrest.com" target="_blank" rel="noopener"><span class="klp-card__media"><img src="./images/projects/xarrest.webp" alt="XArrest homepage preview" width="480" height="300" loading="lazy" decoding="async"></span><span class="klp-card__body"><span class="klp-card__top"><span>Pilot</span><span class="klp-badge klp-badge--pilot">Pilot</span></span><h3>XArrest</h3><p>Checks a link before you open it: redirects, certificates, lookalike spellings.</p><span class="klp-card__url">xarrest.com</span></span></a>
+                <a class="klp-card" data-cat="lab" href="https://sooperint.com" target="_blank" rel="noopener"><span class="klp-card__media"><img src="./images/projects/sooperint.webp" alt="Sooper Int homepage preview" width="480" height="300" loading="lazy" decoding="async"></span><span class="klp-card__body"><span class="klp-card__top"><span>Brief</span><span class="klp-badge klp-badge--live">Live</span></span><h3>Sooper Int</h3><p>Plain-English briefs on what super-intelligent systems can do for established operators.</p><span class="klp-card__url">sooperint.com</span></span></a>
+                <a class="klp-card" data-cat="lab" href="https://knightlogics.si" target="_blank" rel="noopener"><span class="klp-card__media"><img src="./images/projects/knightlogics-si.webp" alt="Knight Logics SI homepage preview" width="480" height="300" loading="lazy" decoding="async"></span><span class="klp-card__body"><span class="klp-card__top"><span>.si lab</span><span class="klp-badge klp-badge--pilot">Pilot</span></span><h3>Knight Logics SI</h3><p>The AI systems that run behind growing companies.</p><span class="klp-card__url">knightlogics.si</span></span></a>
+                <a class="klp-card" data-cat="lab" href="https://knightgroup.si" target="_blank" rel="noopener"><span class="klp-card__media"><img src="./images/projects/knightgroup-si.webp" alt="Knight Group SI homepage preview" width="480" height="300" loading="lazy" decoding="async"></span><span class="klp-card__body"><span class="klp-card__top"><span>.si lab</span><span class="klp-badge klp-badge--pilot">Pilot</span></span><h3>Knight Group SI</h3><p>Hand-done craft, backed by smarter office systems.</p><span class="klp-card__url">knightgroup.si</span></span></a>
+                <a class="klp-card" data-cat="lab" href="https://knightly.si" target="_blank" rel="noopener"><span class="klp-card__media"><img src="./images/projects/knightly-si.webp" alt="Knightly homepage preview" width="480" height="300" loading="lazy" decoding="async"></span><span class="klp-card__body"><span class="klp-card__top"><span>.si lab</span><span class="klp-badge klp-badge--pilot">Pilot</span></span><h3>Knightly</h3><p>Scheduled AI work: reports and follow-ups that run overnight.</p><span class="klp-card__url">knightly.si</span></span></a>
+                <a class="klp-card" data-cat="lab" href="https://tuners.si" target="_blank" rel="noopener"><span class="klp-card__media"><img src="./images/projects/tuners-si.webp" alt="Tuners homepage preview" width="480" height="300" loading="lazy" decoding="async"></span><span class="klp-card__body"><span class="klp-card__top"><span>.si lab</span><span class="klp-badge klp-badge--pilot">Pilot</span></span><h3>Tuners</h3><p>Fine-tuning and prompt tuning until output fits your work.</p><span class="klp-card__url">tuners.si</span></span></a>
+                <a class="klp-card" data-cat="lab" href="https://indexers.si" target="_blank" rel="noopener"><span class="klp-card__media"><img src="./images/projects/indexers-si.webp" alt="Indexers homepage preview" width="480" height="300" loading="lazy" decoding="async"></span><span class="klp-card__body"><span class="klp-card__top"><span>.si lab</span><span class="klp-badge klp-badge--pilot">Pilot</span></span><h3>Indexers</h3><p>Search over your own files, every answer with its source.</p><span class="klp-card__url">indexers.si</span></span></a>
+                <a class="klp-card" data-cat="lab" href="https://taggers.si" target="_blank" rel="noopener"><span class="klp-card__media"><img src="./images/projects/taggers-si.webp" alt="Taggers homepage preview" width="480" height="300" loading="lazy" decoding="async"></span><span class="klp-card__body"><span class="klp-card__top"><span>.si lab</span><span class="klp-badge klp-badge--pilot">Pilot</span></span><h3>Taggers</h3><p>Automatic labeling of tickets, photos and documents.</p><span class="klp-card__url">taggers.si</span></span></a>
+                <a class="klp-card" data-cat="lab" href="https://fetchers.si" target="_blank" rel="noopener"><span class="klp-card__media"><img src="./images/projects/fetchers-si.webp" alt="Fetchers homepage preview" width="480" height="300" loading="lazy" decoding="async"></span><span class="klp-card__body"><span class="klp-card__top"><span>.si lab</span><span class="klp-badge klp-badge--pilot">Pilot</span></span><h3>Fetchers</h3><p>Retrieval agents that collect public web data on a schedule.</p><span class="klp-card__url">fetchers.si</span></span></a>
+                <a class="klp-card" data-cat="lab" href="https://modelers.si" target="_blank" rel="noopener"><span class="klp-card__media"><img src="./images/projects/modelers-si.webp" alt="Modelers homepage preview" width="480" height="300" loading="lazy" decoding="async"></span><span class="klp-card__body"><span class="klp-card__top"><span>.si lab</span><span class="klp-badge klp-badge--pilot">Pilot</span></span><h3>Modelers</h3><p>Custom model work, from prototype to measured model.</p><span class="klp-card__url">modelers.si</span></span></a>
+                <a class="klp-card" data-cat="lab" href="https://qualifiers.si" target="_blank" rel="noopener"><span class="klp-card__media"><img src="./images/projects/qualifiers-si.webp" alt="Qualifiers homepage preview" width="480" height="300" loading="lazy" decoding="async"></span><span class="klp-card__body"><span class="klp-card__top"><span>.si lab</span><span class="klp-badge klp-badge--pilot">Pilot</span></span><h3>Qualifiers</h3><p>Lead qualification against rules you set.</p><span class="klp-card__url">qualifiers.si</span></span></a>
+                <a class="klp-card" data-cat="lab" href="https://distillers.si" target="_blank" rel="noopener"><span class="klp-card__media"><img src="./images/projects/distillers-si.webp" alt="Distillers homepage preview" width="480" height="300" loading="lazy" decoding="async"></span><span class="klp-card__body"><span class="klp-card__top"><span>.si lab</span><span class="klp-badge klp-badge--pilot">Pilot</span></span><h3>Distillers</h3><p>Long reports and transcripts condensed into cited briefs.</p><span class="klp-card__url">distillers.si</span></span></a>
+                <a class="klp-card" data-cat="lab" href="https://proofreaders.si" target="_blank" rel="noopener"><span class="klp-card__media"><img src="./images/projects/proofreaders-si.webp" alt="Proofreaders homepage preview" width="480" height="300" loading="lazy" decoding="async"></span><span class="klp-card__body"><span class="klp-card__top"><span>.si lab</span><span class="klp-badge klp-badge--pilot">Pilot</span></span><h3>Proofreaders</h3><p>AI proofreading with a person making the final call.</p><span class="klp-card__url">proofreaders.si</span></span></a>
             </div>
         </div>
         <script>(function(){var s=document.getElementById('projects');if(!s)return;var b=s.querySelectorAll('.klp-filter button'),c=s.querySelectorAll('.klp-card');b.forEach(function(x){x.addEventListener('click',function(){var f=x.getAttribute('data-f');b.forEach(function(y){y.setAttribute('aria-pressed',y===x?'true':'false')});c.forEach(function(k){k.hidden=!(f==='all'||k.getAttribute('data-cat')===f)})})})})();</script>
@@ -4184,9 +4203,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <section id="starter-packages" class="home-pricing-router" aria-labelledby="home-pricing-title">
         <div class="container">
             <div class="home-pricing-router__intro">
-                <span class="starter-packages-kicker">Flat-rate pricing</span>
+                <span class="starter-packages-kicker">Flat-rate &amp; custom engagements</span>
                 <h2 id="home-pricing-title">Fixed scope. Fixed price. No guesswork.</h2>
-                <p>Six packages, each with a written list of deliverables and a set timeline.</p>
+                <p>Transparent flat-rate starting packages for core systems — plus custom scopes for multi-location brands, restaurants, and full AI operations.</p>
             </div>
             <div class="home-pricing-router__grid">
                 <article class="home-pricing-lane-card"><span>$1,500 + usage</span><h3>Aria Voice Receptionist</h3><p>An AI receptionist answers every call, books jobs and sends you a summary.</p><a href="/pricing" class="cta-button primary">See what’s included</a></article>
@@ -4588,7 +4607,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </script>
     <script src="attribution.js" defer></script>
     <!-- HERO ASTEROIDS EXPERIMENT — remove to revert -->
-    <script src="./experiments/hero-asteroids/hero-experiment.js?v=20261202perf6" defer></script>
+    <script src="./experiments/hero-asteroids/hero-experiment.js?v=20261205perf7" defer></script>
     <script>
     (function () {
         function stabilizeHero() {
@@ -4607,7 +4626,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         window.setTimeout(stabilizeHero, 2200);
     })();
     </script>
-    <script src="script.js?v=20261202perf4" defer></script>
+    <script src="script.js?v=20261205perf5" defer></script>
     <script>
         // Google Ads conversion tracking  hero consultation form
         (function() {

@@ -1,5 +1,7 @@
 /* Narrated explainer videos (added 2026-10-26). One block per page, placed after the hero. */
 .kl-explainer{background:#08111f;border-top:1px solid rgba(100,255,218,.08);border-bottom:1px solid rgba(100,255,218,.08)}
+.kl-trust-bridge .kl-explainer{position:relative;z-index:2;background:transparent;border-top:0;border-bottom:0;padding:clamp(36px,5vw,64px) 0}
+.kl-trust-bridge .kl-explainer::before{display:none}
 .kl-explainer__head{max-width:860px;margin:0 auto 1.4rem;text-align:center}
 .kl-explainer__kicker{display:inline-flex;align-items:center;gap:.5rem;margin:0 0 .55rem;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:#64ffda;font-weight:700}
 .kl-explainer__kicker svg{width:16px;height:16px;flex:none}

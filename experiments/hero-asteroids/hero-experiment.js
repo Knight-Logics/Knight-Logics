@@ -8,7 +8,7 @@
 
     const GREEN = '#64ffda';
     const GREEN_RGB = '100, 255, 218';
-    const CUTOUT_VER = '20260726perf1';
+    const CUTOUT_VER = '20261205cutout1';
     const CUTOUT_BASE = './experiments/hero-asteroids';
     const CUTOUT_SRC = `${CUTOUT_BASE}/hero-cutout-320.webp?v=${CUTOUT_VER}`;
 
@@ -507,7 +507,7 @@
             if (parallaxShell.parentElement !== layers) {
                 layers.insertBefore(parallaxShell, layers.firstChild);
             }
-            parallaxShell.classList.add('hero-experiment-parallax--fixed');
+            parallaxShell.classList.toggle('hero-experiment-parallax--fixed', window.scrollY > 2);
         } else {
             parallaxShell.classList.remove('hero-experiment-parallax--fixed');
             parallaxShell.style.transform = '';
@@ -549,6 +549,7 @@
 
         const bridgeRect = trustBridge.getBoundingClientRect();
         const scrollY = window.scrollY;
+        parallaxShell.classList.toggle('hero-experiment-parallax--fixed', scrollY > 2);
         const raw = getComputedStyle(hero).getPropertyValue('--kl-hero-parallax-rate').trim();
         const rate = Number.isFinite(parseFloat(raw)) ? parseFloat(raw) : 0.42;
 

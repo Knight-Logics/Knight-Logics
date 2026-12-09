@@ -688,6 +688,14 @@
         }
       },
       {
+        "file": "data-deletion.html",
+        "route": "/data-deletion",
+        "sitemap": {
+          "priority": "0.30",
+          "changefreq": "yearly"
+        }
+      },
+      {
         "file": "terms-of-service.html",
         "route": "/terms-of-service",
         "sitemap": {

@@ -275,3 +275,14 @@
         }
     }
 }());
+
+/* KL GA4 phone_click conversion tracking (2026-12-08) */
+document.addEventListener('click', function (e) {
+  var a = e.target && e.target.closest ? e.target.closest('a[href^="tel:"]') : null;
+  if (!a) return;
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({ event: 'phone_click', link_url: a.getAttribute('href'), page_path: window.location.pathname });
+  if (typeof window.gtag === 'function') {
+    window.gtag('event', 'phone_click', { event_category: 'engagement', event_label: a.getAttribute('href') });
+  }
+}, { passive: true });

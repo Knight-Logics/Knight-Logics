@@ -895,6 +895,51 @@
           "priority": "0.86",
           "lastmod": "2026-12-08"
         }
+      },
+      {
+        "file": "guide-google-business-profile-optimization-tampa-bay.html",
+        "route": "/guide-google-business-profile-optimization-tampa-bay",
+        "sitemap": {
+          "priority": "0.82",
+          "changefreq": "monthly",
+          "lastmod": "2026-12-08"
+        }
+      },
+      {
+        "file": "guide-small-business-website-cost-tampa.html",
+        "route": "/guide-small-business-website-cost-tampa",
+        "sitemap": {
+          "priority": "0.82",
+          "changefreq": "monthly",
+          "lastmod": "2026-12-08"
+        }
+      },
+      {
+        "file": "guide-how-to-get-cited-in-ai-overviews-local-business.html",
+        "route": "/guide-how-to-get-cited-in-ai-overviews-local-business",
+        "sitemap": {
+          "priority": "0.82",
+          "changefreq": "monthly",
+          "lastmod": "2026-12-08"
+        }
+      },
+      {
+        "file": "guide-local-seo-checklist-florida-contractors.html",
+        "route": "/guide-local-seo-checklist-florida-contractors",
+        "sitemap": {
+          "priority": "0.82",
+          "changefreq": "monthly",
+          "lastmod": "2026-12-08"
+        }
+      },
+      {
+        "file": "guide-why-website-not-getting-leads-audit.html",
+        "route": "/guide-why-website-not-getting-leads-audit",
+        "sitemap": {
+          "priority": "0.82",
+          "changefreq": "monthly",
+          "lastmod": "2026-12-08"
+        }
       }
     ],
     "public-noindex utility": [

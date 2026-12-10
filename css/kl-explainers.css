@@ -8,7 +8,12 @@
 .kl-explainer__head h2{margin:0 0 .7rem;font-size:clamp(1.45rem,2.6vw,2.15rem);line-height:1.15;color:#fff}
 .kl-explainer__head p{margin:0;color:rgba(230,238,255,.82);line-height:1.6;font-size:1.02rem}
 .kl-explainer__media{max-width:1180px;margin:0 auto}
+.kl-explainer__stage{position:relative;border-radius:14px;overflow:hidden}
 .kl-explainer__video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:14px;background:#04070d;border:1px solid rgba(100,255,218,.2);box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.kl-explainer__play{position:absolute;inset:0;margin:auto;width:72px;height:72px;min-width:44px;min-height:44px;border-radius:50%;border:2px solid rgba(100,255,218,.85);background:rgba(4,7,13,.76);color:#64ffda;display:grid;place-items:center;cursor:pointer;box-shadow:0 12px 32px rgba(0,0,0,.55);transition:transform .2s ease,background .2s ease}
+.kl-explainer__play:hover,.kl-explainer__play:focus-visible{transform:scale(1.06);background:rgba(100,255,218,.18);outline:2px solid #64ffda;outline-offset:3px}
+.kl-explainer__play svg{width:28px;height:28px;margin-left:3px}
+.kl-explainer__stage.is-playing .kl-explainer__play{display:none}
 .kl-explainer__note{margin:.65rem 0 0;font-size:.8rem;color:rgba(200,210,230,.62);text-align:center}
 .klx .kl-explainer__media{margin:1.6rem 0 1.8rem}
 .klx .kl-explainer__note{text-align:left}

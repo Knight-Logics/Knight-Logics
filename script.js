@@ -273,7 +273,7 @@ async function loadSocialIcons() {
     }
 }
 
-const HEADER_FOOTER_VER = '20260823sales4';
+const HEADER_FOOTER_VER = '20261208kj1';
 
 async function loadHeaderFooter() {
     try {
@@ -1169,7 +1169,7 @@ function buildKlHeroPanelsMarkup(panels, primarySrc) {
     return `<div class="hero-panels" aria-hidden="true">${panelEls}</div><div class="svc-hero-overlay" aria-hidden="true"></div>`;
 }
 
-const KL_SVC_HERO_STARS_VER = '20261015perf3';
+const KL_SVC_HERO_STARS_VER = '20261206perf6';
 
 const KL_SUBPAGE_HERO_SELECTORS = [
     '.svc-hero:not(.svc-hero--stars):not(.svc-hero--panels)',
@@ -1206,22 +1206,39 @@ function ensureSvcHeroStarsReady(done) {
 function initSubpageStarsHeroes() {
     if (document.getElementById('hero')) return;
 
-    ensureSvcHeroStarsReady(() => {
-        upgradeLegacySubpageHeroes();
-        compactSubpageHeroContent();
-        // Compact creates the actions bar after the first stars mount — refresh so
-        // the canvas/bg cover both the title band and the actions band.
-        if (typeof window.klRefreshSvcHeroStars === 'function') {
-            window.klRefreshSvcHeroStars();
-        } else if (typeof window.klInitSvcHeroStars === 'function') {
-            window.klInitSvcHeroStars();
-        }
-        requestAnimationFrame(() => {
+    let started = false;
+    const evs = ['pointerdown', 'keydown', 'touchstart', 'scroll', 'wheel'];
+    const run = () => {
+        if (started) return;
+        started = true;
+        evs.forEach((ev) => window.removeEventListener(ev, run, true));
+        document.removeEventListener('kl:wake', run);
+        ensureSvcHeroStarsReady(() => {
+            upgradeLegacySubpageHeroes();
+            compactSubpageHeroContent();
+            // Compact creates the actions bar after the first stars mount — refresh so
+            // the canvas/bg cover both the title band and the actions band.
             if (typeof window.klRefreshSvcHeroStars === 'function') {
                 window.klRefreshSvcHeroStars();
+            } else if (typeof window.klInitSvcHeroStars === 'function') {
+                window.klInitSvcHeroStars();
             }
+            requestAnimationFrame(() => {
+                if (typeof window.klRefreshSvcHeroStars === 'function') {
+                    window.klRefreshSvcHeroStars();
+                }
+            });
         });
-    });
+    };
+
+    evs.forEach((ev) => window.addEventListener(ev, run, { capture: true, passive: true }));
+    document.addEventListener('kl:wake', run, { once: true });
+    const scheduleIdle = () => setTimeout(() => {
+        if ('requestIdleCallback' in window) window.requestIdleCallback(run, { timeout: 1500 });
+        else run();
+    }, 3800);
+    if (document.readyState === 'complete') scheduleIdle();
+    else window.addEventListener('load', scheduleIdle, { once: true });
 }
 
 function findSubpageHeroInner(hero) {

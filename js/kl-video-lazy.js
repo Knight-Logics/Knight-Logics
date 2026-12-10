@@ -27,6 +27,48 @@
             Array.prototype.forEach.call(deferred, reveal);
         }
     }
+
+    /* 4) WebKit 2026-12-06 fix: defer native <video controls> on preload="none" explainers until finite duration is known
+          to prevent Safari/WebKit modern-media-controls RangeError ("Temporal.Duration properties must be finite"). */
+    function enableSafeControls(v) {
+        if (!v || v.controls) return;
+        if (v.readyState >= 1 && Number.isFinite(v.duration) && v.duration > 0) {
+            v.controls = true;
+            return;
+        }
+        var onMeta = function () {
+            if (Number.isFinite(v.duration) && v.duration > 0) {
+                v.controls = true;
+                v.removeEventListener('loadedmetadata', onMeta);
+                v.removeEventListener('durationchange', onMeta);
+            }
+        };
+        v.addEventListener('loadedmetadata', onMeta);
+        v.addEventListener('durationchange', onMeta);
+    }
+    function startExplainer(stage) {
+        if (!stage) return;
+        var v = stage.querySelector('video[data-kl-controls="1"]');
+        if (!v) return;
+        reveal(v);
+        stage.classList.add('is-playing');
+        v.preload = 'auto';
+        enableSafeControls(v);
+        var p = v.play();
+        if (p && p.catch) p.catch(function () {});
+    }
+    document.addEventListener('click', function (e) {
+        var btn = e.target && e.target.closest && e.target.closest('.kl-explainer__play');
+        if (btn) {
+            e.preventDefault();
+            startExplainer(btn.closest('.kl-explainer__stage'));
+            return;
+        }
+        var vid = e.target && e.target.closest && e.target.closest('video[data-kl-controls="1"]');
+        if (vid && !vid.controls) {
+            startExplainer(vid.closest('.kl-explainer__stage'));
+        }
+    });
 })();
 (function () {
     var vids = document.querySelectorAll('video[data-kl-lazyplay]');

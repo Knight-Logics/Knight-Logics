@@ -2040,8 +2040,9 @@ w.klLoadTags=load;})(window,document);
             }
         }
     </style>
-    <link rel="preload" href="/header.html?v=20260823sales4" as="fetch" crossorigin="anonymous">
-    <link rel="stylesheet" href="style.css?v=20260823sales3">
+    <link rel="preload" href="/header.html?v=20261208kj1" as="fetch" crossorigin="anonymous">
+    <link rel="stylesheet" href="style.css?v=20260823sales3" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="style.css?v=20260823sales3"></noscript>
     <style data-inlined="kl-polish.css">
 ﻿/* kl-polish.css - sitewide visual polish layer (Oct 2026). Loaded after style.css.
    Scope: never touches #hero / .svc-hero / .cs-hero. Remove the <link> to roll back. */
@@ -3192,7 +3193,7 @@ body.hero-experiment-parallax-active {
 }
 
 </style>
-    <title>Knight Logics | Business Systems: AI Receptionist, Ticketing &amp; Dispatch | Tampa Bay</title>
+    <title>Knight Logics | AI Receptionist, Websites &amp; Systems | Tampa Bay</title>
     <!-- Microsoft Clarity (deferred until after load to protect first paint) -->
     <script type="text/javascript">
         (function () {
@@ -3231,7 +3232,12 @@ body.hero-experiment-parallax-active {
 .kl-explainer__head h2{margin:0 0 .7rem;font-size:clamp(1.45rem,2.6vw,2.15rem);line-height:1.15;color:#fff}
 .kl-explainer__head p{margin:0;color:rgba(230,238,255,.82);line-height:1.6;font-size:1.02rem}
 .kl-explainer__media{max-width:1180px;margin:0 auto}
+.kl-explainer__stage{position:relative;border-radius:14px;overflow:hidden}
 .kl-explainer__video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:14px;background:#04070d;border:1px solid rgba(100,255,218,.2);box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.kl-explainer__play{position:absolute;inset:0;margin:auto;width:72px;height:72px;min-width:44px;min-height:44px;border-radius:50%;border:2px solid rgba(100,255,218,.85);background:rgba(4,7,13,.76);color:#64ffda;display:grid;place-items:center;cursor:pointer;box-shadow:0 12px 32px rgba(0,0,0,.55);transition:transform .2s ease,background .2s ease}
+.kl-explainer__play:hover,.kl-explainer__play:focus-visible{transform:scale(1.06);background:rgba(100,255,218,.18);outline:2px solid #64ffda;outline-offset:3px}
+.kl-explainer__play svg{width:28px;height:28px;margin-left:3px}
+.kl-explainer__stage.is-playing .kl-explainer__play{display:none}
 .kl-explainer__note{margin:.65rem 0 0;font-size:.8rem;color:rgba(200,210,230,.62);text-align:center}
 .klx .kl-explainer__media{margin:1.6rem 0 1.8rem}
 .klx .kl-explainer__note{text-align:left}
@@ -3561,10 +3567,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 <p>Aria picks up in your business name, answers questions from your script and FAQs, books the job or takes the details, and sends you a summary after every call.</p>
             </div>
             <figure class="kl-explainer__media">
-                <video class="kl-explainer__video" controls playsinline preload="none" data-poster="/videos/explainers/aria-receptionist-768.webp" width="1920" height="1080" aria-label="Aria answers every call: narrated explainer video">
+                <div class="kl-explainer__stage">
+                <video class="kl-explainer__video" data-kl-controls="1" playsinline preload="none" data-poster="/videos/explainers/aria-receptionist-768.webp" width="1920" height="1080" aria-label="Aria answers every call: narrated explainer video">
                     <source src="/videos/explainers/aria-receptionist.mp4" type="video/mp4">
                     <track kind="captions" src="/videos/explainers/aria-receptionist.vtt" srclang="en" label="English">
                 </video>
+                <button type="button" class="kl-explainer__play" aria-label="Play narrated explainer video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></button>
+                </div>
                 <figcaption class="kl-explainer__note">Narrated simulation with demo data and fictional business names. Captions available in the player.</figcaption>
             </figure>
             <p class="kl-explainer__more"><a href="/video-ai-voice-receptionist">Chapters, full transcript and more explainer videos</a></p>
@@ -4050,17 +4059,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                             <span class="services-showcase-card__cta">View case study</span>
                         </span>
                     </a>
-                    <a href="/case-study-evidencedesk-ai" class="services-showcase-card services-showcase-card--slide kl-services-enter kl-services-enter--up kl-services-enter--d8">
-                        <img class="services-showcase-card__bg" src="./images/showcase/evidencedesk-og-card.webp" alt="" width="1200" height="630" loading="lazy" decoding="async" fetchpriority="low">
+                    <a href="/case-study-knight-jewelry" class="services-showcase-card services-showcase-card--slide kl-services-enter kl-services-enter--up kl-services-enter--d8">
+                        <img class="services-showcase-card__bg" src="./images/showcase/knight-jewelry-og-card.webp" alt="" width="1200" height="630" loading="lazy" decoding="async" fetchpriority="low">
                         <span class="services-showcase-card__overlay" aria-hidden="true"></span>
                         <span class="services-showcase-card__panel services-showcase-card__panel--front">
                             <svg class="services-showcase-card__icon" viewBox="0 0 28 28" width="28" height="28" aria-hidden="true"><rect width="28" height="28" rx="4" fill="rgba(8, 28, 24, 0.92)"></rect><path d="M8 14l4 4 8-9" fill="none" stroke="#64ffda" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-                            <span class="services-showcase-card__kicker">Live AI / B2B SaaS</span>
-                            <strong class="services-showcase-card__headline">Automated Stripe dispute evidence platform?</strong>
+                            <span class="services-showcase-card__kicker">Flagship E-Commerce</span>
+                            <strong class="services-showcase-card__headline">Custom luxury store built to own?</strong>
                         </span>
                         <span class="services-showcase-card__panel services-showcase-card__panel--hover">
-                            <strong class="services-showcase-card__title">EvidenceDesk AI</strong>
-                            <span class="services-showcase-card__detail">Live on evidencedeskai.com — B2B SaaS capturing off-Stripe proof of delivery and usage to strengthen Stripe chargeback responses.</span>
+                            <strong class="services-showcase-card__title">Knight Jewelry</strong>
+                            <span class="services-showcase-card__detail">Live on knightjewelry.store — custom Cloudflare Workers + Neon luxury fine jewelry platform with Stripe checkout, multi-channel shopping feeds, and a custom operations desk.</span>
                             <span class="services-showcase-card__cta">View case study</span>
                         </span>
                     </a>
@@ -4156,7 +4165,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             </div>
             <div class="klp-grid">
                 <a class="klp-card" data-cat="client" href="/case-study-whistle-stop"><span class="klp-card__media"><img src="./images/projects/whistle-stop.webp" alt="Whistle Stop Grill &amp; Bar homepage preview" width="480" height="300" loading="lazy" decoding="async"></span><span class="klp-card__body"><span class="klp-card__top"><span>Hospitality flagship</span><span class="klp-badge klp-badge--live">2,000+ Reviews</span></span><h3>Whistle Stop Grill &amp; Bar</h3><p>Safety Harbor landmark since 1995 (4.4★ across 2,036+ Google reviews). Cloudflare Workers + KV staff portal, menus &amp; live music.</p><span class="klp-card__url">whistlestopgrill.com · case study</span></span></a>
-                <a class="klp-card" data-cat="store" href="https://knightjewelry.store" target="_blank" rel="noopener"><span class="klp-card__media"><img src="./images/projects/knight-jewelry.webp" alt="Knight Jewelry homepage preview" width="480" height="300" loading="lazy" decoding="async"></span><span class="klp-card__body"><span class="klp-card__top"><span>Store</span><span class="klp-badge klp-badge--live">Live</span></span><h3>Knight Jewelry</h3><p>Engagement rings, wedding bands and gold chains in real gold, silver and platinum.</p><span class="klp-card__url">knightjewelry.store</span></span></a>
+                <a class="klp-card" data-cat="store" href="/case-study-knight-jewelry"><span class="klp-card__media"><img src="./images/knight-jewelry/site-home.webp" alt="Knight Jewelry luxury e-commerce homepage preview" width="480" height="300" loading="lazy" decoding="async"></span><span class="klp-card__body"><span class="klp-card__top"><span>Flagship store</span><span class="klp-badge klp-badge--live">Live</span></span><h3>Knight Jewelry</h3><p>Engagement rings, wedding bands and gold chains in solid gold, silver and platinum on Cloudflare Workers + Neon.</p><span class="klp-card__url">knightjewelry.store · case study</span></span></a>
                 <a class="klp-card" data-cat="store" href="https://mancaves.store" target="_blank" rel="noopener"><span class="klp-card__media"><img src="./images/projects/mancaves-store.webp" alt="ManCaves.Store homepage preview" width="480" height="300" loading="lazy" decoding="async"></span><span class="klp-card__body"><span class="klp-card__top"><span>Store</span><span class="klp-badge klp-badge--live">Live</span></span><h3>ManCaves.Store</h3><p>Man cave gear: garage organizers, gaming accessories, barware, workwear and lighting.</p><span class="klp-card__url">mancaves.store</span></span></a>
                 <a class="klp-card" data-cat="store" href="/case-study-moms-resin-tables"><span class="klp-card__media"><img src="./images/projects/moms-resin-tables.webp" alt="Mom's Resin Tables homepage preview" width="480" height="300" loading="lazy" decoding="async"></span><span class="klp-card__body"><span class="klp-card__top"><span>Store</span><span class="klp-badge klp-badge--live">Live</span></span><h3>Mom's Resin Tables</h3><p>Handmade epoxy resin and live-edge table tops, one-of-one pieces.</p><span class="klp-card__url">momsresintables.com · case study</span></span></a>
                 <a class="klp-card" data-cat="client" href="/case-study-stephen-montagna"><span class="klp-card__media"><img src="./images/projects/stephen-montagna.webp" alt="Stephen Francis Montagna homepage preview" width="480" height="300" loading="lazy" decoding="async"></span><span class="klp-card__body"><span class="klp-card__top"><span>Client site</span><span class="klp-badge klp-badge--live">Live</span></span><h3>Stephen Francis Montagna</h3><p>Official author website with a 21-book catalog, trilogy guides, and cover-to-page browsing.</p><span class="klp-card__url">stephenfmontagnabooks.com · case study</span></span></a>
@@ -4626,7 +4635,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         window.setTimeout(stabilizeHero, 2200);
     })();
     </script>
-    <script src="script.js?v=20261205perf5" defer></script>
+    <script src="script.js?v=20261206perf6" defer></script>
     <script>
         // Google Ads conversion tracking  hero consultation form
         (function() {
@@ -4640,6 +4649,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             });
         })();
     </script>
-    <script src="/js/kl-video-lazy.js?v=20261202defer1" defer></script>
+    <script src="/js/kl-video-lazy.js?v=20261206wk1" defer></script>
 </body>
 </html>

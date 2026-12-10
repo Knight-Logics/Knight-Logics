@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google Tag Manager (wake on interaction or idle) -->
+<script>window.dataLayer=window.dataLayer||[];(function(w,d){var done=false,ev=['pointerdown','pointermove','keydown','touchstart','scroll','wheel'];function load(){if(done)return;done=true;ev.forEach(function(e){w.removeEventListener(e,load,true);});w.dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});var j=d.createElement('script');j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id=GTM-NQ3KH4JP';d.head.appendChild(j);}ev.forEach(function(e){w.addEventListener(e,load,{capture:true,passive:true});});function later(){setTimeout(function(){(w.requestIdleCallback||function(f){f();})(load,{timeout:1500});},5000);}if(d.readyState==='complete')later();else w.addEventListener('load',later,{once:true});w.klLoadTags=load;})(window,document);</script>
+<!-- End Google Tag Manager -->
+    <link rel="preload" href="/header.html?v=20261208kj1" as="fetch" crossorigin="anonymous">
+    <link rel="preload" href="/footer.html?v=20261208kj1" as="fetch" crossorigin="anonymous">
+    <script defer src="/script.js?v=20261206perf6"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Knight Jewelry case study — custom luxury fine jewelry e-commerce platform built on Cloudflare Workers, Neon PostgreSQL, and Stripe Checkout with multi-channel shopping feeds and a custom operations desk.">
+    <meta name="keywords" content="Knight Jewelry e-commerce case study, custom luxury jewelry website, Cloudflare Workers e-commerce, Neon PostgreSQL storefront, Stripe Checkout custom store, Google Merchant Center shopping feed">
+    <meta name="author" content="Nicholas Knight">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Knight Jewelry Case Study | Custom E-Commerce | Knight Logics">
+    <meta property="og:description" content="Custom luxury fine jewelry e-commerce platform built on Cloudflare Workers + Neon PostgreSQL with faceted search, Stripe Checkout, automated Google/Bing/Pinterest shopping feeds, and a custom operations desk.">
+    <meta property="og:url" content="https://knightlogics.com/case-study-knight-jewelry">
+    <meta property="og:site_name" content="Knight Logics">
+    <meta property="og:image" content="https://knightlogics.com/images/showcase/knight-jewelry-og-card.webp">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Knight Jewelry Case Study | Custom E-Commerce | Knight Logics">
+    <meta name="twitter:description" content="Flagship luxury fine jewelry e-commerce platform built on Cloudflare Workers + Neon PostgreSQL with Stripe Checkout, multi-channel shopping feeds, and a custom operations desk.">
+    <meta name="twitter:image" content="https://knightlogics.com/images/showcase/knight-jewelry-og-card.webp">
+    <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+    <title>Knight Jewelry Case Study | Custom E-Commerce | Knight Logics</title>
+    <link rel="canonical" href="https://knightlogics.com/case-study-knight-jewelry">
+    <link rel="shortcut icon" href="/favicon.ico">
+    <link rel="icon" type="image/png" href="/images/KnightLogicsLogo2.webp" sizes="1024x1024">
+    <link rel="apple-touch-icon" href="/images/KnightLogicsLogo2.webp">
+    <link rel="manifest" href="/manifest.json">
+    <link rel="stylesheet" href="/style.css?v=20261208-max">
+    <link rel="stylesheet" href="/kl-polish.css?v=20261205b">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"></noscript>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","@id":"https://knightlogics.com/case-study-knight-jewelry#webpage","url":"https://knightlogics.com/case-study-knight-jewelry","name":"Knight Jewelry Case Study","headline":"Knight Jewelry — Custom Luxury E-Commerce Platform on Cloudflare Workers + Neon","description":"How Knight Logics engineered and operates KnightJewelry.store, a custom luxury fine jewelry e-commerce storefront on Cloudflare Workers, Neon PostgreSQL, and Stripe Checkout with automated shopping feeds and an in-house operations desk.","image":"https://knightlogics.com/images/showcase/knight-jewelry-og-card.webp","isPartOf":{"@id":"https://knightlogics.com/#website"},"about":{"@id":"https://knightlogics.com/#organization"},"publisher":{"@id":"https://knightlogics.com/#organization"},"inLanguage":"en-US","datePublished":"2026-12-08","dateModified":"2026-12-08"}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://knightlogics.com/"},{"@type":"ListItem","position":2,"name":"Case Studies","item":"https://knightlogics.com/case-studies"},{"@type":"ListItem","position":3,"name":"Knight Jewelry","item":"https://knightlogics.com/case-study-knight-jewelry"}]}</script>
+    <style>
+        .page-case-study-knight-jewelry .cs-hero {
+            padding: 120px 0 48px;
+            background: linear-gradient(rgba(5, 9, 14, 0.84), rgba(5, 9, 14, 0.92)), url('/images/knight-jewelry/hero.webp') center center/cover no-repeat;
+        }
+        .page-case-study-knight-jewelry .cs-scores { background: #07111f; border-top: 1px solid rgba(100,255,218,.12); border-bottom: 1px solid rgba(100,255,218,.12); padding: 28px 0; margin-bottom: 0; }
+        .page-case-study-knight-jewelry .cs-scores-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; text-align: center; }
+        .page-case-study-knight-jewelry .cs-score-num { display: block; font-size: 1.75rem; font-weight: 800; color: #64ffda; line-height: 1.1; }
+        .page-case-study-knight-jewelry .cs-score-label { display: block; margin-top: 6px; font-size: .78rem; color: #94a3b8; letter-spacing: .02em; }
+        .page-case-study-knight-jewelry .kj-proof-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 22px; }
+        .page-case-study-knight-jewelry .kj-proof-card { border: 1px solid rgba(148,163,184,.18); border-radius: 12px; overflow: hidden; background: #0b1524; }
+        .page-case-study-knight-jewelry .kj-proof-card img { display: block; width: 100%; height: 170px; object-fit: cover; object-position: top center; }
+        .page-case-study-knight-jewelry .kj-proof-card div { padding: 12px; }
+        .page-case-study-knight-jewelry .kj-proof-card strong { display: block; color: #e2e8f0; margin-bottom: 4px; }
+        .page-case-study-knight-jewelry .kj-proof-card span { color: #94a3b8; font-size: .84rem; line-height: 1.45; }
+        @media (max-width: 980px) {
+            .page-case-study-knight-jewelry .cs-scores-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+            .page-case-study-knight-jewelry .kj-proof-grid { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 640px) {
+            .page-case-study-knight-jewelry .kj-proof-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body class="kl-growth-page kl-growth-page--pro kl-case-study-page page-case-study-knight-jewelry">
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NQ3KH4JP"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+    <div id="header-container"></div>
+
+    <main id="main-content">
+    <section class="cs-hero" aria-label="Knight Jewelry case study">
+        <div class="container">
+            <div class="cs-hero-inner fade-in">
+                <nav class="kl-breadcrumb" aria-label="Breadcrumb">
+                    <a href="/">Home</a><span>/</span><a href="/case-studies">Case Studies</a><span>/</span><span>Knight Jewelry</span>
+                </nav>
+                <div class="cs-type-badge"><i class="fas fa-gem"></i> Flagship Luxury E-Commerce &mdash; Built &amp; Owned by Knight Logics</div>
+                <h1><span>Knight Jewelry — Custom Luxury E-Commerce Platform</span></h1>
+                <p class="cs-hero-sub">Live on <a href="https://knightjewelry.store/" target="_blank" rel="noopener" style="color:#64ffda;">knightjewelry.store</a>. An online-only U.S. luxury fine jewelry storefront engineered from scratch on <strong>Cloudflare Workers + Neon PostgreSQL + Stripe Checkout</strong>. Built to own with zero Shopify platform fees — featuring faceted ring-size and precious-metal search, automated nightly catalog and pricing sync, multi-channel Google/Bing/Pinterest shopping feeds, and a custom in-house Operations Desk.</p>
+                <div class="cs-tech-stack">
+                    <span class="cs-tag">Cloudflare Workers</span>
+                    <span class="cs-tag">Neon PostgreSQL</span>
+                    <span class="cs-tag">Stripe Checkout</span>
+                    <span class="cs-tag">Google, Bing &amp; Pinterest Feeds</span>
+                    <span class="cs-tag">Custom Operations Desk</span>
+                    <span class="cs-tag">Zero Shopify Fees</span>
+                </div>
+                <div class="kl-growth-metrics fade-in">
+                    <div class="kl-growth-metric"><strong>Edge SSR</strong><span>Cloudflare Workers</span></div>
+                    <div class="kl-growth-metric"><strong>Neon SQL</strong><span>Structured Catalog</span></div>
+                    <div class="kl-growth-metric"><strong>3 Feeds</strong><span>Google, Bing &amp; Pinterest</span></div>
+                    <div class="kl-growth-metric"><strong>$0/mo</strong><span>Platform Lock-In</span></div>
+                </div>
+                <div class="cs-hero-actions">
+                    <a href="https://knightjewelry.store/" class="btn-primary" target="_blank" rel="noopener">Visit knightjewelry.store <i class="fas fa-arrow-up-right-from-square" style="margin-left:6px;font-size:.85em;"></i></a>
+                    <a href="/service-ecommerce" class="btn-secondary">E-Commerce Systems</a>
+                    <a href="/book-consultation" class="cs-btn-back">Book a Consultation</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cs-scores" aria-label="Knight Jewelry platform highlights">
+        <div class="container">
+            <div class="cs-scores-grid fade-in">
+                <div>
+                    <span class="cs-score-num">Edge</span>
+                    <span class="cs-score-label">Cloudflare Workers</span>
+                </div>
+                <div>
+                    <span class="cs-score-num">Neon</span>
+                    <span class="cs-score-label">PostgreSQL Catalog</span>
+                </div>
+                <div>
+                    <span class="cs-score-num">Stripe</span>
+                    <span class="cs-score-label">Manual-Capture Checkout</span>
+                </div>
+                <div>
+                    <span class="cs-score-num">3 Feeds</span>
+                    <span class="cs-score-label">Google, Bing &amp; Pinterest</span>
+                </div>
+                <div>
+                    <span class="cs-score-num">Ops Desk</span>
+                    <span class="cs-score-label">Order &amp; Margin Suite</span>
+                </div>
+                <div>
+                    <span class="cs-score-num">$0/mo</span>
+                    <span class="cs-score-label">Shopify Platform Fees</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="kl-growth-section">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2>Live storefront captures</h2>
+                <p>Captured directly from <a href="https://knightjewelry.store/" target="_blank" rel="noopener" style="color:#64ffda;">knightjewelry.store</a> — dark-luxury editorial merchandising, multi-facet precious-metal and ring-size filtering, and structured product pages built for shopping search.</p>
+            </div>
+
+            <div class="kj-proof-grid fade-in">
+                <article class="kj-proof-card">
+                    <img src="/images/knight-jewelry/site-home.webp" alt="Knight Jewelry live luxury editorial homepage on knightjewelry.store" loading="lazy" decoding="async" width="1280" height="800">
+                    <div><strong>Luxury Editorial Storefront</strong><span>Obsidian-and-gold merchandising with insured shipping clarity, ring sizing, and Stripe Checkout trust cues.</span></div>
+                </article>
+                <article class="kj-proof-card">
+                    <img src="/images/knight-jewelry/site-shop.webp" alt="Knight Jewelry engagement rings collection with size, karat, and price filters" loading="lazy" decoding="async" width="1280" height="800">
+                    <div><strong>Faceted Catalog &amp; Sizing</strong><span>Interactive ring-size (4 to 13), precious-metal karat (10K, 14K, 18K, platinum, silver), and price filters.</span></div>
+                </article>
+                <article class="kj-proof-card">
+                    <img src="/images/knight-jewelry/site-pdp.webp" alt="Knight Jewelry solitaire ring product detail page with metal swatches and structured options" loading="lazy" decoding="async" width="1280" height="800">
+                    <div><strong>Rich-Schema Product Pages</strong><span>Live metal and stone variant swatches, ProductGroup JSON-LD, shipping cutoffs, and Apple Pay / Google Pay / Link.</span></div>
+                </article>
+                <article class="kj-proof-card">
+                    <img src="/images/knight-jewelry/site-collections.webp" alt="Knight Jewelry women's jewelry collection with multi-thousand-piece category filtering" loading="lazy" decoding="async" width="1280" height="800">
+                    <div><strong>Curated Collections</strong><span>High-SKU category architecture across engagement rings, wedding bands, lab-grown diamonds, chains, and gifts.</span></div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="kl-growth-section kl-growth-section--alt">
+        <div class="container">
+            <article class="svc-mirror fade-in">
+                <figure class="svc-mirror-media svc-mirror-media--good">
+                    <img src="/images/knight-jewelry/site-home.webp" alt="Knight Jewelry Cloudflare Workers and Neon PostgreSQL e-commerce homepage" loading="lazy" decoding="async" width="1280" height="800">
+                </figure>
+                <div class="svc-mirror-copy">
+                    <p class="svc-mirror-versus"><span>Edge Commerce Architecture</span> Cloudflare Workers + Neon</p>
+                    <h3>Full-stack luxury commerce without template bloat or platform rent</h3>
+                    <p>Off-the-shelf store builders charge recurring app fees for faceted search, margin protection, feed parity, and custom checkout workflows. We built Knight Jewelry as an owned Next.js + OpenNext application running on Cloudflare Workers backed by Neon PostgreSQL — engineered for fast mobile browsing and exact catalog control.</p>
+                    <ul class="svc-checklist">
+                        <li>Multi-thousand-SKU catalog indexed by metal, karat, stone, size, and price tier</li>
+                        <li>Automated nightly catalog and pricing sync with zero-tolerance margin-floor validation</li>
+                        <li>Stripe Checkout (cards, Apple Pay, Google Pay, Link) with manual-capture order verification</li>
+                        <li>100% owned codebase, database, and domain with zero monthly SaaS store rent</li>
+                    </ul>
+                </div>
+            </article>
+
+            <article class="svc-mirror svc-mirror--flip fade-in" style="margin-top:2.5rem;">
+                <figure class="svc-mirror-media svc-mirror-media--good">
+                    <img src="/images/knight-jewelry/site-pdp.webp" alt="Knight Jewelry structured product page with variant swatches and shopping feed parity" loading="lazy" decoding="async" width="1280" height="800">
+                </figure>
+                <div class="svc-mirror-copy">
+                    <p class="svc-mirror-versus"><span>Feeds &amp; Operations Desk</span> Built for Merchant Compliance</p>
+                    <h3>Automated Shopping feeds paired with a custom executive operations desk</h3>
+                    <p>High-ticket e-commerce lives or dies on feed accuracy and clean order operations. Knight Jewelry generates live XML and TSV feeds for Google Merchant Center, Bing Merchant Center, and Pinterest Rich Pins — audited automatically against live product pages for price, availability, and return-policy parity — backed by a private Operations Desk for order triage, fulfillment tracking, and tax ledgers.</p>
+                    <ul class="svc-checklist">
+                        <li>Automated Google XML, Bing TSV, and Pinterest Rich Pin product feeds</li>
+                        <li>Deterministic ProductGroup / Product JSON-LD and GA4 e-commerce funnel events</li>
+                        <li>In-house Operations Desk for order queues, fulfillment milestones, tax ledgers, and catalog governance</li>
+                    </ul>
+                    <p style="margin-top:1rem;"><a href="https://knightjewelry.store/" target="_blank" rel="noopener" style="color:#64ffda;font-weight:600;">Open knightjewelry.store →</a></p>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <section class="svc-cta-band">
+        <div class="container">
+            <div class="svc-cta-band-inner fade-in">
+                <h2>Building a serious e-commerce brand you actually own?</h2>
+                <p>See how Knight Logics engineers custom Cloudflare Workers + Neon storefronts, Stripe checkout flows, automated shopping feeds, and tailored operations desks.</p>
+                <div class="svc-cta-row" style="justify-content:center;">
+                    <a href="/book-consultation" class="btn-primary">Book a Consultation</a>
+                    <a href="/service-ecommerce" class="btn-secondary">Explore E-Commerce Systems</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    </main>
+
+    <div id="footer-container"></div>
+</body>
+</html>

@@ -887,6 +887,14 @@
           "priority": "0.86",
           "lastmod": "2026-12-05"
         }
+      },
+      {
+        "file": "case-study-knight-jewelry.html",
+        "route": "/case-study-knight-jewelry",
+        "sitemap": {
+          "priority": "0.86",
+          "lastmod": "2026-12-08"
+        }
       }
     ],
     "public-noindex utility": [

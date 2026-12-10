@@ -13,6 +13,9 @@
 
     function starCount(w, h) {
         const area = w * Math.max(h, 220);
+        if (w <= 768) {
+            return Math.max(20, Math.min(40, Math.round(area / 14000)));
+        }
         const byArea = Math.round(area / 5200);
         const byWidth = Math.round(w / 7);
         // Ultrawide hero+actions bands need denser nodes so the lower half
@@ -38,11 +41,19 @@
         if (zone) return zone;
 
         const actionsBar = resolveActionsBar(hero);
+        if (!actionsBar) {
+            // perf 2026-12-06: keep hero in-place in DOM so LCP element is never detached/re-parented.
+            if (window.getComputedStyle(hero).position === 'static') {
+                hero.style.position = 'relative';
+            }
+            hero.classList.add('kl-stars-hero-zone');
+            return hero;
+        }
         zone = document.createElement('div');
         zone.className = 'kl-stars-hero-zone';
         hero.parentNode.insertBefore(zone, hero);
         zone.appendChild(hero);
-        if (actionsBar) zone.appendChild(actionsBar);
+        zone.appendChild(actionsBar);
         return zone;
     }
 
@@ -227,12 +238,16 @@
         }
 
         function drawLinks(mx, my) {
+            const LINK_DIST_SQ = LINK_DIST * LINK_DIST;
             for (let i = 0; i < stars.length; i++) {
                 for (let j = i + 1; j < stars.length; j++) {
                     const a = stars[i];
                     const b = stars[j];
-                    const d = Math.hypot(a.x - b.x, a.y - b.y);
-                    if (d > LINK_DIST) continue;
+                    const dx = a.x - b.x;
+                    const dy = a.y - b.y;
+                    const d2 = dx * dx + dy * dy;
+                    if (d2 > LINK_DIST_SQ) continue;
+                    const d = Math.sqrt(d2);
                     const alpha = (1 - d / LINK_DIST) * 0.22;
                     ctx.strokeStyle = `rgba(${GREEN_RGB}, ${alpha})`;
                     ctx.lineWidth = 1;

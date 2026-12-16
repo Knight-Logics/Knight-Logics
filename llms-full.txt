@@ -212,6 +212,11 @@ URL: https://knightlogics.com/auto-vid-compiler
 
 Open-source Windows clip compiler / highlight-reel tool.
 
+## Owned & Operated Brands
+
+- Knight Jewelry — Owned & Operated by Knight Logics: https://knightjewelry.store/ (case study: https://knightlogics.com/case-study-knight-jewelry) — Online-only U.S. fine jewelry retailer engineered and operated by Knight Logics on Cloudflare Workers, Neon PostgreSQL, and Stripe Checkout.
+- ManCaves.Store: https://mancaves.store/ — Specialty e-commerce storefront owned and operated by Knight Logics.
+
 ## Proof Pages and Case Studies
 
 These pages are important because they provide public, crawlable evidence that Knight Logics is tied to real website and systems work rather than only generic service copy.

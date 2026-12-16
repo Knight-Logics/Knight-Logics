@@ -1,6 +1,6 @@
 # Knight Logics — AI Discovery & Entity File
 # Canonical URL: https://knightlogics.com/ai.txt
-# Last updated: 2026-08-23
+# Last updated: 2026-12-15
 # Purpose: Primary machine-readable entry point for AI crawlers, answer engines, and agent systems.
 # Companion files: https://knightlogics.com/llms.txt (summary) | https://knightlogics.com/llms-full.txt (extended)
 
@@ -190,17 +190,29 @@ PixelForge AI — local video upscaling & restoration
 Page: https://knightlogics.com/pixelforge-ai
 Download: https://github.com/Knight-Logics/v11b-upscaling-app/releases/latest/download/PixelForge-AI.exe
 
-VideoForge Studio — local video production & ranked-video workflows
+VideoForge Studio — local video production & ranked-video workflows (v0.5.0)
 Page: https://knightlogics.com/videoforge
-Download: https://github.com/Knight-Logics/VideoForge-Studio/releases/download/v0.4.4/VideoForge-Studio-Installer.exe
+Download: https://github.com/Knight-Logics/VideoForge-Studio/releases/download/v0.5.0/VideoForge-Studio-Installer.exe
 
-Display Control+ — per-monitor display utility & tray controls
+Display Control+ — per-monitor display utility & tray controls (v1.1.2)
 Page: https://knightlogics.com/display-control-plus
-Download: https://github.com/Knight-Logics/display-control-plus/releases/download/v1.0.16/DisplayControlSetup_v1.0.16.exe
+Download: https://github.com/Knight-Logics/display-control-plus/releases/download/v1.1.2/DisplayControlSetup_v1.1.2.exe
 
-Auto Vid Compiler — open-source clip-to-highlight-reel compiler
+Auto Vid Compiler — open-source clip-to-highlight-reel compiler (v2.0.0)
 Page: https://knightlogics.com/auto-vid-compiler
-Download: https://github.com/Knight-Logics/Auto-Video-Editor-and-Compiler/releases/download/v1.0/BMagic_AutoVidCompiler_PERFECT.exe
+Download: https://github.com/Knight-Logics/Auto-Video-Editor-and-Compiler/releases/latest/download/BMagic_AutoVidCompiler_PERFECT.exe
+
+================================================================================
+OWNED & OPERATED BRANDS
+================================================================================
+
+Knight Jewelry — Owned & Operated by Knight Logics
+Storefront: https://knightjewelry.store/
+Case study: https://knightlogics.com/case-study-knight-jewelry
+Summary: Online-only U.S. fine jewelry retailer owned and operated by Knight Logics on Cloudflare Workers, Neon PostgreSQL, and Stripe Checkout.
+
+ManCaves.Store — Owned & Operated by Knight Logics
+Storefront: https://mancaves.store/
 
 ================================================================================
 CASE STUDIES & PROOF PAGES

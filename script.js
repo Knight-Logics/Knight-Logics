@@ -273,7 +273,7 @@ async function loadSocialIcons() {
     }
 }
 
-const HEADER_FOOTER_VER = '20261208kj1';
+const HEADER_FOOTER_VER = '20261215kj2';
 
 async function loadHeaderFooter() {
     try {

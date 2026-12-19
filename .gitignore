@@ -73,6 +73,8 @@ overlay.log
 
 # Backup files
 *.bak
+*.bak-*
+*.bak.*
 *.backup
 
 # Personal/sensitive files (add any specific files you don't want to commit)
@@ -91,7 +93,11 @@ _enc_check.txt
 images/gbp-staging/
 **/__pycache__/
 .env*.local
-.gsc-token.json
+.env.*
+!.env.example
+!.env.*.example
+.gsc-token.json*
+*token*.json*
 credentials/*.local.json
 
 .vercel

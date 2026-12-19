@@ -8752,18 +8752,18 @@ html {
     align-items: center;
     gap: 8px;
     font-size: 0.8rem;
-    color: rgba(255,255,255,0.45);
+    color: rgba(255,255,255,0.68);
     margin-bottom: 22px;
     flex-wrap: wrap;
     list-style: none;
 }
 .kl-breadcrumb a {
-    color: rgba(100,255,218,0.7);
+    color: rgba(100,255,218,0.85);
     text-decoration: none;
     transition: color 0.15s;
 }
 .kl-breadcrumb a:hover { color: #64ffda; }
-.kl-breadcrumb span { color: rgba(255,255,255,0.3); }
+.kl-breadcrumb span { color: rgba(255,255,255,0.68); }
 
 .videoforge-shell-grid {
     display: grid;
@@ -12952,6 +12952,12 @@ body.reduced-motion .kl-trust-bridge .kl-local-trust-parallax {
 .videoforge-hero,
 .pixelforge-hero {
     background: linear-gradient(135deg, rgba(5, 10, 20, 0.94) 0%, rgba(5, 10, 20, 0.72) 100%), url('/images/websitehero.webp?v=20260604perf1') top center / cover no-repeat !important;
+}
+
+@media (max-width: 768px) {
+    .contact-page-hero:not(.svc-hero--stars) {
+        background: linear-gradient(135deg, rgba(5, 10, 20, 0.94) 0%, rgba(5, 10, 20, 0.72) 100%), url('/images/website-hero-mobile-optimized.webp?v=20260530hero1') top center / cover no-repeat !important;
+    }
 }
 
 /* ── Services unified v1 (revert: _rollback/homepage-services-pre-unified.html) ── */

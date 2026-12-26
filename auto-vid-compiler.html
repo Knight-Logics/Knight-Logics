@@ -44,7 +44,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             "operatingSystem": "Windows 10, Windows 11",
             "softwareVersion": "2.0.0",
             "datePublished": "2024-12-01",
-            "dateModified": "2026-12-11",
+            "dateModified": "2026-12-26",
             "creator": {
                 "@type": "Organization",
                 "name": "Knight Logics"
@@ -54,6 +54,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
                 "name": "Knight Logics",
                 "url": "https://knightlogics.com"
             },
+            "downloadUrl": "https://github.com/Knight-Logics/Auto-Video-Editor-and-Compiler/releases/latest/download/Auto_Video_Compiler.exe",
             "url": "https://knightlogics.com/auto-vid-compiler",
             "isAccessibleForFree": false,
             "offers": {
@@ -69,10 +70,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
                 "End trimming and intro overlay",
                 "Background music mix",
                 "Overlap-aware sequencing",
-                "Bundled FFmpeg portable exe"
+                "Standalone Windows .exe with bundled FFmpeg"
             ],
             "sameAs": [
                 "https://github.com/Knight-Logics/Auto-Video-Editor-and-Compiler",
+                "https://github.com/Knight-Logics/Auto-Video-Editor-and-Compiler/releases/tag/v2.0.0",
                 "https://github.com/Knight-Logics/Auto-Video-Editor-and-Compiler/releases/latest"
             ],
             "description": "Windows app that turns a folder of short clips into a polished highlight reel. Trims clip endings, prepends an intro, overlays background music, supports clip ordering, and exports one YouTube-ready video with FFmpeg."
@@ -86,7 +88,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         "mainEntity": [
             {"@type":"Question","name":"What kind of clips is this actually built for?","acceptedAnswer":{"@type":"Answer","text":"Short, quick-capture recordings — the kind you get from Xbox Game Bar’s Record That or similar tools. It trims the end of each clip and stitches them together, so long unedited footage isn’t the intended input."}},
             {"@type":"Question","name":"Do I need Python installed to use it?","acceptedAnswer":{"@type":"Answer","text":"No, not for the packaged release build — FFmpeg is bundled and the app runs as a standalone .exe. Python is only needed if you choose to run the project from source."}},
-            {"@type":"Question","name":"Why does Windows show a warning when I download it?","acceptedAnswer":{"@type":"Answer","text":"The executable isn’t code-signed yet, so SmartScreen or your browser may flag it as unrecognized. Each release includes a SHA256 checksum in the notes so you can verify the download before running it."}},
+            {"@type":"Question","name":"Why does Windows show a warning when I download it?","acceptedAnswer":{"@type":"Answer","text":"The v2.0.0 executable isn’t Authenticode code-signed yet, so Windows SmartScreen or your browser may show a warning on first download. Download only from the official Knight-Logics GitHub Releases page; SHA256SUMS.txt manifests are being added starting with upcoming release builds."}},
             {"@type":"Question","name":"What happens to my credits if a compile fails or I stop it?","acceptedAnswer":{"@type":"Answer","text":"A credit is only used after a successful compile. Stopping a run or a failed compile does not consume a trial use or a paid credit."}}
         ]
     }
@@ -192,7 +194,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                     </div>
                     <p class="displayplus-subtitle">Drop in a folder of clips and get one finished highlight reel. The app trims the last few seconds from each clip, prepends your intro, layers background music, and exports a single YouTube-ready video - no editing timeline required.</p>
                     <div class="displayplus-cta-row">
-                        <a href="https://github.com/Knight-Logics/Auto-Video-Editor-and-Compiler/releases/latest/download/BMagic_AutoVidCompiler_PERFECT.exe" target="_blank" rel="noopener noreferrer" class="btn-primary">&#x2B07; Download .exe (v2.0.0)</a>
+                        <a href="https://github.com/Knight-Logics/Auto-Video-Editor-and-Compiler/releases/latest/download/Auto_Video_Compiler.exe" target="_blank" rel="noopener noreferrer" class="btn-primary">&#x2B07; Download Auto_Video_Compiler.exe (v2.0.0)</a>
                         <a href="https://github.com/Knight-Logics/Auto-Video-Editor-and-Compiler/releases/latest" target="_blank" rel="noopener noreferrer" class="btn-secondary">View Release on GitHub</a>
                     </div>
                     <div class="displayplus-inline-notes">
@@ -249,9 +251,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                     <h3>The actual compile interface</h3>
                     <p>Folder picker, trim-length slider, clip order, intro and music dropdowns, and a one-click compile button — shown here as a simulated run of the packaged Windows workflow.</p>
                     <ul class="svc-checklist">
-                        <li>Portable .exe with bundled FFmpeg</li>
-                        <li>5 free compiles, then credit packs or $10/mo (60 compiles/mo soft cap)</li>
-                        <li>SHA256 checksum published with each release</li>
+                        <li>Standalone Windows executable (<code>Auto_Video_Compiler.exe</code>) with bundled FFmpeg</li>
+                        <li>5 free compiles, then $5/5 or $10/12 credit packs or $10/mo (60 compiles/mo soft cap)</li>
+                        <li>Restore credits or plans anytime via 6-digit Email OTP on Knight Account</li>
                     </ul>
                 </div>
             </article>
@@ -329,13 +331,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <div class="displayplus-feature-grid">
                 <article class="displayplus-feature-card fade-in">
                     <i class="fas fa-download"></i>
-                    <h3>Release Build (recommended)</h3>
-                    <p>Download the packaged executable from GitHub Releases and extract the full folder. This is the path most creators should use &mdash; no Python setup required.</p>
+                    <h3>Standalone EXE (recommended)</h3>
+                    <p>Download <code>Auto_Video_Compiler.exe</code> (v2.0.0) from GitHub Releases and run it directly from a normal folder like Desktop or Documents &mdash; FFmpeg is bundled inside the executable, with no zip extraction or Python setup required.</p>
                 </article>
                 <article class="displayplus-feature-card fade-in">
                     <i class="fas fa-code"></i>
                     <h3>Run From Source</h3>
-                    <p>Clone the repository, run <code>pip install -r requirements.txt</code>, then launch <code>python UOVidCompiler_GUI.py</code>. Useful for developers who want to inspect or extend the pipeline.</p>
+                    <p>Clone the repository, run <code>pip install -r requirements.txt</code>, then launch <code>python UOVidCompiler_GUI.py</code>. Useful for developers who want to inspect or customize the workflow.</p>
                 </article>
                 <article class="displayplus-feature-card fade-in">
                     <i class="fas fa-gamepad"></i>
@@ -344,8 +346,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 </article>
                 <article class="displayplus-feature-card fade-in">
                     <i class="fas fa-shield-halved"></i>
-                    <h3>Unsigned executable, checksum provided</h3>
-                    <p>The release is not code-signed, so Windows SmartScreen or your browser may show a warning on first download. Each release ships a SHA256 checksum in the notes so you can verify the file before running it.</p>
+                    <h3>Unsigned executable (SmartScreen)</h3>
+                    <p>The current v2.0.0 build is not Authenticode code-signed yet, so Windows SmartScreen or your browser may show a warning on first run. Download exclusively from the official Knight-Logics GitHub Releases page; <code>SHA256SUMS.txt</code> manifests are being added in upcoming releases.</p>
                 </article>
             </div>
         </div>
@@ -355,21 +357,21 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div class="container">
             <div class="displayplus-split-layout">
                 <div class="displayplus-content-column fade-in">
-                    <span class="displayplus-mini-label">Important Setup Note</span>
-                    <h2>The .exe must run alongside its bundled folders.</h2>
-                    <p>This is a portable-style distribution - the executable expects to find its companion folders (FFmpeg, intros, music, icons) in the same directory. Keep the release folder together so the app can find its assets.</p>
+                    <span class="displayplus-mini-label">Standalone v2.0.0 Distribution</span>
+                    <h2>One standalone .exe &mdash; FFmpeg is bundled inside.</h2>
+                    <p>Version 2.0.0 ships as a single self-contained Windows executable (<code>Auto_Video_Compiler.exe</code>) with FFmpeg embedded &mdash; there is no zip archive or companion folder tree to extract before running. Import your own intro videos, GIFs, or background audio straight from the GUI.</p>
                     <div class="displayplus-profile-list">
                         <div class="displayplus-profile-item">
-                            <strong>ffmpeg/</strong>
-                            <span>Bundled FFmpeg build - the processing engine.</span>
+                            <strong>Auto_Video_Compiler.exe</strong>
+                            <span>Self-contained Windows executable with bundled FFmpeg &mdash; save it in any normal folder and launch directly.</span>
                         </div>
                         <div class="displayplus-profile-item">
-                            <strong>intros/</strong>
-                            <span>Intro videos and GIFs imported from the app live here.</span>
+                            <strong>Custom intros &amp; audio</strong>
+                            <span>Pick your own intro videos, GIFs, or music tracks directly through the GUI&rsquo;s Add Intro/GIF and Add Music controls.</span>
                         </div>
                         <div class="displayplus-profile-item">
-                            <strong>music/</strong>
-                            <span>Background audio imported from the app lives here.</span>
+                            <strong>Knight Account sync</strong>
+                            <span>5 free compiles, Stripe credit packs ($5/5, $10/12) or $10/mo plan (60/mo soft cap), plus 6-digit Email OTP account restore.</span>
                         </div>
                     </div>
                 </div>
@@ -400,18 +402,18 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div class="container">
             <div class="section-header fade-in">
                 <h2>Quick Start</h2>
-                <p>Download, extract, drop in your files, and run.</p>
+                <p>Download, pick your clips folder, and compile.</p>
             </div>
             <div class="displayplus-steps">
                 <article class="displayplus-step fade-in">
                     <span class="displayplus-step-number">01</span>
-                    <h3>Download the release</h3>
-                    <p>Grab the .exe from the GitHub Releases page. Extract everything - keep all bundled folders together in one directory.</p>
+                    <h3>Download Auto_Video_Compiler.exe</h3>
+                    <p>Grab the standalone v2.0.0 executable from GitHub Releases and save it in a normal folder like Desktop or Documents.</p>
                 </article>
                 <article class="displayplus-step fade-in">
                     <span class="displayplus-step-number">02</span>
-                    <h3>Add your intros and music</h3>
-                    <p>Use the app's Add Intro/GIF and Add Music controls, or place files directly into the bundled <code>intros/</code> and <code>music/</code> folders.</p>
+                    <h3>Choose intros and music (optional)</h3>
+                    <p>Use the app&rsquo;s built-in Add Intro/GIF and Add Music controls to pick optional intro clips or background audio tracks.</p>
                 </article>
                 <article class="displayplus-step fade-in">
                     <span class="displayplus-step-number">03</span>
@@ -435,7 +437,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             </div>
             <div class="displayplus-steps" style="grid-template-columns:1fr;">
                 <article class="displayplus-step fade-in">
-                    <span class="displayplus-step-number">Recent</span>
+                    <span class="displayplus-step-number">v2.0.0</span>
+                    <h3>Knight Account billing, NVENC speedup &amp; standalone EXE (current release)</h3>
+                    <p>Migrated licensing to the unified Knight Account Worker API (5 free trial compiles, $5/5 &amp; $10/12 credit packs, $10/mo plan with 60 compiles/month soft cap, 6-digit Email OTP restore, and transactional reserve/commit/release so failed or canceled runs never consume a credit). Added single-pass NVENC + stream-copy concat speedups and shipped the self-contained <code>Auto_Video_Compiler.exe</code> build.</p>
+                </article>
+                <article class="displayplus-step fade-in">
+                    <span class="displayplus-step-number">v1.x</span>
                     <h3>Intro timing and clip player fixes</h3>
                     <p>Gameplay clips now start when the intro template animation ends rather than when a long sound effect finishes, with the sound effect carrying over into the first clips. The clip player also gained double-click-to-play thumbnails with a seek bar.</p>
                 </article>
@@ -472,9 +479,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                     <p>Trim length applies to every clip in the folder for that run &mdash; it is not a per-clip timeline editor.</p>
                 </article>
                 <article class="displayplus-feature-card fade-in">
-                    <i class="fas fa-folder"></i>
-                    <h3>Portable build must stay together</h3>
-                    <p>The .exe expects its bundled <code>ffmpeg/</code>, <code>intros/</code>, and <code>music/</code> folders in the same directory. Moving just the executable will break it.</p>
+                    <i class="fas fa-shield-halved"></i>
+                    <h3>Unsigned Windows executable</h3>
+                    <p>The v2.0.0 build is not Authenticode code-signed yet, so Windows SmartScreen may show a first-run warning. Download only from the official Knight-Logics GitHub Releases page; <code>SHA256SUMS.txt</code> checksums are scheduled for upcoming releases.</p>
                 </article>
                 <article class="displayplus-feature-card fade-in">
                     <i class="fas fa-arrow-up-right-from-square"></i>
@@ -502,7 +509,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 </article>
                 <article class="displayplus-step fade-in">
                     <h3>Why does Windows show a warning when I download it?</h3>
-                    <p>The executable isn&rsquo;t code-signed yet, so SmartScreen or your browser may flag it as unrecognized. Each release includes a SHA256 checksum in the notes so you can verify the download before running it.</p>
+                    <p>The v2.0.0 executable isn&rsquo;t Authenticode code-signed yet, so Windows SmartScreen or your browser may show a warning on first download. Download only from the official Knight-Logics GitHub Releases page; <code>SHA256SUMS.txt</code> manifests are being added starting with upcoming release builds.</p>
                 </article>
                 <article class="displayplus-step fade-in">
                     <h3>What happens to my credits if a compile fails or I stop it?</h3>
@@ -527,7 +534,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 </div>
                 <aside class="displayplus-download-card fade-in">
                     <h3>Get Auto Vid Compiler</h3>
-                    <a href="https://github.com/Knight-Logics/Auto-Video-Editor-and-Compiler/releases/latest/download/BMagic_AutoVidCompiler_PERFECT.exe" class="project-link">&#x2B07; Direct Download (.exe)</a>
+                    <a href="https://github.com/Knight-Logics/Auto-Video-Editor-and-Compiler/releases/latest/download/Auto_Video_Compiler.exe" target="_blank" rel="noopener noreferrer" class="project-link">&#x2B07; Direct Download (Auto_Video_Compiler.exe)</a>
                     <a href="https://github.com/Knight-Logics/Auto-Video-Editor-and-Compiler/releases/latest" target="_blank" rel="noopener noreferrer" class="project-link">View GitHub Release</a>
                     <a href="https://github.com/Knight-Logics/Auto-Video-Editor-and-Compiler" target="_blank" rel="noopener noreferrer" class="project-link">Source Repository</a>
                     <a href="/service-desktop-apps" class="project-link">Back To Applications</a>

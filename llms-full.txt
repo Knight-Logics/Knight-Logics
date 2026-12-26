@@ -192,25 +192,25 @@ This page supports the software side of the business. The public framing is Wind
 
 URL: https://knightlogics.com/display-control-plus
 
-Windows display utility with public release positioning.
+Windows display utility (v1.1.2) with 14-day free trial, then $24.99/yr Annual or $49.99 Lifetime license.
 
 ### VideoForge Studio
 
 URL: https://knightlogics.com/videoforge
 
-Windows-first local video production tool with public installer/download positioning.
+Windows-first local ranked-video production tool (v0.5.0; 3 free non-narrated trial renders, then $1/credit packs $1/$3/$10; paid-only ElevenLabs narration).
 
 ### PixelForge AI
 
 URL: https://knightlogics.com/pixelforge-ai
 
-Windows desktop video upscaling and restoration app.
+Windows desktop video upscaling and restoration app (v1.0.23; 8 free trial credits, then $5/12, $10/30, or $20/72 credit packs).
 
 ### Auto Vid Compiler
 
 URL: https://knightlogics.com/auto-vid-compiler
 
-Open-source Windows clip compiler / highlight-reel tool.
+Commercial Windows clip compiler / highlight-reel tool (v2.0.0; 5 free compiles, then $5/5 or $10/12 credit packs, or $10/mo with a 60 compiles/mo soft cap).
 
 ## Owned & Operated Brands
 

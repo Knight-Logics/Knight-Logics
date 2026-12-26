@@ -44,7 +44,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             "softwareVersion": "1.1.2",
             "image": "https://knightlogics.com/images/Display-Control-Plus-Logo.webp",
             "datePublished": "2025-07-01",
-            "dateModified": "2026-12-11",
+            "dateModified": "2026-12-26",
             "creator": {
                 "@type": "Organization",
                 "name": "Knight Logics",
@@ -57,15 +57,36 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             },
             "downloadUrl": "https://github.com/Knight-Logics/display-control-plus/releases/download/v1.1.2/DisplayControlSetup_v1.1.2.exe",
             "url": "https://knightlogics.com/display-control-plus",
-            "isAccessibleForFree": true,
-            "offers": {
-                "@type": "Offer",
-                "price": "0",
-                "priceCurrency": "USD",
-                "availability": "https://schema.org/InStock",
-                "url": "https://knightlogics.com/display-control-plus",
-                "description": "14-day free trial, then annual subscription or one-time lifetime license via Stripe."
-            },
+            "isAccessibleForFree": false,
+            "offers": [
+                {
+                    "@type": "Offer",
+                    "name": "14-Day Free Trial",
+                    "price": "0",
+                    "priceCurrency": "USD",
+                    "availability": "https://schema.org/InStock",
+                    "url": "https://knightlogics.com/display-control-plus",
+                    "description": "Full-featured 14-day free trial on Windows 10/11 — no credit card required."
+                },
+                {
+                    "@type": "Offer",
+                    "name": "Annual Subscription",
+                    "price": "24.99",
+                    "priceCurrency": "USD",
+                    "availability": "https://schema.org/InStock",
+                    "url": "https://knightlogics.com/display-control-plus",
+                    "description": "Annual Display Control+ license ($24.99/year) via Stripe Checkout on Knight Account."
+                },
+                {
+                    "@type": "Offer",
+                    "name": "Lifetime License",
+                    "price": "49.99",
+                    "priceCurrency": "USD",
+                    "availability": "https://schema.org/InStock",
+                    "url": "https://knightlogics.com/display-control-plus",
+                    "description": "One-time Lifetime Display Control+ license ($49.99) via Stripe Checkout on Knight Account."
+                }
+            ],
             "featureList": [
                 "Per-monitor OLED/LCD protection",
                 "Tray-first controls",
@@ -86,9 +107,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         "@context": "https://schema.org",
         "@type": "FAQPage",
         "mainEntity": [
-            {"@type":"Question","name":"Is Display Control+ free?","acceptedAnswer":{"@type":"Answer","text":"New installs get a 14-day free trial. After that, continued use requires an annual subscription or a one-time lifetime license through Stripe checkout."}},
-            {"@type":"Question","name":"Which executable should I actually run?","acceptedAnswer":{"@type":"Answer","text":"tray.exe. It is the recommended entry point for daily use. DisplayControl.exe opens the dashboard directly if you need it, and overlay_bg.exe is a background process the tray app manages."}},
+            {"@type":"Question","name":"Is Display Control+ free?","acceptedAnswer":{"@type":"Answer","text":"New installs get a full-featured 14-day free trial with no credit card required. After the trial, continued use requires the Annual subscription ($24.99/year) or a one-time Lifetime license ($49.99) through Stripe Checkout on Knight Account."}},
+            {"@type":"Question","name":"Which executable should I actually run?","acceptedAnswer":{"@type":"Answer","text":"Install using DisplayControlSetup_v1.1.2.exe and launch Display Control+ from the Start Menu or desktop shortcut, which starts tray.exe. tray.exe is the recommended entry point for daily use, DisplayControl.exe opens the dashboard directly, and overlay_bg.exe is managed in the background by the tray app."}},
             {"@type":"Question","name":"Do my settings survive a restart?","acceptedAnswer":{"@type":"Answer","text":"Yes. Configuration is stored in %APPDATA%\\KnightLogics\\DisplayControlPlus\\config.json, and license/account state is stored separately in license.json in the same folder."}},
+            {"@type":"Question","name":"How do I restore my license on another Windows PC?","acceptedAnswer":{"@type":"Answer","text":"Open the dashboard and restore your Annual ($24.99/year) or Lifetime ($49.99) license using 6-digit Email OTP verification via Knight Account, or enter a legacy recovery code."}},
             {"@type":"Question","name":"Can I run different protection rules on different monitors?","acceptedAnswer":{"@type":"Answer","text":"Yes. Per-monitor profiles let one display use a fast timeout while another uses a longer one, with mixed-timeout reliability improved in v1.1.1."}}
         ]
     }
@@ -193,8 +215,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                         <h1>Display Control+</h1>
                     </div>
                     <p class="displayplus-subtitle">A tray-first, professional display protection system for OLED and LCD setups that need per-monitor idle behavior, persistent settings, and practical control without interrupting active screens.</p>
+                    <p style="margin:0 0 18px;font-size:.98rem;color:rgba(255,255,255,.88);line-height:1.5;"><strong>14-day free trial</strong> (no card required) &middot; <strong>$24.99/yr Annual</strong> or <strong>$49.99 Lifetime</strong> via Stripe</p>
                     <div class="displayplus-cta-row">
-                        <a href="https://github.com/Knight-Logics/display-control-plus/releases/download/v1.1.2/DisplayControlSetup_v1.1.2.exe" target="_blank" rel="noopener noreferrer" class="btn-primary">&#x2B07; Download for Windows</a>
+                        <a href="https://github.com/Knight-Logics/display-control-plus/releases/download/v1.1.2/DisplayControlSetup_v1.1.2.exe" target="_blank" rel="noopener noreferrer" class="btn-primary">&#x2B07; Download Installer (v1.1.2)</a>
                         <a href="https://github.com/Knight-Logics/display-control-plus" target="_blank" rel="noopener noreferrer" class="btn-secondary">View Repository</a>
                     </div>
                     <div class="displayplus-inline-notes">
@@ -253,7 +276,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                     <ul class="svc-checklist">
                         <li>Settings persist in %APPDATA% across restarts</li>
                         <li>Blank, image, slideshow, or video playlist overlays</li>
-                        <li>14-day trial, then annual or lifetime licensing</li>
+                        <li>14-day free trial, then $24.99/yr Annual or $49.99 Lifetime license</li>
                     </ul>
                 </div>
             </article>
@@ -305,12 +328,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 <article class="displayplus-feature-card fade-in">
                     <i class="fas fa-desktop"></i>
                     <h3>Windows 10 / 11</h3>
-                    <p>Packaged installer and portable release binaries target Windows 10 and Windows 11 desktop and laptop setups.</p>
+                    <p>Ships as a standard Windows 10 and Windows 11 Inno Setup installer (<code>DisplayControlSetup_v1.1.2.exe</code>) with Start Menu shortcuts and a clean uninstaller.</p>
                 </article>
                 <article class="displayplus-feature-card fade-in">
-                    <i class="fas fa-file-zipper"></i>
-                    <h3>Keep the release together</h3>
-                    <p>Portable release binaries should stay in the same folder after download &mdash; <code>tray.exe</code>, <code>DisplayControl.exe</code>, and <code>overlay_bg.exe</code> are companion executables, not standalone downloads.</p>
+                    <i class="fas fa-box-archive"></i>
+                    <h3>Managed installer layout</h3>
+                    <p>The v1.1.2 installer places <code>tray.exe</code>, <code>DisplayControl.exe</code>, and <code>overlay_bg.exe</code> together in one managed program folder so companion executables stay aligned across upgrades.</p>
                 </article>
                 <article class="displayplus-feature-card fade-in">
                     <i class="fas fa-play"></i>
@@ -404,29 +427,29 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <section class="displayplus-section displayplus-section-alt">
         <div class="container">
             <div class="section-header fade-in">
-                <h2>Free Trial, Then Annual or Lifetime</h2>
-                <p>Display Control+ moved off a legacy hour-pack model onto a straightforward trial-then-license structure.</p>
+                <h2>14-Day Free Trial, Then $24.99/yr or $49.99 Lifetime</h2>
+                <p>Display Control+ moved off a legacy hour-pack model onto a straightforward trial-then-license structure powered by Stripe and Knight Account.</p>
             </div>
             <div class="displayplus-feature-grid">
                 <article class="displayplus-feature-card fade-in">
                     <i class="fas fa-hourglass-half"></i>
                     <h3>14-day free trial</h3>
-                    <p>New installs start with a full-featured 14-day trial &mdash; no credit card required to try per-monitor protection first.</p>
+                    <p>New installs start with a full-featured 14-day trial &mdash; no credit card required to test per-monitor OLED protection on your displays first.</p>
                 </article>
                 <article class="displayplus-feature-card fade-in">
                     <i class="fas fa-calendar-check"></i>
-                    <h3>Annual subscription</h3>
-                    <p>Ongoing access billed annually through Stripe checkout once the trial ends, managed from a hosted customer billing portal.</p>
+                    <h3>Annual &mdash; $24.99/yr</h3>
+                    <p>Ongoing access billed at <strong>$24.99/year</strong> through Stripe Checkout once the trial ends, with a 7-day offline grace window and self-serve cancellation in the Stripe billing portal.</p>
                 </article>
                 <article class="displayplus-feature-card fade-in">
                     <i class="fas fa-infinity"></i>
-                    <h3>Lifetime license</h3>
-                    <p>A one-time purchase option for people who want to buy protection once instead of renewing every year.</p>
+                    <h3>Lifetime &mdash; $49.99 one-time</h3>
+                    <p>A single <strong>$49.99 one-time</strong> purchase for permanent licensing without recurring annual renewals.</p>
                 </article>
                 <article class="displayplus-feature-card fade-in">
                     <i class="fas fa-key"></i>
-                    <h3>Recovery-code account restore</h3>
-                    <p>Billing email and a recovery code are stored locally so you can restore an existing license on another machine without re-purchasing.</p>
+                    <h3>Email 6-digit OTP restore</h3>
+                    <p>Restore your Annual or Lifetime license on another Windows PC anytime using <strong>6-digit Email OTP verification</strong> via Knight Account (or a legacy recovery code).</p>
                 </article>
             </div>
             <p style="max-width:760px;color:#a8b2c8;line-height:1.7;margin-top:24px;">Legacy installs that purchased local credit packs under the previous model keep that entitlement; new installs use the trial-to-subscription-or-lifetime path. &ldquo;Manage Billing&rdquo; inside the dashboard opens the hosted portal for subscription changes.</p>
@@ -442,8 +465,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <div class="displayplus-steps">
                 <article class="displayplus-step fade-in">
                     <span class="displayplus-step-number">01</span>
-                    <h3>Install from GitHub Releases</h3>
-                    <p>Download the latest build and keep release files together in the same folder when using portable assets.</p>
+                    <h3>Run the Windows installer</h3>
+                    <p>Download <code>DisplayControlSetup_v1.1.2.exe</code> from GitHub Releases and run the setup wizard to install the tray app, dashboard, shortcuts, and uninstaller cleanly.</p>
                 </article>
                 <article class="displayplus-step fade-in">
                     <span class="displayplus-step-number">02</span>
@@ -470,7 +493,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 <div class="displayplus-download-copy fade-in">
                     <span class="displayplus-mini-label">Distribution</span>
                     <h2>Production Packaging + Ongoing Release Maintenance</h2>
-                    <p>Display Control+ is distributed as a professional Windows desktop product with installer and portable workflows, active release updates, and legal documentation for commercial usage.</p>
+                    <p>Display Control+ is distributed as a Windows Inno Setup installer (<code>DisplayControlSetup_v1.1.2.exe</code>) with active versioned GitHub Releases, automated update checks, and commercial licensing documentation.</p>
                     <div class="displayplus-note-box">
                         <strong>Commercial licensing note</strong>
                         <p>This software follows Knight Logics licensing and terms documentation included in the repository and packaged release assets.</p>
@@ -478,26 +501,26 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 </div>
                 <aside class="displayplus-download-card fade-in">
                     <h3>Get Display Control+</h3>
-                    <a href="https://github.com/Knight-Logics/display-control-plus/releases/download/v1.1.2/DisplayControlSetup_v1.1.2.exe" target="_blank" rel="noopener noreferrer" class="project-link">&#x2B07; Direct Download (.exe)</a>
+                    <a href="https://github.com/Knight-Logics/display-control-plus/releases/download/v1.1.2/DisplayControlSetup_v1.1.2.exe" target="_blank" rel="noopener noreferrer" class="project-link">&#x2B07; Direct Download Installer (v1.1.2)</a>
                     <a href="https://github.com/Knight-Logics/display-control-plus" target="_blank" rel="noopener noreferrer" class="project-link">Source Repository</a>
                     <a href="/service-desktop-apps" class="project-link">Back To Applications</a>
 
                     <div class="displayplus-spec-list">
                         <div>
                             <strong>Platform</strong>
-                            <span>Windows 10 / 11 desktop utility</span>
+                            <span>Windows 10 / 11 desktop utility (Inno Setup installer)</span>
                         </div>
                         <div>
-                            <strong>Recommended launcher</strong>
-                            <span>tray.exe</span>
+                            <strong>Pricing</strong>
+                            <span>14-day free trial, then $24.99/yr Annual or $49.99 Lifetime</span>
+                        </div>
+                        <div>
+                            <strong>Account restore</strong>
+                            <span>6-digit Email OTP verification or legacy recovery code</span>
                         </div>
                         <div>
                             <strong>Settings path</strong>
-                            <span>%APPDATA%\\KnightLogics\\DisplayControlPlus\\config.json</span>
-                        </div>
-                        <div>
-                            <strong>Modes</strong>
-                            <span>Blank, image, slideshow, video playlist</span>
+                            <span>%APPDATA%\KnightLogics\DisplayControlPlus\config.json</span>
                         </div>
                     </div>
                 </aside>
@@ -514,13 +537,18 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <div class="displayplus-steps" style="grid-template-columns:1fr;">
                 <article class="displayplus-step fade-in">
                     <span class="displayplus-step-number">v1.1.2</span>
-                    <h3>Current release</h3>
-                    <p>Fixes a wake-detection bug that could close a newly started overlay immediately, which made short-timeout profiles appear broken. Also restores reliable mixed-timeout behavior so a fast center-display profile can coexist with longer side-display profiles.</p>
+                    <h3>Unified Knight Account API &amp; Email OTP restore (current release)</h3>
+                    <p>Migrated hosted licensing to the unified Knight Account Worker API (<code>/api/knight-account</code>) with single-use checkout claim nonces, added 6-digit Email OTP verification code account restore with signed session tokens and Stripe billing portal access, added live entitlement sync and 7-day offline subscription grace, and hardened installer packaging and updater checks.</p>
+                </article>
+                <article class="displayplus-step fade-in">
+                    <span class="displayplus-step-number">v1.1.1</span>
+                    <h3>Wake-detection &amp; mixed-timeout fixes</h3>
+                    <p>Fixed a wake-detection bug that could close a newly started overlay immediately on short-timeout profiles, and restored reliable mixed-timeout behavior so a fast center-display profile coexists cleanly with longer side-display profiles.</p>
                 </article>
                 <article class="displayplus-step fade-in">
                     <span class="displayplus-step-number">v1.1.0</span>
                     <h3>New licensing model</h3>
-                    <p>Replaced legacy hour-pack sales with the current free trial, annual subscription, and lifetime license model. Added hosted account restore, entitlement sync, billing portal support, and webhook-driven subscription state updates.</p>
+                    <p>Replaced legacy hour-pack sales with the 14-day free trial, $24.99/yr Annual subscription, and $49.99 Lifetime license model. Added hosted account restore, entitlement sync, billing portal support, and webhook-driven subscription state updates.</p>
                 </article>
                 <article class="displayplus-step fade-in">
                     <span class="displayplus-step-number">v1.0.9&ndash;v1.0.17</span>
@@ -547,7 +575,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 <article class="displayplus-feature-card fade-in">
                     <i class="fas fa-not-equal"></i>
                     <h3>Not a permanent free tool</h3>
-                    <p>New installs get a 14-day trial, then require an annual subscription or lifetime license to keep running &mdash; it is not open-ended freeware.</p>
+                    <p>New installs get a 14-day trial, then require the $24.99/yr Annual subscription or $49.99 Lifetime license to keep running &mdash; it is not open-ended freeware.</p>
                 </article>
                 <article class="displayplus-feature-card fade-in">
                     <i class="fas fa-link-slash"></i>
@@ -572,15 +600,19 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <div class="displayplus-steps" style="grid-template-columns:1fr;">
                 <article class="displayplus-step fade-in">
                     <h3>Is Display Control+ free?</h3>
-                    <p>New installs get a 14-day free trial. After that, continued use requires an annual subscription or a one-time lifetime license through Stripe checkout.</p>
+                    <p>New installs get a full-featured <strong>14-day free trial</strong> with no credit card required. After the trial, continued use requires the <strong>Annual subscription ($24.99/year)</strong> or a one-time <strong>Lifetime license ($49.99)</strong> through Stripe Checkout on Knight Account.</p>
                 </article>
                 <article class="displayplus-step fade-in">
                     <h3>Which executable should I actually run?</h3>
-                    <p><code>tray.exe</code>. It is the recommended entry point for daily use. <code>DisplayControl.exe</code> opens the dashboard directly if you need it, and <code>overlay_bg.exe</code> is a background process the tray app manages for you.</p>
+                    <p>Install using <code>DisplayControlSetup_v1.1.2.exe</code> and launch Display Control+ from the Start Menu or desktop shortcut, which starts <code>tray.exe</code>. <code>tray.exe</code> is the recommended entry point for daily use, <code>DisplayControl.exe</code> opens the dashboard directly if needed, and <code>overlay_bg.exe</code> is managed in the background by the tray app.</p>
                 </article>
                 <article class="displayplus-step fade-in">
                     <h3>Do my settings survive a restart?</h3>
                     <p>Yes. Configuration is stored in <code>%APPDATA%\KnightLogics\DisplayControlPlus\config.json</code>, and license/account state is stored separately in <code>license.json</code> in the same folder.</p>
+                </article>
+                <article class="displayplus-step fade-in">
+                    <h3>How do I restore my license on another Windows PC?</h3>
+                    <p>Open the dashboard and restore your Annual ($24.99/year) or Lifetime ($49.99) license using <strong>6-digit Email OTP verification</strong> via Knight Account, or enter a legacy recovery code.</p>
                 </article>
                 <article class="displayplus-step fade-in">
                     <h3>Can I run different protection rules on different monitors?</h3>

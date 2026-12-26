@@ -105,12 +105,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                     <span>Privacy Policy</span>
                 </nav>
                 <h1>Privacy Policy</h1>
-                <p>Last updated: December 8, 2026</p>
+                <p>Last updated: December 26, 2026</p>
             </div>
             
             <div class="policy-content">
                 <h2>Who We Are</h2>
-                <p>Knight Logics is a web design and local SEO service based in Tampa Bay, Florida. We build custom websites, e-commerce stores, and automation systems for small businesses. Our website is <a href="https://knightlogics.com">https://knightlogics.com</a> and you can reach us at <a href="mailto:support@knightlogics.com">support@knightlogics.com</a>.</p>
+                <p>Knight Logics is a founder-led software and web engineering studio based in Safety Harbor / Tampa Bay, Florida. We build custom websites, local SEO and automation systems, commercial Windows desktop software (<strong>PixelForge AI</strong>, <strong>Display Control+</strong>, <strong>VideoForge Studio</strong>, and <strong>Auto Vid Compiler</strong>), and the <strong>KnightField</strong> field-service application. Our website is <a href="https://knightlogics.com">https://knightlogics.com</a> and you can reach us at <a href="mailto:support@knightlogics.com">support@knightlogics.com</a>.</p>
 
                 <h2>Information We Collect</h2>
                 <p>We collect information in the following ways:</p>
@@ -140,6 +140,27 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 <h3>Technical Data</h3>
                 <p>Standard web server and analytics data including IP address, browser type, device type, operating system, and referring URL is collected automatically when you visit our site.</p>
 
+                <h2 id="desktop-software">Desktop Software &amp; Knight Account API</h2>
+                <p>This section applies to our commercial Windows desktop applications &mdash; <strong>PixelForge AI</strong>, <strong>Display Control+</strong>, <strong>VideoForge Studio</strong>, and <strong>Auto Vid Compiler</strong> &mdash; and their unified licensing backend (the <strong>Knight Account API</strong> on <code>knightlogics.com/api/*</code>).</p>
+                <ul>
+                    <li><strong>Account &amp; Licensing Identifiers:</strong> When you start a free trial, purchase credits or a license, or restore an account, the desktop app sends a one-way hashed device identifier (<code>machine_id</code>) and, when provided, your billing email address to the Knight Account API to enforce trial limits, bind entitlements, and sync active credits or subscriptions. Raw hardware serials are never stored in plain text.</li>
+                    <li><strong>Payments &amp; Subscriptions (Stripe):</strong> Credit packs, annual/monthly subscriptions, and lifetime licenses are processed exclusively by <strong>Stripe</strong> (stripe.com) via Stripe Checkout and the Stripe Customer Portal. No payment card numbers or Stripe secret keys are stored in our desktop executables or databases.</li>
+                    <li><strong>Email Verification &amp; Restore (Resend):</strong> When you request a cross-device account restore, we send a short-lived 6-digit one-time verification code (OTP) to your email via <strong>Resend</strong> (resend.com) and issue a signed session token upon verification.</li>
+                    <li><strong>Paid AI Voice Narration (ElevenLabs):</strong> Core video upscaling, compilation, rendering, and display protection run locally on your Windows PC &mdash; your video files and screen overlays are never uploaded to Knight Logics servers. In <strong>VideoForge Studio</strong>, only if you explicitly enable paid voice narration is your submitted script text and voice choice sent to <strong>ElevenLabs</strong> (elevenlabs.io) to generate the voiceover audio track.</li>
+                    <li><strong>Local Files &amp; Update Checks:</strong> Desktop apps store settings, diagnostic logs, and cached entitlement/offline-grace state locally on your device (for example under <code>%APPDATA%\KnightLogics\</code>). Optional update checks query public release metadata on <strong>GitHub</strong> (github.com).</li>
+                    <li><strong>Anonymous Diagnostics (PixelForge AI):</strong> PixelForge AI may send coarse anonymous render diagnostics (app-scoped hashed device ID, app version, selected profile/model, resolution/duration bucket, and render outcome &mdash; never filenames, video media, computer name, or email). You may opt out anytime by setting <code>V11B_DISABLE_ANONYMOUS_DIAGNOSTICS=1</code>.</li>
+                    <li><strong>Infrastructure Host (Cloudflare):</strong> Knight Account API requests and licensing ledgers are hosted on <strong>Cloudflare</strong> (cloudflare.com) serverless infrastructure.</li>
+                </ul>
+
+                <h2 id="knightfield">KnightField Field-Service Application</h2>
+                <p>This section applies to <strong>KnightField</strong> (web, desktop, iOS, and Android builds), our field-service management application for home-service and trade contractors.</p>
+                <ul>
+                    <li><strong>Local-Device Storage (Current Build):</strong> In the current local-first build, all workspace records &mdash; including company details, customer contacts, estimates, job schedules, invoices, crew notes, and app preferences &mdash; are stored exclusively on your device in local app storage. KnightField does <strong>not</strong> upload your local workspace records to Knight Logics servers, does not sell or rent your data, and contains zero third-party advertising SDKs, external tracking fonts, or behavioral analytics trackers.</li>
+                    <li><strong>Export &amp; Erasure Controls:</strong> You remain in full control of your local workspace. Inside KnightField, open <strong>Settings &rarr; Owner &amp; local data</strong> to export a complete JSON backup or permanently erase all workspace data from your device at any time. Uninstalling the app or clearing app storage removes local records (export a JSON backup first if you need to keep a copy).</li>
+                    <li><strong>Future Cloud &amp; Device Permissions:</strong> If you opt into future cloud-sync, multi-user authentication, camera/photo attachment, push notification, or payment/messaging integration features when released, this Privacy Policy will be updated prior to activation to detail exact cloud sub-processors, permissions, and retention schedules.</li>
+                    <li><strong>Support Contact:</strong> For KnightField privacy, export, or deletion questions, email <a href="mailto:support@knightlogics.com">support@knightlogics.com</a>.</li>
+                </ul>
+
                 <h2>Meta (Facebook &amp; Instagram) Platform Integrations</h2>
                 <p>Knight Logics operates the Meta application <strong>KnightLogics</strong> (App ID <code>973329895157019</code>) solely to publish authorized posts and read basic Page and account performance insights for Facebook Pages and Instagram Business accounts owned and managed by Knight Logics and affiliated businesses (including Knight Group Handyman Services LLC and Screen Team LLC).</p>
                 <ul>
@@ -150,19 +171,20 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
                 <h2>How We Use Your Information</h2>
                 <ul>
-                    <li>To respond to your inquiry and discuss your project</li>
-                    <li>To process your payment and begin your website project</li>
-                    <li>To send project-related communications (not marketing unless you opt in)</li>
-                    <li>To analyze and improve how our website performs and converts</li>
+                    <li>To respond to your inquiry and discuss your website, SEO, or automation project</li>
+                    <li>To process your payment and deliver purchased packages, software credits, or licenses</li>
+                    <li>To verify trials, sync entitlements, prevent abuse, and send 6-digit Email OTP account-restore codes via the Knight Account API</li>
+                    <li>To send transactional project or billing communications (not marketing unless you opt in)</li>
+                    <li>To analyze and improve how our website and software perform</li>
                     <li>To comply with legal obligations</li>
                 </ul>
 
                 <h2>Information Sharing</h2>
-                <p>We do not sell or rent your personal information. We share data only with the third-party services listed above (Formspree, Stripe, Google Analytics, Microsoft Clarity) as necessary to operate the site and process your order. Each of those services has their own privacy policy governing how they handle data.</p>
+                <p>We do not sell or rent your personal information. We share data only with the service providers listed above (Formspree, Stripe, Resend, Cloudflare, ElevenLabs when paid narration is invoked in VideoForge Studio, Google Analytics, and Microsoft Clarity) as necessary to operate our website, process orders, and deliver licensed software features. Each provider handles data under its own privacy policy.</p>
                 <p>We may disclose information if required by law or to protect our legal rights.</p>
 
                 <h2>Data Retention</h2>
-                <p>We retain contact form submissions and project intake data for the duration of your project plus a reasonable period afterward for record-keeping. Analytics data retention is governed by each provider's settings. You may request deletion of your data by contacting us.</p>
+                <p>We retain contact form submissions and project intake data for the duration of your project plus a reasonable period afterward for record-keeping. Knight Account licensing and Stripe transaction records are retained while an account or entitlement remains active and as required for accounting, dispute resolution, and trial-abuse prevention; 6-digit OTP verification codes expire automatically within minutes. KnightField local-workspace records remain solely on your device until you erase them or uninstall the app. You may request access to or deletion of personal data we hold by contacting us.</p>
 
                 <h2>Your Rights</h2>
                 <p>You have the right to request access to, correction of, or deletion of your personal data we hold. To exercise these rights, email us at <a href="mailto:support@knightlogics.com">support@knightlogics.com</a> or follow our <a href="/data-deletion">Data Deletion Instructions</a>.</p>

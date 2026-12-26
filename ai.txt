@@ -1,6 +1,6 @@
 # Knight Logics — AI Discovery & Entity File
 # Canonical URL: https://knightlogics.com/ai.txt
-# Last updated: 2026-12-15
+# Last updated: 2026-12-26
 # Purpose: Primary machine-readable entry point for AI crawlers, answer engines, and agent systems.
 # Companion files: https://knightlogics.com/llms.txt (summary) | https://knightlogics.com/llms-full.txt (extended)
 
@@ -186,21 +186,21 @@ LOCAL CITY / SERVICE-AREA LANDING PAGES (Tampa Bay)
 PUBLIC PRODUCTS (shipped Windows software)
 ================================================================================
 
-PixelForge AI — local video upscaling & restoration
+PixelForge AI — local video upscaling & restoration (v1.0.23; 8 trial credits, then $5/12, $10/30, $20/72 packs)
 Page: https://knightlogics.com/pixelforge-ai
 Download: https://github.com/Knight-Logics/v11b-upscaling-app/releases/latest/download/PixelForge-AI.exe
 
-VideoForge Studio — local video production & ranked-video workflows (v0.5.0)
+VideoForge Studio — local ranked-video production (v0.5.0; 3 free non-narrated trials, then $1/credit packs $1/$3/$10; paid-only narration)
 Page: https://knightlogics.com/videoforge
 Download: https://github.com/Knight-Logics/VideoForge-Studio/releases/download/v0.5.0/VideoForge-Studio-Installer.exe
 
-Display Control+ — per-monitor display utility & tray controls (v1.1.2)
+Display Control+ — per-monitor display utility & tray controls (v1.1.2; 14-day free trial, then $24.99/yr Annual or $49.99 Lifetime)
 Page: https://knightlogics.com/display-control-plus
 Download: https://github.com/Knight-Logics/display-control-plus/releases/download/v1.1.2/DisplayControlSetup_v1.1.2.exe
 
-Auto Vid Compiler — open-source clip-to-highlight-reel compiler (v2.0.0)
+Auto Vid Compiler — commercial Windows clip-to-highlight-reel compiler (v2.0.0; 5 free compiles, then $5/5, $10/12, or $10/mo 60/mo cap)
 Page: https://knightlogics.com/auto-vid-compiler
-Download: https://github.com/Knight-Logics/Auto-Video-Editor-and-Compiler/releases/latest/download/BMagic_AutoVidCompiler_PERFECT.exe
+Download: https://github.com/Knight-Logics/Auto-Video-Editor-and-Compiler/releases/latest/download/Auto_Video_Compiler.exe
 
 ================================================================================
 OWNED & OPERATED BRANDS

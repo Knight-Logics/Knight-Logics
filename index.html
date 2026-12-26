@@ -4168,6 +4168,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     <!-- Our Projects grid (kl-polish, Oct 2026). Source list: docs in /workspace/kl-site-plan.md -->
     <section id="projects" class="klp-projects" aria-labelledby="klp-projects-title">
+        <!-- Anchor aliases for legacy #work and #featured-projects bookmarks -->
+        <span id="work" class="anchor-alias" aria-hidden="true"></span>
+        <span id="featured-projects" class="anchor-alias" aria-hidden="true"></span>
         <div class="container">
             <div class="klp-projects__intro">
                 <span class="klp-kicker">Live portfolio &amp; AI lab</span>
@@ -4244,112 +4247,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <div class="home-pricing-router__footer">
                 <a href="/book-consultation" class="cta-button primary">Book a call</a>
                 <a href="/pricing" class="cta-button secondary">View pricing</a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Professional Work Section -->
-    <section id="work" class="work professional" hidden>
-        <!-- Anchor alias for backward compatibility -->
-        <span id="featured-projects" class="anchor-alias" aria-hidden="true"></span>
-        <div class="container">
-            <div class="section-header">
-                <h2>Featured Projects</h2>
-                <p>Production-ready solutions delivering real value to clients across the United States</p>
-            </div>
-            <div class="work-grid">
-                <div class="professional-item stagger-item" data-category="automation">
-                    <div class="item-image">
-                        <img src="./images/B-Magic%27s%20Auto%20Vid%20Compiler.webp" alt="Auto-Video-Editor-and-Compiler" width="1024" height="1024" loading="lazy" style="object-fit: contain; width: 100%; height: 100%;">
-                    </div>
-                    <div class="item-content">
-                        <h3 class="text-reveal">Auto-Video-Editor-and-Compiler &mdash; Highlight Reel Maker</h3>
-                        <div class="work-content">
-                            <p class="work-preview">Automatically trims clip endings, adds intro + music, and compiles a YouTube-ready video using FFmpeg.</p>
-                            <p class="work-full" style="display: none;">Open-source Windows app for gamers/streamers: select a folder of short clips, extract the last 5&ndash;30 seconds from each, prepend an intro, overlay background music, and export one seamless highlight compilation ready for upload. Ships as a standalone .exe with bundled FFmpeg and sample assets. Note: the .exe must run with the included folders (FFmpeg, intros, music, icons) in the same directory.</p>
-                            <button class="work-read-more">Read More</button>
-                        </div>
-                        <div class="tech-stack">
-                            <span>Python</span>
-                            <span>FFmpeg</span>
-                            <span>GUI</span>
-                            <span>Windows</span>
-                            <span>Open Source</span>
-                        </div>
-                        <a href="https://github.com/Knight-Logics/Auto-Video-Editor-and-Compiler/releases/tag/v2.0.0" target="_blank" class="project-link magnetic-btn">View on GitHub</a>
-                        <div style="text-align: center; margin-top: 8px;">
-                            <a href="https://github.com/Knight-Logics/Auto-Video-Editor-and-Compiler/releases/latest/download/BMagic_AutoVidCompiler_PERFECT.exe" class="project-link-download" style="font-size: 0.85rem;">&#x2B07; Direct Download (v2.0.0)</a>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="professional-item stagger-item" data-category="business">
-                    <div class="item-image">
-                        <img src="./images/ManCavesLogo.webp" alt="ManCaves.Store" width="1024" height="1024" loading="lazy" style="object-fit: contain; width: 100%; height: 100%;">
-                    </div>
-                    <div class="item-content">
-                        <h3 class="text-reveal">Custom E-Commerce Platform</h3>
-                        <div class="work-content">
-                            <p class="work-preview">ManCaves.Store - Custom-coded e-commerce solution replacing Shopify for cost efficiency...</p>
-                            <p class="work-full" style="display: none;">ManCaves.Store - Custom-coded e-commerce solution replacing Shopify for cost efficiency and flexibility. Features dynamic inventory management, Firebase authentication, Snipcart integration, and automated product data parsing with Python/Selenium.</p>
-                            <button class="work-read-more">Read More</button>
-                        </div>
-                        <div class="tech-stack">
-                            <span>JavaScript</span>
-                            <span>Firebase</span>
-                            <span>Snipcart</span>
-                            <span>Python</span>
-                            <span>Selenium</span>
-                        </div>
-                        <a href="https://mancaves.store/" class="project-link magnetic-btn" target="_blank" rel="noopener">Visit Store</a>
-                    </div>
-                </div>
-                
-                <div class="professional-item stagger-item" data-category="business">
-                    <div class="item-image">
-                        <img src="./images/Knight%20Group%20Logo.webp" alt="Knight Group LLC" width="1024" height="1024" loading="lazy" style="object-fit: contain; width: 100%; height: 100%;">
-                    </div>
-                    <div class="item-content">
-                        <h3 class="text-reveal">Handyman Business Digital Infrastructure</h3>
-                        <div class="work-content">
-                            <p class="work-preview">Knight Group LLC - Family handyman business with complete digital infrastructure...</p>
-                            <p class="work-full" style="display: none;">Knight Group LLC - Family handyman business I co-own with my brother, who runs the field work while I handle the systems and everything digital. Complete digital infrastructure including website development, Google Business optimization, rich text indexing, PageSpeed Insights improvements, automated booking systems, and targeted ad campaigns.</p>
-                            <button class="work-read-more">Read More</button>
-                        </div>
-                        <div class="tech-stack">
-                            <span>Google Analytics</span>
-                            <span>Firebase</span>
-                            <span>Business Automation</span>
-                            <span>SEO</span>
-                        </div>
-                        <a href="https://knightgroup.com" class="project-link magnetic-btn" target="_blank">Visit Website</a>
-                    </div>
-                </div>
-
-                <div class="professional-item stagger-item" data-category="system">
-                    <div class="item-image">
-                        <img src="./images/Display-Control-Plus-Logo.webp" alt="Display Control+" width="1024" height="1024" loading="lazy" style="object-fit: contain; width: 100%; height: 100%;">
-                    </div>
-                    <div class="item-content">
-                        <h3 class="text-reveal">Display Control+ &mdash; OLED-Friendly Screen Saver</h3>
-                        <div class="work-content">
-                            <p class="work-preview">Windows background utility that monitors idle time and launches a burn-in-safe overlay/screen saver with tray controls.</p>
-                            <p class="work-full" style="display: none;">Windows-only, customizable screen saver for OLED/LED panels. Monitors keyboard/mouse idle time, then launches a configurable overlay to mitigate burn-in (dimming/shifting/overlays). Runs from the system tray, supports auto-updates, and stores settings in config.json with logging for troubleshooting. Ships as a lightweight single-file GUI build with installer scripts.</p>
-                            <button class="work-read-more">Read More</button>
-                        </div>
-                        <div class="tech-stack">
-                            <span>Python</span>
-                            <span>Windows</span>
-                            <span>PyInstaller</span>
-                            <span>System Tray</span>
-                            <span>Idle Detection</span>
-                        </div>
-                        <a href="/display-control-plus" class="project-link magnetic-btn">Project Details</a>
-                        <div style="text-align: center; margin-top: 8px;">
-                            <a href="https://github.com/Knight-Logics/display-control-plus/releases/latest" target="_blank" rel="noopener noreferrer" class="project-link-download" style="font-size: 0.85rem;">&#x2B07; Latest Release</a>
-                        </div>
-                    </div>
-                </div>
             </div>
         </div>
     </section>

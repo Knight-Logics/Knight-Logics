@@ -47,7 +47,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             "softwareVersion": "1.0.23",
             "image": "https://knightlogics.com/images/pixelforge_logo.webp",
             "datePublished": "2025-06-01",
-            "dateModified": "2026-12-11",
+            "dateModified": "2026-12-26",
             "creator": {
                 "@type": "Organization",
                 "name": "Knight Logics",
@@ -67,7 +67,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
                 "priceCurrency": "USD",
                 "availability": "https://schema.org/InStock",
                 "url": "https://knightlogics.com/pixelforge-ai",
-                "description": "Free Windows download with trial credits. Additional credit packs sold in-app via Stripe."
+                "description": "Free Windows download with 8 trial credits. Additional credit packs sold in-app via Stripe ($5 for 12 credits, $10 for 30 credits, $20 for 72 credits)."
             },
             "featureList": [
                 "SPAN, Real-ESRGAN, RealSR, Waifu2x, Real-CUGAN, and SRMD upscaling",
@@ -252,16 +252,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                         </div>
                         <div class="pixelforge-compare" data-pixelforge-compare>
                             <figure class="pixelforge-compare__frame">
-                                <img class="pixelforge-compare__image pixelforge-compare__image--after" src="/images/showcase/faith-works-og-card-600.webp" alt="Sample video frame after upscaling" width="600" height="315" loading="eager" decoding="async" fetchpriority="high">
+                                <img class="pixelforge-compare__image pixelforge-compare__image--after" src="/images/city-hero-mobile.webp" srcset="/images/city-hero-mobile.webp 720w, /images/city%20hero.webp 1536w" sizes="(max-width: 768px) 92vw, 560px" alt="Illustrative circuit-skyline scene after PixelForge AI upscaling and detail enhancement" width="720" height="480" loading="eager" decoding="async" fetchpriority="high">
                                 <div class="pixelforge-compare__clip" aria-hidden="true">
-                                    <img class="pixelforge-compare__image pixelforge-compare__image--before" src="/images/showcase/faith-works-og-card-600.webp" alt="Knight Logics — Faith Works 600" width="600" height="315" loading="eager" decoding="async">
+                                    <img class="pixelforge-compare__image pixelforge-compare__image--before" src="/images/city-hero-mobile.webp" srcset="/images/city-hero-mobile.webp 720w, /images/city%20hero.webp 1536w" sizes="(max-width: 768px) 92vw, 560px" alt="" width="720" height="480" loading="eager" decoding="async">
                                 </div>
                                 <span class="pixelforge-compare__label pixelforge-compare__label--before">Before</span>
                                 <span class="pixelforge-compare__label pixelforge-compare__label--after">After</span>
                                 <div class="pixelforge-compare__divider" aria-hidden="true"></div>
                                 <input type="range" class="pixelforge-compare__range" min="8" max="92" value="48" aria-label="Drag to compare before and after upscaling sample">
                             </figure>
-                            <p class="pixelforge-compare__hint">Drag the slider — illustrative contrast preview from one sample frame.</p>
+                            <p class="pixelforge-compare__hint">Drag the slider — illustrative contrast preview on an original Knight Logics skyline frame.</p>
                         </div>
                         <div class="pixelforge-shell-stats">
                             <div>
@@ -443,7 +443,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                         </div>
                         <div class="pixelforge-profile-item">
                             <strong>NVIDIA RTX</strong>
-                            <span>The fastest compatible SDR path. It is hardware-specific, not a universal replacement for Max Detail or the HDR/10-bit precision path.</span>
+                            <span>The fastest compatible SDR path (requires an NVIDIA RTX / Turing or newer GPU, Windows driver 570.65+, and at least 4 GB VRAM; 8 GB recommended). Hardware-specific, not a replacement for Max Detail or the HDR/10-bit precision path.</span>
                         </div>
                     </div>
                 </div>
@@ -513,10 +513,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 <div class="pixelforge-download-copy fade-in">
                     <span class="pixelforge-mini-label">Packaging</span>
                     <h2>Packaged As A Standalone Windows App</h2>
-                    <p>The universal Windows package includes six enhancement engines, RIFE, FFmpeg, and their model assets. Compatible RTX systems receive an automatic first-run setup offer, and a larger NVIDIA edition includes the verified VSR sidecar in the download. The updater stages releases through AppData and relaunches cleanly.</p>
+                    <p>The universal Windows package (<code>PixelForge-AI.exe</code>, ~449 MB) includes six enhancement engines, RIFE, and their model assets. Compatible RTX systems receive an automatic first-run setup offer for the optional NVIDIA Pack (~1.62 GB), or you can download the all-in-one NVIDIA RTX Edition archive (~2.07 GB) with the verified VSR sidecar already bundled. The updater stages releases through AppData and relaunches cleanly.</p>
                     <div class="pixelforge-note-box">
                         <strong>System requirement</strong>
-                        <p>A DirectML- or Vulkan-capable Windows GPU is recommended. The NVIDIA profile is only shown on compatible RTX hardware; NVENC is used when available for H.264, HEVC, and AV1 delivery, with software fallbacks.</p>
+                        <p>Windows 10/11 (64-bit) with a DirectML- or Vulkan-capable GPU is recommended. The optional NVIDIA RTX VSR Ultra profile requires an NVIDIA RTX (Turing or newer) GPU, Windows driver 570.65 or newer, and at least 4 GB VRAM (8 GB VRAM recommended); NVENC is used when available for H.264, HEVC, and AV1 delivery, with software fallbacks.</p>
                     </div>
                     <div class="pixelforge-note-box">
                         <strong>What it is not</strong>
@@ -525,9 +525,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 </div>
                 <aside class="pixelforge-download-card fade-in">
                     <h3>Get PixelForge AI</h3>
-                    <a href="https://github.com/Knight-Logics/v11b-upscaling-app/releases/latest/download/PixelForge-AI.exe" target="_blank" rel="noopener noreferrer" class="project-link">Direct Download .exe</a>
-                    <a href="https://github.com/Knight-Logics/v11b-upscaling-app/releases/latest/download/PixelForge-AI-NVIDIA_1.0.23_windows_x64.zip" target="_blank" rel="noopener noreferrer" class="project-link">NVIDIA RTX Edition (all-in-one)</a>
-                    <a href="https://github.com/Knight-Logics/v11b-upscaling-app/releases/tag/v1.0.23" target="_blank" rel="noopener noreferrer" class="project-link">All Release Assets</a>
+                    <a href="https://github.com/Knight-Logics/v11b-upscaling-app/releases/latest/download/PixelForge-AI.exe" target="_blank" rel="noopener noreferrer" class="project-link">Direct Download .exe (449 MB)</a>
+                    <a href="https://github.com/Knight-Logics/v11b-upscaling-app/releases/download/v1.0.23/PixelForge-AI-NVIDIA_1.0.23_windows_x64.zip" target="_blank" rel="noopener noreferrer" class="project-link">NVIDIA RTX Edition v1.0.23 (2.07 GB)</a>
+                    <a href="https://github.com/Knight-Logics/v11b-upscaling-app/releases/tag/v1.0.23" target="_blank" rel="noopener noreferrer" class="project-link">All Release Assets (incl. SHA256SUMS)</a>
                     <a href="https://github.com/Knight-Logics/v11b-upscaling-app" target="_blank" rel="noopener noreferrer" class="project-link">Source Repository</a>
                     <a href="/service-desktop-apps" class="project-link">Back To Applications</a>
 

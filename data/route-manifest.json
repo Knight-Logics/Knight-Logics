@@ -948,6 +948,24 @@
           "changefreq": "monthly",
           "lastmod": "2026-12-08"
         }
+      },
+      {
+        "file": "aria-roi-calculator.html",
+        "route": "/aria-roi-calculator",
+        "sitemap": {
+          "priority": "0.86",
+          "changefreq": "monthly",
+          "lastmod": "2026-12-26"
+        }
+      },
+      {
+        "file": "knightfield-vs-jobber.html",
+        "route": "/knightfield-vs-jobber",
+        "sitemap": {
+          "priority": "0.86",
+          "changefreq": "monthly",
+          "lastmod": "2026-12-26"
+        }
       }
     ],
     "public-noindex utility": [

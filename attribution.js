@@ -108,9 +108,18 @@
             if (content)  updated.content  = content;
             if (src)      updated.utmSrc   = src;
 
-            /* Record the very first attributed URL only */
+            /* Record the very first attributed URL only (sanitizing single-use rwg_token) */
             if (!existing.firstUrl && (ref || offer)) {
-                updated.firstUrl  = window.location.href.slice(0, 300);
+                var cleanUrl = window.location.href;
+                try {
+                    var u = new URL(window.location.href);
+                    if (u.searchParams.has('rwg_token')) {
+                        u.searchParams.delete('rwg_token');
+                        if (u.searchParams.get('source') === 'cat') u.searchParams.delete('source');
+                        cleanUrl = u.toString();
+                    }
+                } catch (e) {}
+                updated.firstUrl  = cleanUrl.slice(0, 300);
                 updated.firstTime = new Date().toISOString();
             }
 
@@ -247,12 +256,33 @@
         } catch (e) {}
     }
 
+    /* ── Strip single-use Google Reserve/GBP tokens from browser URL bar after load ──
+     * Preserves utm_*, ref, offer, and package params intact for GA4 / Formspree / prefill.
+     */
+    function stripEphemeralTokens() {
+        try {
+            if (!window.history || !window.history.replaceState || !window.location.search) return;
+            var params = new URLSearchParams(window.location.search);
+            if (!params.has('rwg_token')) return;
+            params.delete('rwg_token');
+            if (params.get('source') === 'cat') params.delete('source');
+            var nextQuery = params.toString();
+            var nextUrl = window.location.pathname + (nextQuery ? '?' + nextQuery : '') + window.location.hash;
+            window.history.replaceState(null, '', nextUrl);
+        } catch (e) {}
+    }
+
     /* ── Public helper for other pages to call ── */
     window.klTrackReferral = fireReferralEvent;
     window.klGetAttribution = getAttributionSnapshot;
 
     /* ── Entry point ── */
     captureFromUrl();
+    if (document.readyState === 'complete') {
+        stripEphemeralTokens();
+    } else {
+        window.addEventListener('load', stripEphemeralTokens, { once: true });
+    }
 
     if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', function () {

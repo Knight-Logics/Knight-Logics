@@ -66,7 +66,7 @@ const flagshipPages = [
     dispatchSplit: {
       kicker: 'Field dispatch',
       title: 'Mobile job photos → composites → gallery, social, and invoice',
-      text: 'KG Dispatch (Handyman Ticket Manager) is the field ops layer behind Knight Group — crews upload before, process, and after shots per scope from the mobile app; admins run Vendoroo intake, assign contractors, and close jobs into Stripe billing from the same shell at dispatch.knightlogics.com.',
+      text: 'KG Dispatch (Handyman Ticket Manager) is the field ops layer behind Knight Group — crews upload before, process, and after shots per scope from the mobile app; admins run Vendoroo intake, assign contractors, and close jobs into Stripe billing from the same private dispatch dashboard.',
       bullets: [
         'Before / process / after photos export automatically when a job completes — scoped per ticket, not dumped from a camera roll',
         'Marketing worker builds branded before | repair process | after composites and publishes to the website gallery with privacy-safe titles',

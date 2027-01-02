@@ -2136,7 +2136,7 @@ function initNavigation() {
             // Mouse click fallback for non-hover devices (e.g. keyboard navigation)
             toggle.addEventListener('click', (e) => {
                 const href = toggle.getAttribute('href') || '';
-                if (href === '#' || href.startsWith('#')) {
+                if (href === '#' || href.startsWith('#') || !desktopHover.matches) {
                     e.preventDefault();
                 }
                 if (desktopHover.matches) return; // handled by hover

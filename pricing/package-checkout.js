@@ -1,6 +1,6 @@
 /* Static (GitHub Pages) mode: online checkout disabled. Pricing CTAs route to contact. */
 (function () {
-  var CONTACT = '/contact.html';
+  var CONTACT = '/contact';
   function label(el) {
     var k = el.getAttribute('data-package-key') || el.getAttribute('data-sku') || '';
     return CONTACT + (k ? '?package=' + encodeURIComponent(k) : '');
@@ -15,6 +15,7 @@
       a.dataset.staticDone = '1';
       a.className = el.className;
       a.href = dest;
+      if (dest.indexOf('?package=') !== -1) a.rel = 'nofollow';
       var t = (el.textContent || '').trim();
       a.textContent = /pay invoice/i.test(t) ? 'Contact Us' : (/buy|order|checkout|start|get|purchase|pay/i.test(t) || !t ? 'Contact to Get Started' : t);
       el.replaceWith(a);

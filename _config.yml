@@ -1,0 +1,6 @@
+# GitHub Pages Jekyll config:
+# Keep Jekyll active so internal _* and .* repo artifacts (_sf_audit/, _rollback/,
+# _seo_audit/, __shots/, _lh_*.json, .lighthouse-*.json, .github/, etc.) remain hidden,
+# while explicitly publishing .well-known/ (security.txt, ard.json).
+include:
+  - .well-known

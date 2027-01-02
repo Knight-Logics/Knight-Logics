@@ -21,3 +21,15 @@ Disallow: /Invoice-Management-System/
 Disallow: /JavaScript-Tic-Tac-Toe-master/
 Disallow: /Project-Management-System/
 Disallow: /Tic-Tac-Toe/
+
+# Internal / admin surfaces (prevents crawling admin JS referencing ops tunnel subdomains)
+Disallow: /admin
+Disallow: /admin.html
+Disallow: /admin/
+Disallow: /referral-dashboard
+Disallow: /referral-dashboard.html
+Disallow: /referral-verify
+Disallow: /referral-verify.html
+
+# Archived historical snapshots
+Disallow: /docs/archive/
